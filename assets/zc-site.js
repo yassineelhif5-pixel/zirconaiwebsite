@@ -154,7 +154,7 @@
       fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || r.status); }); })
         .then(function () { msg.className = "zc-form-msg ok"; msg.textContent = T.ok; form.reset(); if (window.turnstile) try { window.turnstile.reset(); } catch (x) {} })
-        .catch(function () { msg.className = "zc-form-msg err"; msg.innerHTML = esc(T.err) + '<a href="mailto:' + MAIL + '">' + MAIL + "</a>."; })
+        .catch(function (err) { msg.className = "zc-form-msg err"; msg.innerHTML = esc(T.err) + '<a href="mailto:' + MAIL + '">' + MAIL + '</a>. <small style="opacity:.7">(code : ' + esc(String(err && err.message || "network")) + ")</small>"; })
         .then(function () { sub.disabled = false; sub.textContent = label; });
     });
   }

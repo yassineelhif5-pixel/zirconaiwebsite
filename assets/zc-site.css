@@ -8,10 +8,12 @@
 .zc-nav a:hover,.zc-dd>button:hover,.zc-nav a.active,.zc-dd.active>button{color:var(--zc-gold2)}
 .zc-dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
 .zc-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:250px;padding:8px;border:1px solid rgba(201,166,72,.35);border-radius:14px;background:rgba(10,22,32,.97);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5);display:none;flex-direction:column;z-index:500}
+.zc-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .zc-menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--zc-stone)}
 .zc-menu a small{display:block;color:var(--zc-dim);font-size:12px;margin-top:2px}
 .zc-menu a:hover{background:rgba(201,166,72,.1);color:var(--zc-gold2)}
 .zc-dd:hover>.zc-menu,.zc-dd:focus-within>.zc-menu,.zc-dd.open>.zc-menu{display:flex}
+.zc-nav,.zc-dd{z-index:600}header{z-index:900}
 .zc-nav .zc-cta{margin-left:8px;padding:10px 16px;border:1px solid var(--zc-gold);border-radius:999px;color:var(--zc-gold2);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
 .zc-nav .zc-cta:hover{background:var(--zc-gold);color:var(--zc-bg)}
 .zc-nav .zc-lang{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--zc-line);border-radius:999px;padding:6px 10px}

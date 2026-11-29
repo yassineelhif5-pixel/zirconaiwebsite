@@ -6,8 +6,6 @@
  *
  * Réglages : copiez api/config.sample.php en api/config.php (non versionné) pour personnaliser.
  */
-declare(strict_types=1);
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -24,13 +22,16 @@ if (is_file(__DIR__ . '/config.php')) {
     $cfg = array_merge($cfg, (array) require __DIR__ . '/config.php');
 }
 
-function reply(int $status, array $body): void {
+function reply($status, array $body) {
     http_response_code($status);
     echo json_encode($body, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') reply(405, ['ok' => false, 'error' => 'method_not_allowed']);
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    // Diagnostic : ouvrir https://zirconai.fr/api/contact dans un navigateur.
+    reply(405, ['ok' => false, 'error' => 'method_not_allowed', 'php' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION, 'mail' => function_exists('mail'), 'mbstring' => function_exists('mb_substr')]);
+}
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '' && !in_array($origin, $cfg['allowed_origins'], true)) reply(403, ['ok' => false, 'error' => 'forbidden_origin']);
@@ -50,7 +51,7 @@ $rlFile = sys_get_temp_dir() . '/zc_rl_' . hash('sha256', $ip . __FILE__);
 $now = time();
 $hits = [];
 if (is_file($rlFile)) {
-    $hits = array_filter((array) json_decode((string) @file_get_contents($rlFile), true), fn($t) => is_int($t) && $now - $t < $cfg['rate_window']);
+    $hits = array_filter((array) json_decode((string) @file_get_contents($rlFile), true), function ($t) use ($now, $cfg) { return is_int($t) && $now - $t < $cfg['rate_window']; });
 }
 $hits[] = $now;
 @file_put_contents($rlFile, json_encode(array_values($hits)), LOCK_EX);
@@ -60,12 +61,12 @@ $INTERESTS = ['Smart Tower', 'DOCYRA AI', 'ZirconAI Academy', 'AI Transformation
     'Intelligent Migration', 'AI Skills Engineering', 'AI Cost Optimization', 'Token Optimization', 'AI Agents', 'Multi-Model Orchestration', 'Partnerships', 'Other'];
 $LIMITS = ['name' => 120, 'company' => 160, 'email' => 254, 'phone' => 40, 'country' => 80, 'subject' => 160, 'message' => 5000];
 
-function clean($v, int $max): string {
+function clean($v, $max) {
     $s = is_scalar($v) ? (string) $v : '';
     $s = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $s) ?? '';
     return mb_substr(trim($s), 0, $max);
 }
-function oneLine(string $s): string { return trim(preg_replace('/[\r\n]+/', ' ', $s) ?? ''); } // empêche l'injection d'en-têtes
+function oneLine($s) { return trim(preg_replace('/[\r\n]+/', ' ', $s) ?? ''); } // empêche l'injection d'en-têtes
 
 $f = [];
 foreach ($LIMITS as $k => $max) $f[$k] = clean($data[$k] ?? '', $max);
@@ -106,6 +107,11 @@ $headers = implode("\r\n", [
     'X-Mailer: ZirconAI-Contact',
 ]);
 
-$sent = @mail($cfg['to'], $subject, $body, $headers, '-f' . $cfg['from']);
+$sent = @mail($cfg['to'], $subject, $body, $headers);
+if (!$sent && $cfg['from'] !== $cfg['to']) {
+    // Repli : expédier depuis l'adresse de destination (boîte existante du domaine).
+    $headers = str_replace('From: ZirconAI <' . $cfg['from'] . '>', 'From: ZirconAI <' . $cfg['to'] . '>', $headers);
+    $sent = @mail($cfg['to'], $subject, $body, $headers);
+}
 if (!$sent) reply(502, ['ok' => false, 'error' => 'send_failed']);
 reply(200, ['ok' => true]);

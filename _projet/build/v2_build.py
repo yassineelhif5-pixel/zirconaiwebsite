@@ -26,7 +26,7 @@ footer_tpl = re.sub(r'<script id="zirconai-modern-ui">.*?</script>', "", footer_
 footer_tpl = re.sub(r'<div aria-label="Plan du site" class="zc-footer-links" role="navigation">.*?</div>\n</div>\n', "@@LINKS@@\n", footer_tpl, count=1, flags=re.S)
 assert "@@LINKS@@" in footer_tpl, "footer links marker"
 footer_tpl = footer_tpl.replace('<script defer src="assets/zc-assistant.js"></script>',
-                                '<script defer src="assets/zc-site.js"></script>\n<script defer src="assets/zc-assistant.js"></script>')
+                                '<script defer src="assets/zc-site.js?v=2"></script>\n<script defer src="assets/zc-assistant.js"></script>')
 footer_tpl = footer_tpl.replace("Cyber Security</span>", "AI Agents</span>", 1).replace(
     '<span class="footer-badge">AI Agents</span>\n<span class="footer-badge">SaaS Solutions</span>\n<span class="footer-badge">Big Data</span>',
     '<span class="footer-badge">Intelligent SaaS</span>\n<span class="footer-badge">AI Skills</span>\n<span class="footer-badge">AI Cost Intelligence</span>')
@@ -138,7 +138,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=2"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)
