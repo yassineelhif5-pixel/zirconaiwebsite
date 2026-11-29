@@ -36,7 +36,7 @@ footer_tpl = footer_tpl.replace("Cyber Security</span>", "AI Agents</span>", 1).
     '<span class="footer-badge">Intelligent SaaS</span>\n<span class="footer-badge">AI Skills</span>\n<span class="footer-badge">AI Cost Intelligence</span>')
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#organization", "name": "ZirconAI", "url": BASE,
-       "logo": BASE + "assets/zirconai-logo.webp", "email": MAIL, "slogan": "Intelligence Engineered. Automation Reimagined.",
+       "logo": BASE + "assets/zirconai-logo-2026.webp", "email": MAIL, "slogan": "Intelligence Engineered. Automation Reimagined.",
        "description": "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, connecteurs MCP sur mesure, intégration et migration, sécurité et maîtrise des coûts de l'IA, mesure du ROI, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, ZirconAI Migration, Intelligence SaaS Control Tower, DOCYRA AI, ZirconAI Academy).",
        "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
@@ -94,7 +94,7 @@ def header(lang, active, alt):
     home = "index.html" if lang == "fr" else "en.html"
     return (f'<body>\n<a class="skip" href="#main" style="position:absolute;left:-9999px">{"Aller au contenu" if lang == "fr" else "Skip to content"}</a>\n'
             '<div id="scroll-progress"></div>\n<div class="grain"></div>\n<header>\n<nav aria-label="Navigation principale">\n'
-            f'<a aria-label="ZirconAI — {"Accueil" if lang == "fr" else "Home"}" class="logo" href="{home}"><img alt="Logo ZirconAI" decoding="async" src="assets/zirconai-logo.webp" width="700" height="700"/></a>\n'
+            f'<a aria-label="ZirconAI — {"Accueil" if lang == "fr" else "Home"}" class="logo" href="{home}"><img alt="Logo ZirconAI" decoding="async" src="assets/zirconai-logo-2026.webp" width="700" height="700"/></a>\n'
             f'<button class="zc-burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>\n<div class="zc-nav">{"".join(items)}{tail}</div>\n</nav>\n</header>\n')
 
 
@@ -154,7 +154,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=7"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=8"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)

@@ -212,3 +212,5 @@ a.zc-card{display:block}a.zc-card:hover{transform:translateY(-3px)}
 .zc-social span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--zc-gold);color:var(--zc-bg);font:700 11px 'JetBrains Mono',monospace}
 .zc-social:hover{border-color:var(--zc-gold);background:rgba(205,155,72,.1);color:var(--zc-gold2)}
 .zc-legal-note{flex-basis:100%;order:3;margin:0;font-size:12.5px;color:var(--zc-dim)}
+/* logo rond (2026) */
+.footer-logo-link,.footer-logo-img,img[src*="zirconai-logo-2026"]{border-radius:50%}

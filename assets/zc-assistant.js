@@ -196,7 +196,7 @@
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", "Victor — ZirconAI");
     panel.innerHTML =
-      '<div class="zca-head"><img src="assets/zirconai-logo.webp" alt="" width="36" height="36"><div><b>Victor · Orchestrateur IA</b><small>● ' +
+      '<div class="zca-head"><img src="assets/zirconai-logo-2026.webp" alt="" width="36" height="36"><div><b>Victor · Orchestrateur IA</b><small>● ' +
       (L === "en" ? "Concierge mode — knowledge base answers" : "Mode accueil — réponses de la base de connaissances") +
       '</small></div><button class="zca-x" type="button" aria-label="Fermer">✕</button></div>' +
       '<div class="zca-log" aria-live="polite"></div><div class="zca-quick"></div>' +
@@ -207,7 +207,7 @@
     // Assets path for pages in sub-folders (none today, but safe)
     var img = panel.querySelector("img");
     var self = document.querySelector('script[src*="zc-assistant.js"]');
-    if (self) img.src = self.getAttribute("src").replace(/zc-assistant\.js.*$/, "zirconai-logo.webp");
+    if (self) img.src = self.getAttribute("src").replace(/zc-assistant\.js.*$/, "zirconai-logo-2026.webp");
 
     document.body.appendChild(launch);
     document.body.appendChild(panel);
