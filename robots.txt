@@ -17,6 +17,9 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalFetcher
 Allow: /
 Disallow: /api/
 

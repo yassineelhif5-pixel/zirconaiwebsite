@@ -111,3 +111,79 @@ Le code source des produits (Smart Tower, etc.) n'était pas dans le zip, donc a
 ## 7. Régénérer les pages
 
 Les pages principales sont produites par `build/v2_build.py` à partir de `build/v2_data.py` (produits, Skills, études de cas…) et de `build/v2_agents.py` (agents). Après une modification, lancez `python3 build/v2_build.py public`.
+
+## 6. Mise à jour SEO / GEO du 29 novembre 2026
+
+Cette section complète le rapport du 28 novembre. Quand elles se contredisent, c'est elle qui fait foi.
+
+### Inventaire à jour
+- **Pages** : 38 fichiers HTML.
+- **Plan du site** : 37 URL. Le CV (`aboutme.html`) en est volontairement absent, en attendant la décision du fondateur sur sa visibilité.
+- **Catalogue** : 6 produits, dont 2 disponibles (Smart Tower et GrowthAI). Les autres sont en bêta ou à venir.
+- **Nouvelles pages, avec URL propres** :
+  - `/success-stories`
+  - `/success-stories/14-companies`
+  - `/temoignages`
+  - `/ai-business-roi`
+  - `/case-studies`
+  - `notre-fondateur.html`
+- **Nouvelles ancres** :
+  - `ai-skills.html#matrice` (31 compétences IA) ;
+  - `transformation-ia.html#mcp` (connecteurs MCP sur mesure).
+
+### Titres et balises
+- `seo_meta.py` couvre toutes les pages générées. Les titres font au plus 66 caractères et les descriptions entre 70 et 160 ; un contrôle automatique les vérifie.
+- Les pages faites à la main (`apropos.html`, `methode.html`, `security.html`, `ziricon-assistant.html`) ont leurs propres balises, dont les longueurs ont été vérifiées.
+- H1 réécrits pour porter les mots-clés :
+  - « Agents IA » ;
+  - « Écosystème technologique IA » ;
+  - « Méthode de transformation IA » ;
+  - « Cybersécurité de l'IA » ;
+  - « entreprise d'intelligence artificielle basée à Paris ».
+- Accueil : « ZirconAI | Expert IA à Paris : SaaS, agents IA & transformation ».
+
+### Mots-clés travaillés
+
+| Intention | Page cible |
+|---|---|
+| agents IA, orchestrateur IA, Victor | ai-team.html, notre-fondateur.html |
+| connecteur MCP, Model Context Protocol, connecter Claude / ChatGPT / Copilot | transformation-ia.html#mcp, ai-skills.html#cap-mcp |
+| ROI intelligence artificielle, simulateur ROI IA, rentabilité IA | /ai-business-roi |
+| études de cas IA, réalisations IA, entreprises accompagnées | /success-stories, /case-studies, /success-stories/14-companies |
+| témoignages transformation IA | /temoignages |
+| AI Skills, compétences IA | ai-skills.html |
+| expert IA Paris, entreprise IA Paris | index.html, apropos.html |
+
+### Données structurées (JSON-LD)
+- **Organization**, identique sur toutes les pages, y compris les pages faites à la main :
+  - `sameAs` : blog, Smart Tower, GrowthAI, LinkedIn, Facebook, YouTube ;
+  - `knowsAbout` : ajout des connecteurs MCP, de la mesure du ROI de l'IA et du GEO.
+- **Nouveaux types** :
+  - CollectionPage, WebPage et AboutPage ;
+  - Service (accompagnement IA, mesure du ROI) ;
+  - WebApplication (simulateur ROI gratuit) ;
+  - FAQPage (réalisations, ROI, fondateur).
+- **Volontairement absents** :
+  - `Review` : aucun avis réel, et Google ignore les avis qu'une organisation publie sur elle-même ;
+  - `Person` nommée : le fondateur ne souhaite pas que son nom figure sur la page fondateur.
+
+### GEO (moteurs de réponse IA)
+- **FAQ citables** :
+  - `/success-stories` : entreprises accompagnées (5 noms autorisés), types de projets, mesure des résultats ;
+  - `/ai-business-roi` : formules du ROI, types de gains, garanties, coûts à inclure ;
+  - `notre-fondateur.html` : fondateur, créateur de Victor, certifications.
+- **llms.txt** : ajout des réalisations, du ROI, de la matrice AI Skills, des connecteurs MCP, du fondateur, des réseaux sociaux et des pages Produits, Méthode, Cybersécurité et Accueil EN. Les règles de citation y sont indiquées : aucun chiffre client en dehors de ceux qui sont publiés.
+- **robots.txt** : ajout de MistralAI-User (Le Chat), DuckAssistBot (DuckDuckGo AI) et Meta-ExternalFetcher (Meta AI).
+
+### Modèle de reporting 3D
+- Section `/ai-business-roi#reporting` (`assets/zc-report3d.js`, canvas sans dépendance) :
+  - trois séries mensuelles : utilisateurs actifs, requêtes IA, heures gagnées ;
+  - courbe de productivité ;
+  - rotation à la souris ou au clavier, lecture chronologique, infobulles et indicateurs ;
+  - import des données du visiteur, traitées dans son navigateur.
+- Valeurs par défaut fictives, signalées par le badge « Données d'exemple » et par une note sous le graphique.
+
+### Points ouverts
+- **CV (`aboutme.html`)** : visibilité en attente de la décision du fondateur (avec nom, anonymisé ou masqué aux moteurs).
+- **Mentions environnementales** : à n'ajouter qu'avec des faits vérifiables (directive (UE) 2024/825, applicable depuis le 27/09/2026).
+- **Deux réalisations MCP** (plateforme d'audit ↔ Claude et ↔ ChatGPT, début 2026) : publiées sans nom de client. Taux de réussite à communiquer, avec ce qu'il mesure.
