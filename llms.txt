@@ -19,6 +19,13 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 - [Équipe IA](https://zirconai.fr/ai-team.html) ([EN](https://zirconai.fr/en-ai-team.html)) : 14 agents propriétaires orchestrés par Victor (orchestrateur IA en chef) — Nathalie (cheffe de projet IA), Noémie (assistante de direction IA), Rodolphe (architecte de solutions IA), Saphir (sécurité IA), Nathan (support technique IA), Romain (helpdesk & support vocal IA), Raphaël (tech lead IA), Samantha (développeuse IA principale), Clara (données), Elias (marketing & GEO), Maya (RH), Adam (finance), Inès (connaissance). Sur le site, seul Victor converse aujourd'hui, en mode accueil ; les autres agents sont marqués « bientôt disponibles ».
 
+## Pages complémentaires
+
+- [Tous les produits](https://zirconai.fr/produits.html) : catalogue des 6 produits SaaS et de leur statut.
+- [Méthode](https://zirconai.fr/methode.html) : méthode de transformation IA, de l'audit à l'autonomie des équipes.
+- [Cybersécurité de l'IA](https://zirconai.fr/security.html) : protection des systèmes d'IA et des données utilisées avec l'IA.
+- [Accueil en anglais](https://zirconai.fr/en.html) : version anglaise des pages clés.
+
 ## AI Skills et maîtrise des coûts
 
 - [AI Skills Engineering](https://zirconai.fr/ai-skills.html) : conception, intégration multi-modèles, évaluation, versionnage, sécurité, maintenance de Skills ; galerie de 16 Skills dont 6 de maîtrise des coûts (gestion de projet, documents, OCR, architecture, orchestration multi-modèles, SQL, DevOps, tests, automatisation, RAG).

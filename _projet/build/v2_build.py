@@ -36,10 +36,10 @@ footer_tpl = footer_tpl.replace("Cyber Security</span>", "AI Agents</span>", 1).
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#organization", "name": "ZirconAI", "url": BASE,
        "logo": BASE + "assets/zirconai-logo.webp", "email": MAIL, "slogan": "Intelligence Engineered. Automation Reimagined.",
-       "description": "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, intégration et migration, sécurité et maîtrise des coûts de l'IA, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, ZirconAI Migration, Intelligence SaaS Control Tower, DOCYRA AI, ZirconAI Academy).",
+       "description": "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, connecteurs MCP sur mesure, intégration et migration, sécurité et maîtrise des coûts de l'IA, mesure du ROI, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, ZirconAI Migration, Intelligence SaaS Control Tower, DOCYRA AI, ZirconAI Academy).",
        "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
-       "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration"],
+       "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration", "Model Context Protocol (MCP) connectors", "AI ROI measurement", "Generative Engine Optimization (GEO)"],
        "contactPoint": {"@type": "ContactPoint", "email": MAIL, "contactType": "sales", "availableLanguage": ["French", "English"], "url": BASE + "contact.html"},
        "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL]}
 
