@@ -1,0 +1,78 @@
+/* ZirconAI — rubrique Réalisations : états vides, tableaux, matrice AI Skills, simulateur ROI */
+.zc-empty{border:1px dashed rgba(201,166,72,.45);border-radius:16px;padding:30px 28px;background:rgba(201,166,72,.04);max-width:900px}
+.zc-empty h3{font-size:20px;margin-bottom:8px}
+.zc-empty p{color:var(--zc-dim);font-size:15.5px;max-width:760px}
+.zc-empty .zc-ctas{margin-top:20px}
+
+.zc-kpis-static .zc-kpi{display:block;text-decoration:none;transition:border-color .25s}
+.zc-kpis-static .zc-kpi:hover{border-color:rgba(201,166,72,.55)}
+.zc-kpis-static .zc-kpi b{display:block;font-size:34px;line-height:1.1}
+.zc-kpis-static .zc-kpi span{font-size:13.5px;color:var(--zc-stone);margin-top:4px}
+.zc-kpis-static .zc-kpi i{color:var(--zc-dim)}
+
+.zc-table-wrap{overflow-x:auto;border:1px solid var(--zc-line);border-radius:14px}
+.zc-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
+.zc-table th,.zc-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--zc-line);color:var(--zc-dim)}
+.zc-table thead th{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--zc-gold);background:rgba(14,33,43,.7)}
+.zc-table tbody th{color:var(--zc-stone);font-weight:600}
+.zc-table tbody th a{color:var(--zc-gold2)}
+.zc-table tr:last-child td,.zc-table tr:last-child th{border-bottom:0}
+
+.zc-real h4,.zc-case h4{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--zc-gold);margin:16px 0 6px}
+.zc-gain{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-left:6px}
+.zc-gain.constate{color:#66e291}.zc-gain.estime{color:#E7C468}.zc-gain.potentiel{color:#8fb7ff}.zc-gain.objectif{color:#d7a7ff}
+
+.zc-quote blockquote{font-family:'Fraunces',serif;font-size:19px;line-height:1.5;color:var(--zc-stone);margin:0 0 16px}
+.zc-quote figcaption{color:var(--zc-dim);font-size:14px}
+.zc-quote figcaption small{display:block;margin-top:6px;font-size:12px}
+
+.zc-qs{display:grid;gap:12px;margin-top:22px}
+.zc-qs details summary,.zc-cap summary{cursor:pointer;list-style:none}
+.zc-qs details summary::-webkit-details-marker,.zc-cap summary::-webkit-details-marker{display:none}
+.zc-qs details summary{font-weight:600;color:var(--zc-stone)}
+.zc-qs details summary::after,.zc-cap summary::after{content:"+";float:right;color:var(--zc-gold);font-family:'JetBrains Mono',monospace}
+.zc-qs details[open] summary::after,.zc-cap[open] summary::after{content:"−"}
+.zc-qs ol,.zc-card ol{margin:12px 0 0 20px;color:var(--zc-dim);font-size:15px}
+.zc-qs ol li,.zc-card ol li{margin:4px 0}
+
+.zc-formula code{display:block;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;color:var(--zc-gold2);white-space:normal}
+.zc-steps-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.zc-steps-grid li{color:var(--zc-stone)}
+
+/* Matrice AI Skills */
+.zc-mfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.zc-mfilter button,.zc-filter button{font:500 13px 'Space Grotesk',system-ui,sans-serif;color:var(--zc-dim);background:rgba(14,33,43,.7);border:1px solid var(--zc-line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.zc-mfilter button[aria-pressed="true"]{color:var(--zc-bg);background:var(--zc-gold);border-color:var(--zc-gold)}
+.zc-mcount{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--zc-dim);margin:6px 0 18px}
+.zc-capgroup{margin-bottom:26px}
+.zc-capgroup-h{font-size:21px;margin:0 0 12px;color:var(--zc-gold2)}
+.zc-cap{padding:16px 20px;margin-bottom:10px}
+.zc-cap summary{display:grid;grid-template-columns:190px 260px 1fr 18px;gap:14px;align-items:center}
+.zc-cap summary::after{float:none}
+.zc-cap .zc-badge{margin:0!important}
+.zc-cap summary b{color:var(--zc-stone);font-size:16px}
+.zc-cap-d{color:var(--zc-dim);font-size:14.5px}
+.zc-cap dl{display:grid;grid-template-columns:200px 1fr;gap:8px 18px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--zc-line);font-size:14.5px}
+.zc-cap dt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--zc-teal);padding-top:2px}
+.zc-cap dd{margin:0;color:var(--zc-dim)}
+.zc-cap dd a{color:var(--zc-gold2);text-decoration:underline}
+@media(max-width:900px){.zc-cap summary{grid-template-columns:1fr 18px}.zc-cap summary .zc-badge,.zc-cap summary b,.zc-cap-d{grid-column:1}.zc-cap summary::after{grid-column:2;grid-row:1}.zc-cap dl{grid-template-columns:1fr}}
+
+/* Simulateur ROI */
+.zc-sim{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:26px;align-items:start}
+.zc-sim-form{display:grid;gap:14px;border:1px solid var(--zc-line);border-radius:16px;padding:22px;background:rgba(14,33,43,.6)}
+.zc-sim-form label{display:grid;gap:6px;font-size:14px;color:var(--zc-stone)}
+.zc-in{display:flex;align-items:center;gap:10px}
+.zc-in input{width:130px;flex:none;padding:10px 12px;border-radius:10px;border:1px solid var(--zc-line);background:var(--zc-bg);color:var(--zc-stone);font:500 15px 'JetBrains Mono',monospace}
+.zc-in input:focus{outline:2px solid var(--zc-gold);outline-offset:1px}
+.zc-in input[aria-invalid="true"]{border-color:#ff8a7a}
+.zc-in em{font-style:normal;font-size:12px;color:var(--zc-dim)}
+.zc-sim-form .btn{justify-self:start;background:none;cursor:pointer}
+.zc-sim-out .zc-kpi b{font-size:28px}
+.zc-sim-out .zc-kpi b.neg{color:#ff8a7a}
+.zc-sim-out .zc-kpi i{color:var(--zc-dim)}
+.zc-sim-chart{margin:18px 0 0;border:1px solid var(--zc-line);border-radius:14px;padding:14px;background:rgba(14,33,43,.5)}
+.zc-sim-chart svg{width:100%;height:auto;display:block}
+.zc-sim-chart figcaption{font-size:12.5px;color:var(--zc-dim);margin-top:6px}
+.zc-warn{border-left-color:var(--zc-gold);background:rgba(201,166,72,.07)}
+@media(max-width:900px){.zc-sim{grid-template-columns:1fr}}

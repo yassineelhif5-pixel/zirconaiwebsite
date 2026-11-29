@@ -199,7 +199,7 @@ a.zc-card{display:block}a.zc-card:hover{transform:translateY(-3px)}
 .zc-form .req{color:var(--zc-gold)}
 
 /* footer links */
-.zc-footer-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:34px 0 10px;border-top:1px solid var(--zc-line);margin-top:30px}
+.zc-footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;padding:34px 0 10px;border-top:1px solid var(--zc-line);margin-top:30px}
 .zc-footer-links div{display:flex;flex-direction:column;gap:8px}
 .zc-fl-title{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--zc-gold);margin-bottom:4px}
 .zc-footer-links a{font-size:14px;color:var(--zc-dim)}

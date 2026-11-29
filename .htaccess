@@ -17,6 +17,14 @@ RewriteRule ^en-smart-tower-project\.html$ /en-smart-tower.html [R=301,L]
 RewriteRule ^(expertise-ia|services)\.html$ /transformation-ia.html [R=301,L]
 RewriteRule ^en-ai-solutions\.html$ /en.html [R=301,L]
 RewriteRule ^ai-team/?$ /ai-team.html [R=301,L]
+# Rubrique Réalisations : URL propres (réécriture interne) et redirection des anciennes formes .html
+RewriteCond %{THE_REQUEST} \s/(success-stories|temoignages|ai-business-roi|case-studies)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/success-stories-14-companies\.html[\s?]
+RewriteRule ^ /success-stories/14-companies [R=301,L]
+RewriteRule ^ai-skills/?$ /ai-skills.html [R=301,L]
+RewriteRule ^success-stories/14-companies/?$ success-stories-14-companies.html [L]
+RewriteRule ^(success-stories|temoignages|ai-business-roi|case-studies)/?$ $1.html [L]
 <FilesMatch "^(\.(?!well-known)|wp-config|_headers$|_redirects$|.*\.(sql|md|bak|env|py|toml)$)">
   Require all denied
 </FilesMatch>

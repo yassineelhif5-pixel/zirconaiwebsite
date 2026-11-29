@@ -3,6 +3,7 @@ import re, json, sys, pathlib, html as H
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from v2_data import *
 from v2_agents import AGENTS, STATUS_LABEL, portrait
+from v2_success import build_success_pages, skills_matrix_section
 
 ROOT = pathlib.Path(sys.argv[1])
 BASE = "https://zirconai.fr/"
@@ -62,14 +63,15 @@ NAV = {
   ("Équipe IA", "team", [("Nos agents", "ai-team.html", "14 intelligences spécialisées"), ("Intelligence connectée", "ai-team.html#connected", None), ("Parler à Victor", "ai-team.html#victor", "Orchestrateur IA en chef")]),
   ("Transformation IA", "transfo", [("Stratégie IA", "transformation-ia.html#strategie", None), ("Architecture IA", "transformation-ia.html#architecture", None), ("Migration intelligente", "migration-intelligente.html", "De l'IT traditionnelle à l'organisation intelligente"), ("IA locale & privée", "transformation-ia.html#ia-locale", None), ("Cloud & IA hybride", "transformation-ia.html#cloud", None)]),
   ("AI Skills", "skills", [("Skills Engineering", "ai-skills.html", None), ("AI Cost Intelligence", "ai-cost-intelligence.html", "Budgets, tokens, modèles"), ("Token Optimization", "ai-cost-intelligence.html#token", None), ("Galerie de Skills", "ai-skills.html#galerie", None)]),
-  ("Technologie", "tech", [("Écosystème IA", "technologies.html", None), ("Fournisseurs technologiques", "technologies.html#fournisseurs", None), ("Démonstrations d'architecture", "technologies.html#demos", None), ("Success stories mondiales", "etudes-de-cas.html", None)]),
+  ("Technologie", "tech", [("Écosystème IA", "technologies.html", None), ("Fournisseurs technologiques", "technologies.html#fournisseurs", None), ("Démonstrations d'architecture", "technologies.html#demos", None)]),
+  ("Réalisations", "realisations", [("Nos réalisations", "/success-stories", "Vue d'ensemble et indicateurs"), ("Entreprises accompagnées", "/success-stories/14-companies", "Fiches de réalisation"), ("Études de cas", "/case-studies", None), ("Témoignages", "/temoignages", None), ("ROI & simulateur", "/ai-business-roi", "Estimez la rentabilité de votre projet"), ("AI Skills livrées", "ai-skills.html#matrice", None), ("Success stories mondiales", "etudes-de-cas.html", "Analyses indépendantes")]),
  ],
  "en": [
   ("Products", "produits", [("Smart Tower", "en-smart-tower.html", "AI project management — free trial"), ("GrowthAI", "en-growthai.html", "SEO, GEO & prospecting — available"), ("ZirconAI Migration", "en-zirconai-migration.html", "Data & document migration — 3 Jan 2027"), ("SaaS Control Tower", "en-saas-control-tower.html", "Development AI control — beta"), ("DOCYRA AI", "en-docyra-ai.html", "AI document management — coming soon"), ("ZirconAI Academy", "en-zirconai-academy.html", "AI learning — coming soon")]),
   ("AI Team", "team", [("Meet our agents", "en-ai-team.html", "14 specialised intelligences"), ("Connected intelligence", "en-ai-team.html#connected", None), ("Talk to Victor", "en-ai-team.html#victor", "Chief AI Orchestrator")]),
   ("AI Transformation", "transfo", [("AI transformation (FR)", "transformation-ia.html", None), ("Intelligent migration (FR)", "migration-intelligente.html", None)]),
   ("AI Skills", "skills", [("AI Cost Intelligence", "en-ai-cost-intelligence.html", "Budgets, tokens, models"), ("Token Optimization", "en-ai-cost-intelligence.html#token", None), ("Skills gallery (FR)", "ai-skills.html#galerie", None)]),
-  ("Technology", "tech", [("AI ecosystem (FR)", "technologies.html", None), ("Global success stories (FR)", "etudes-de-cas.html", None)]),
+  ("Technology", "tech", [("AI ecosystem (FR)", "technologies.html", None), ("Global success stories (FR)", "etudes-de-cas.html", None), ("Our track record (FR)", "/success-stories", None), ("AI ROI simulator (FR)", "/ai-business-roi", None)]),
  ]}
 
 
@@ -99,6 +101,7 @@ FOOT_LINKS = {
         ("Équipe IA", [("Nos agents", "ai-team.html"), ("Intelligence connectée", "ai-team.html#connected"), ("Parler à Victor", "ai-team.html#victor"), ("Ziricon — architecte IA", "ziricon-assistant.html")]),
         ("Transformation", [("Transformation IA", "transformation-ia.html"), ("Migration intelligente", "migration-intelligente.html"), ("Cybersécurité IA", "security.html"), ("Méthode", "methode.html")]),
         ("AI Skills & Tech", [("AI Skills", "ai-skills.html"), ("AI Cost Intelligence", "ai-cost-intelligence.html"), ("Écosystème IA", "technologies.html"), ("Success stories", "etudes-de-cas.html")]),
+        ("Réalisations", [("Nos réalisations", "/success-stories"), ("Entreprises accompagnées", "/success-stories/14-companies"), ("Études de cas", "/case-studies"), ("Témoignages", "/temoignages"), ("ROI & simulateur", "/ai-business-roi")]),
         ("ZirconAI", [("À propos", "apropos.html"), ("Blog", "blog.html"), ("Contact", "contact.html"), ("English", "en.html"), (MAIL, "mailto:" + MAIL)])],
  "en": [("Products", [("Smart Tower", "en-smart-tower.html"), ("GrowthAI", "en-growthai.html"), ("ZirconAI Migration", "en-zirconai-migration.html"), ("SaaS Control Tower", "en-saas-control-tower.html"), ("DOCYRA AI", "en-docyra-ai.html"), ("ZirconAI Academy", "en-zirconai-academy.html")]),
         ("AI Team", [("Meet our agents", "en-ai-team.html"), ("Talk to Victor", "en-ai-team.html#victor")]),
@@ -139,7 +142,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=4"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=5"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)
@@ -419,7 +422,7 @@ body += section("Success stories mondiales", "Comment les grandes organisations 
                 grid([card(c["company"], c["theme"], kicker="Étude de cas technologique mondiale — analyse indépendante", href="etudes-de-cas.html#" + c["company"].lower().replace(" ", "-"), more="Lire l'analyse") for c in CASES], "cols-3") +
                 '<p class="zc-note">Ces organisations ne sont pas clientes de ZirconAI. Analyses indépendantes fondées sur des sources publiques.</p>', alt=True)
 body += section("Témoignages clients", "Votre histoire de transformation pourrait être la prochaine",
-                '<p class="zc-intro">Nous publierons ici uniquement des témoignages réels, avec l\'autorisation de nos clients.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation")]))
+                '<p class="zc-intro">Nous publierons ici uniquement des témoignages réels, avec l\'autorisation de nos clients.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation"), ("Nos réalisations", "/success-stories"), ("Témoignages", "/temoignages")]))
 body += faq(home_faq, "fr") + cta_band("fr")
 web = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "#website", "name": "ZirconAI", "url": BASE, "inLanguage": ["fr-FR", "en"], "publisher": {"@id": BASE + "#organization"}}
 built.append(page("index.html", "fr", "ZirconAI | Expert IA : SaaS intelligents, agents IA & transformation IA",
@@ -623,6 +626,7 @@ body = hero("AI Skills", "Donnez aux modèles d'IA les compétences pour travail
 body += section("Services", "ZirconAI AI Skills Engineering", '<ul class="zc-feats">' + "".join(f"<li>{e(s)}</li>" for s in services) + "</ul>")
 body += section("Galerie", "Galerie officielle des Skills", filt + f'<div class="zc-grid cols-3" id="zc-skills">{"".join(skills_cards)}</div>' +
                 '<p class="zc-note">Statuts : <b>Intégrée</b> — utilisée dans un produit ZirconAI ; <b>Disponible</b> — prête à être déployée chez un client ; <b>Démonstration</b> — présentée à titre illustratif, liée à un produit en préparation.</p>', sid="galerie", alt=True)
+body += skills_matrix_section(globals())
 body += cta_band("fr", "Construisons les Skills de vos modèles", "Parlez-nous de vos tâches métier : nous concevons les Skills, les intégrons à vos modèles et les maintenons dans le temps.")
 built.append(page("ai-skills.html", "fr", "AI Skills Engineering — Skills IA propriétaires pour modèles multi-fournisseurs | ZirconAI",
                   "ZirconAI conçoit, intègre, évalue, versionne et maintient des AI Skills propriétaires : gestion de projet, documents, OCR, architecture, orchestration multi-modèles, SQL, DevOps, tests, automatisation, RAG et maîtrise des coûts IA.",
@@ -725,7 +729,7 @@ body = hero("Success stories mondiales", "Success stories IA mondiales & études
             [("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation")], crumbs=[("Accueil", "index.html"), ("Success stories", None)])
 body += section("Études de cas", "Trois organisations, trois schémas d'adoption", '<div class="zc-grid" style="grid-template-columns:1fr">' + "".join(cases_html) + "</div>")
 body += section("Témoignages clients ZirconAI", "Votre histoire de transformation pourrait être la prochaine",
-                '<p class="zc-intro">Cette section accueillera uniquement des témoignages réels de clients ZirconAI, publiés avec leur autorisation.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation")]), alt=True)
+                '<p class="zc-intro">Cette section accueillera uniquement des témoignages réels de clients ZirconAI, publiés avec leur autorisation.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation"), ("Témoignages", "/temoignages"), ("Études de cas ZirconAI", "/case-studies")]), alt=True)
 built.append(page("etudes-de-cas.html", "fr", "Success stories IA mondiales : Morgan Stanley, Moderna, Siemens — analyses indépendantes | ZirconAI",
                   "Analyses indépendantes de trois adoptions de l'IA documentées publiquement : Morgan Stanley (assistants de connaissance avec OpenAI), Moderna (ChatGPT Enterprise) et Siemens (Industrial Copilot avec Microsoft). Sources et dates citées.",
                   body, [("Accueil", "index.html"), ("Success stories", "etudes-de-cas.html")], arts, active="tech", og_type="article"))
@@ -780,6 +784,9 @@ blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog Zirc
 built.append(page("blog.html", "fr", "Blog ZirconAI — IA, agents, données et cybersécurité",
                   "Le blog de ZirconAI : analyses sur l'intelligence artificielle en entreprise, la protection des données face à l'IA, les agents IA, les AI Skills et la maîtrise des coûts de l'IA.",
                   body, [("Accueil", "index.html"), ("Blog", "blog.html")], [blog_ld]))
+
+# ---------------- RÉALISATIONS (success stories, témoignages, ROI, études de cas)
+built += build_success_pages(globals())
 
 print("built", len(built), "pages:", " ".join(built))
 json.dump({"nav_fr": header("fr", None, None), "footer_fr": footer("fr")}, open(pathlib.Path(__file__).parent / "v2_chrome.json", "w"), ensure_ascii=False)

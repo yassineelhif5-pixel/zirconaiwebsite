@@ -38,7 +38,7 @@ META = {
                      "Victor, Nathalie, Rodolphe, Saphir, Samantha… Découvrez les 14 agents IA spécialisés de ZirconAI, leurs rôles, Skills et collaborations."),
     "en-ai-team.html": ("AI Team: 14 Specialised AI Agents Led by Victor | ZirconAI",
                         "Victor, Nathalie, Rodolphe, Saphir, Samantha… Meet ZirconAI's 14 specialised AI agents, their roles, Skills and collaborations."),
-    "ai-skills.html": ("AI Skills Engineering : Skills IA sur mesure | ZirconAI",
+    "ai-skills.html": ("AI Skills : compétences IA livrées et Skills sur mesure | ZirconAI",
                        "Conception, intégration multi-modèles, évaluation et maintenance d'AI Skills : gestion de projet, documents, RAG, SQL, DevOps, coûts IA."),
     "ai-cost-intelligence.html": ("Optimisation des coûts IA et des tokens | ZirconAI",
                                   "Budgets IA, optimisation des tokens, routage intelligent des modèles, prévision des dépenses : maîtrisez les coûts de votre IA."),
@@ -62,6 +62,16 @@ META = {
                      "ZirconAI, entreprise technologique de l'intelligence artificielle basée à Paris : SaaS, agents IA, transformation IA. France, Europe, Maghreb."),
     "ziricon-assistant.html": ("Ziricon : assistant IA architecte de solutions (gratuit)",
                                "Ziricon, l'architecte IA gratuit de ZirconAI : cadrez une mission technique, comparez des options d'architecture et générez un document."),
+    "success-stories.html": ("Nos réalisations : transformations IA accompagnées | ZirconAI",
+                             "Réalisations ZirconAI : entreprises accompagnées, solutions IA livrées, AI Skills, études de cas, témoignages et ROI mesuré."),
+    "success-stories-14-companies.html": ("Entreprises accompagnées en transformation IA | ZirconAI",
+                                          "Fiches des entreprises accompagnées par ZirconAI : problématique, solution IA, compétences, technologies et résultats vérifiés."),
+    "temoignages.html": ("Témoignages clients : transformation IA | ZirconAI",
+                         "Retours d'expérience de dirigeants, d'équipes techniques et d'utilisateurs métiers accompagnés par ZirconAI, publiés avec autorisation."),
+    "ai-business-roi.html": ("ROI de l'IA : méthode et simulateur gratuit | ZirconAI",
+                             "Mesurez la rentabilité de vos projets IA : formules du ROI, gains constatés ou estimés, coûts des tokens et simulateur ROI gratuit."),
+    "case-studies.html": ("Études de cas : transformations IA réelles | ZirconAI",
+                          "Études de cas ZirconAI en 12 étapes : problème, analyse, solution IA, architecture, AI Skills, résultats opérationnels et économiques."),
 }
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")

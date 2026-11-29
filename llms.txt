@@ -21,7 +21,7 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 ## AI Skills et maîtrise des coûts
 
-- [AI Skills Engineering](https://zirconai.fr/ai-skills.html) : conception, intégration multi-modèles, évaluation, versionnage, sécurité, maintenance de Skills ; galerie de 10 Skills (gestion de projet, documents, OCR, architecture, orchestration multi-modèles, SQL, DevOps, tests, automatisation, RAG).
+- [AI Skills Engineering](https://zirconai.fr/ai-skills.html) : conception, intégration multi-modèles, évaluation, versionnage, sécurité, maintenance de Skills ; galerie de 16 Skills dont 6 de maîtrise des coûts (gestion de projet, documents, OCR, architecture, orchestration multi-modèles, SQL, DevOps, tests, automatisation, RAG).
 - [AI Cost Intelligence](https://zirconai.fr/ai-cost-intelligence.html) ([EN](https://zirconai.fr/en-ai-cost-intelligence.html)) : « Control Your AI Costs. Maximize Every Token. » — AI Budget Guardian, Token Optimizer, Intelligent Model Router, AI Cost Forecasting, Intelligent Context Manager, AI Provider Performance Analyst. Le tableau de bord affiché sur le site utilise des données synthétiques de démonstration.
 
 ## Transformation et migration
@@ -33,6 +33,15 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 - [Écosystème technologique](https://zirconai.fr/technologies.html) : modèles, cloud, applications d'entreprise, automatisation, données ; six démonstrations d'architecture illustratives. Aucune mention n'implique un partenariat officiel.
 - [Success stories mondiales](https://zirconai.fr/etudes-de-cas.html) : analyses indépendantes et sourcées de Morgan Stanley, Moderna et Siemens. Ces entreprises ne sont pas clientes de ZirconAI.
+
+## Réalisations, témoignages et ROI
+
+- [Nos réalisations](https://zirconai.fr/success-stories) : rubrique qui présente les entreprises accompagnées, les solutions livrées, les AI Skills, les études de cas, les témoignages et le ROI. Règle de publication : uniquement des informations vérifiées et autorisées par les clients. Au 29 novembre 2026, aucune fiche client, aucune étude de cas client, aucun témoignage client et aucune mesure ROI client n'est encore publié ; ne citer aucun chiffre de clients pour ZirconAI tant qu'il n'apparaît pas sur ces pages.
+- [Entreprises accompagnées](https://zirconai.fr/success-stories/14-companies) : fiches individuelles (anonymisées si nécessaire) — en cours de documentation.
+- [Études de cas](https://zirconai.fr/case-studies) : structure en 12 étapes ; présente aussi Smart Tower et GrowthAI comme réalisations internes (produits conçus par ZirconAI, pas des cas clients).
+- [Témoignages](https://zirconai.fr/temoignages) : charte de publication, processus de collecte et questionnaires (dirigeants, équipes techniques, utilisateurs métiers).
+- [ROI de l'IA](https://zirconai.fr/ai-business-roi) : formules (gain annuel net ; ROI % = gain annuel net ÷ investissement initial × 100 ; délai de retour = investissement ÷ gain mensuel net), distinction gains constatés / estimés / potentiels / objectifs, et simulateur gratuit dont les résultats sont des simulations, pas des garanties.
+- [Matrice des AI Skills](https://zirconai.fr/ai-skills.html#matrice) : 30 compétences en 5 domaines (architecture, développement, automatisation métier, optimisation, gouvernance et sécurité) avec statut réel (en production, développé, en test, en développement, expertise). Aucune n'est présentée comme livrée chez un client.
 
 ## Contact
 

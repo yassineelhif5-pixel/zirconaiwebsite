@@ -12,3 +12,10 @@
 /en-ai-solutions.html               /en.html                  301
 /services.html                      /transformation-ia.html   301
 /ai-team/                           /ai-team.html             301
+# Rubrique Réalisations : URL propres (200 = réécriture interne)
+/ai-skills                          /ai-skills.html                     301
+/success-stories/14-companies       /success-stories-14-companies.html  200
+/success-stories                    /success-stories.html               200
+/temoignages                        /temoignages.html                   200
+/ai-business-roi                    /ai-business-roi.html               200
+/case-studies                       /case-studies.html                  200
