@@ -138,7 +138,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=2"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=3"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)

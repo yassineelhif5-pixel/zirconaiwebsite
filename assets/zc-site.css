@@ -61,7 +61,8 @@ a.zc-card{display:block}a.zc-card:hover{transform:translateY(-3px)}
 .zc-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .st-available{color:#66e291}.st-busy{color:#E7C468}.st-offline{color:#9aa4ad}.st-soon{color:#8fb7ff}
 .st-integrated{color:#66e291}.st-demo{color:#d7a7ff}.st-compatible{color:#9fd3d3}
-.zc-card .zc-badge{position:absolute;top:18px;right:18px}
+.zc-card .zc-badge{position:static;align-self:flex-start;width:fit-content;margin-bottom:14px}
+.zc-card>.zc-badge+.zc-kicker{margin-top:0!important}
 
 /* pillars */
 .zc-pillar .zc-num{font-family:'Fraunces',serif;font-size:42px;color:rgba(201,166,72,.35);line-height:1}
