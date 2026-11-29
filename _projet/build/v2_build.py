@@ -115,7 +115,7 @@ FOOT_LINKS = {
 
 def social_html(lang):
     label = "Suivez ZirconAI" if lang == "fr" else "Follow ZirconAI"
-    links = "".join(f'<a class="zc-social" href="{u}" rel="noopener me" target="_blank" aria-label="ZirconAI sur {n}" title="{n}"><span aria-hidden="true">{g}</span>{n}</a>' for n, u, g in SOCIAL)
+    links = "".join(f'<a class="zc-social" href="{u}" rel="noopener me" target="_blank" aria-label="ZirconAI sur {n}" title="{n}"><span aria-hidden="true">{e(g)}</span>{n}</a>' for n, u, g in SOCIAL)
     return f'\n<span class="footer-kicker">{label}</span>\n<div class="footer-social" aria-label="{label}">{links}</div>'
 
 
