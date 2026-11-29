@@ -89,7 +89,7 @@ AGENTS = [
          desc=("Elias travaille la visibilité : SEO, GEO (visibilité dans les moteurs de réponse IA), contenus et positionnement.",
                "Elias works on visibility: SEO, GEO (visibility in AI answer engines), content and positioning."),
          caps=(["Stratégie SEO et GEO", "Plans de contenu", "Analyse de positionnement", "Veille concurrentielle"], ["SEO and GEO strategy", "Content plans", "Positioning analysis", "Competitive monitoring"]),
-         skills=["Enterprise Knowledge & RAG"], tools=(["Outils d'analyse web", "CMS (brouillons)"], ["Web analytics", "CMS (drafts)"]),
+         skills=["Enterprise Knowledge & RAG"], tools=(["GrowthAI", "Outils d'analyse web", "CMS (brouillons)"], ["GrowthAI", "Web analytics", "CMS (drafts)"]),
          collab=["victor", "clara", "noemie"]),
     dict(id="maya", name="MAYA", hue=350, status="soon",
          role=("Assistante RH IA", "AI Human Resources Assistant"), quote=None,

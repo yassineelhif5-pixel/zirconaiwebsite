@@ -33,12 +33,12 @@ footer_tpl = footer_tpl.replace("Cyber Security</span>", "AI Agents</span>", 1).
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#organization", "name": "ZirconAI", "url": BASE,
        "logo": BASE + "assets/zirconai-logo.webp", "email": MAIL, "slogan": "Intelligence Engineered. Automation Reimagined.",
-       "description": "ZirconAI est une entreprise SaaS native IA qui conçoit, publie et exploite des produits SaaS intelligents (Smart Tower Project, DOCYRA AI, ZirconAI Academy), des agents IA propriétaires et des AI Skills spécialisées, et accompagne la transformation IA des entreprises.",
+       "description": "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, intégration et migration, sécurité et maîtrise des coûts de l'IA, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, DOCYRA AI, ZirconAI Academy).",
        "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
        "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration"],
        "contactPoint": {"@type": "ContactPoint", "email": MAIL, "contactType": "sales", "availableLanguage": ["French", "English"], "url": BASE + "contact.html"},
-       "sameAs": [BLOG_URL, TOWER]}
+       "sameAs": [BLOG_URL, TOWER, GROWTH]}
 
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
@@ -57,14 +57,14 @@ def faq_ld(qa):
 # ------------------------------------------------------------------ navigation
 NAV = {
  "fr": [
-  ("Produits", "produits", [("Smart Tower", "smart-tower.html", "Gestion de projet IA — disponible"), ("DOCYRA AI", "docyra-ai.html", "Gestion documentaire IA — bientôt"), ("ZirconAI Academy", "zirconai-academy.html", "Formation IA — bientôt"), ("Tous les produits", "produits.html", None)]),
+  ("Produits", "produits", [("Smart Tower", "smart-tower.html", "Gestion de projet IA — essai gratuit"), ("GrowthAI", "growthai.html", "SEO, GEO & prospection — disponible"), ("DOCYRA AI", "docyra-ai.html", "Gestion documentaire IA — bientôt"), ("ZirconAI Academy", "zirconai-academy.html", "Formation IA — bientôt"), ("Tous les produits", "produits.html", None)]),
   ("Équipe IA", "team", [("Nos agents", "ai-team.html", "14 intelligences spécialisées"), ("Intelligence connectée", "ai-team.html#connected", None), ("Parler à Victor", "ai-team.html#victor", "Orchestrateur IA en chef")]),
   ("Transformation IA", "transfo", [("Stratégie IA", "transformation-ia.html#strategie", None), ("Architecture IA", "transformation-ia.html#architecture", None), ("Migration intelligente", "migration-intelligente.html", "De l'IT traditionnelle à l'organisation intelligente"), ("IA locale & privée", "transformation-ia.html#ia-locale", None), ("Cloud & IA hybride", "transformation-ia.html#cloud", None)]),
   ("AI Skills", "skills", [("Skills Engineering", "ai-skills.html", None), ("AI Cost Intelligence", "ai-cost-intelligence.html", "Budgets, tokens, modèles"), ("Token Optimization", "ai-cost-intelligence.html#token", None), ("Galerie de Skills", "ai-skills.html#galerie", None)]),
   ("Technologie", "tech", [("Écosystème IA", "technologies.html", None), ("Fournisseurs technologiques", "technologies.html#fournisseurs", None), ("Démonstrations d'architecture", "technologies.html#demos", None), ("Success stories mondiales", "etudes-de-cas.html", None)]),
  ],
  "en": [
-  ("Products", "produits", [("Smart Tower", "en-smart-tower.html", "AI project management — available"), ("DOCYRA AI", "en-docyra-ai.html", "AI document management — coming soon"), ("ZirconAI Academy", "en-zirconai-academy.html", "AI learning — coming soon")]),
+  ("Products", "produits", [("Smart Tower", "en-smart-tower.html", "AI project management — free trial"), ("GrowthAI", "en-growthai.html", "SEO, GEO & prospecting — available"), ("DOCYRA AI", "en-docyra-ai.html", "AI document management — coming soon"), ("ZirconAI Academy", "en-zirconai-academy.html", "AI learning — coming soon")]),
   ("AI Team", "team", [("Meet our agents", "en-ai-team.html", "14 specialised intelligences"), ("Connected intelligence", "en-ai-team.html#connected", None), ("Talk to Victor", "en-ai-team.html#victor", "Chief AI Orchestrator")]),
   ("AI Transformation", "transfo", [("AI transformation (FR)", "transformation-ia.html", None), ("Intelligent migration (FR)", "migration-intelligente.html", None)]),
   ("AI Skills", "skills", [("AI Cost Intelligence", "en-ai-cost-intelligence.html", "Budgets, tokens, models"), ("Token Optimization", "en-ai-cost-intelligence.html#token", None), ("Skills gallery (FR)", "ai-skills.html#galerie", None)]),
@@ -94,12 +94,12 @@ def header(lang, active, alt):
 
 
 FOOT_LINKS = {
- "fr": [("Produits", [("Smart Tower", "smart-tower.html"), ("DOCYRA AI", "docyra-ai.html"), ("ZirconAI Academy", "zirconai-academy.html"), ("Tous les produits", "produits.html")]),
+ "fr": [("Produits", [("Smart Tower", "smart-tower.html"), ("GrowthAI", "growthai.html"), ("DOCYRA AI", "docyra-ai.html"), ("ZirconAI Academy", "zirconai-academy.html"), ("Tous les produits", "produits.html")]),
         ("Équipe IA", [("Nos agents", "ai-team.html"), ("Intelligence connectée", "ai-team.html#connected"), ("Parler à Victor", "ai-team.html#victor"), ("Ziricon — architecte IA", "ziricon-assistant.html")]),
         ("Transformation", [("Transformation IA", "transformation-ia.html"), ("Migration intelligente", "migration-intelligente.html"), ("Cybersécurité IA", "security.html"), ("Méthode", "methode.html")]),
         ("AI Skills & Tech", [("AI Skills", "ai-skills.html"), ("AI Cost Intelligence", "ai-cost-intelligence.html"), ("Écosystème IA", "technologies.html"), ("Success stories", "etudes-de-cas.html")]),
         ("ZirconAI", [("À propos", "apropos.html"), ("Blog", "blog.html"), ("Contact", "contact.html"), ("English", "en.html"), (MAIL, "mailto:" + MAIL)])],
- "en": [("Products", [("Smart Tower", "en-smart-tower.html"), ("DOCYRA AI", "en-docyra-ai.html"), ("ZirconAI Academy", "en-zirconai-academy.html")]),
+ "en": [("Products", [("Smart Tower", "en-smart-tower.html"), ("GrowthAI", "en-growthai.html"), ("DOCYRA AI", "en-docyra-ai.html"), ("ZirconAI Academy", "en-zirconai-academy.html")]),
         ("AI Team", [("Meet our agents", "en-ai-team.html"), ("Talk to Victor", "en-ai-team.html#victor")]),
         ("AI Skills", [("AI Cost Intelligence", "en-ai-cost-intelligence.html"), ("Token Optimization", "en-ai-cost-intelligence.html#token")]),
         ("French site", [("Accueil (FR)", "index.html"), ("Transformation IA", "transformation-ia.html"), ("Success stories", "etudes-de-cas.html")]),
@@ -231,7 +231,7 @@ L = lambda pair, lang: pair[0] if lang == "fr" else pair[1]
 
 # ------------------------------------------------------------------ shared blocks
 def pillars(lang):
-    P = [(("Produits SaaS intelligents", "Intelligent SaaS Products"), ("ZirconAI conçoit, publie, exploite et maintient ses propres produits SaaS : Smart Tower Project, DOCYRA AI et ZirconAI Academy.", "ZirconAI designs, publishes, operates and maintains its own SaaS products: Smart Tower Project, DOCYRA AI and ZirconAI Academy."), ("produits.html", "en-smart-tower.html")),
+    P = [(("Produits SaaS intelligents", "Intelligent SaaS Products"), ("ZirconAI conçoit, publie, exploite et maintient ses propres produits SaaS : Smart Tower Project, GrowthAI, DOCYRA AI et ZirconAI Academy.", "ZirconAI designs, publishes, operates and maintains its own SaaS products: Smart Tower Project, GrowthAI, DOCYRA AI and ZirconAI Academy."), ("produits.html", "en-smart-tower.html")),
          (("Agents IA propriétaires & intelligence connectée", "Proprietary AI Agents & Connected Intelligence"), ("Une équipe de 14 agents spécialisés, orchestrés par Victor, avec des rôles, des Skills, des outils et des permissions définis.", "A team of 14 specialised agents orchestrated by Victor, with defined roles, Skills, tools and permissions."), ("ai-team.html", "en-ai-team.html")),
          (("AI Skills : conception, optimisation, maintenance", "AI Skills Engineering, Optimization & Maintenance"), ("Des capacités spécialisées qui donnent aux modèles d'IA des méthodes, des connaissances et des outils — dont la maîtrise des coûts et des tokens.", "Specialised capabilities that give AI models methods, knowledge and tools — including cost and token control."), ("ai-skills.html", "en-ai-cost-intelligence.html")),
          (("Transformation IA & migration intelligente", "Enterprise AI Transformation & Intelligent Migration"), ("De l'IT traditionnelle à l'organisation intelligente, connectée et propulsée par l'IA, de bout en bout.", "From traditional IT to intelligent, connected, AI-powered organisations, end to end."), ("transformation-ia.html", "transformation-ia.html"))]
@@ -244,20 +244,23 @@ def pillars(lang):
 
 def product_cards(lang, link_key=None):
     out = []
-    for key in ("tower", "docyra", "academy"):
+    for key in ("tower", "growth", "docyra", "academy"):
         p = PRODUCTS[key]
         st = "st-available" if p["status"] == "available" else "st-soon"
         slug = p["fr_slug"] if lang == "fr" else p["en_slug"]
         if key == "tower":
-            ctas = [(L(("Découvrir Smart Tower", "Discover Smart Tower"), lang), slug), (L(("Accéder à la plateforme", "Access Platform"), lang), TOWER)]
+            ctas = [(L(("Essayer gratuitement Smart Tower", "Try Smart Tower for free"), lang), TOWER), (L(("Découvrir Smart Tower", "Discover Smart Tower"), lang), slug)]
+        elif key == "growth":
+            ctas = [(L(("Accéder à GrowthAI", "Open GrowthAI"), lang), GROWTH), (L(("Découvrir GrowthAI", "Discover GrowthAI"), lang), slug)]
         elif key == "docyra":
             ctas = [(L(("Découvrir DOCYRA AI", "Discover DOCYRA AI"), lang), slug), (L(("Rejoindre la liste d'attente", "Join Waiting List"), lang), ("contact.html" if lang == "fr" else "en-contact.html") + "?interet=DOCYRA%20AI")]
         else:
             ctas = [(L(("Découvrir l'Academy", "Discover the Academy"), lang), slug), (L(("Être informé du lancement", "Get launch updates"), lang), ("contact.html" if lang == "fr" else "en-contact.html") + "?interet=ZirconAI%20Academy")]
-        out.append(f'''<div class="zc-card zc-product"><span class="zc-badge {st}">{e(L(PSTATUS[p["status"]], lang))}</span>
+        label = L(PSTATUS[p["status"]], lang) + (L((" · Essai gratuit", " · Free trial"), lang) if key == "tower" else "")
+        out.append(f'''<div class="zc-card zc-product"><span class="zc-badge {st}">{e(label)}</span>
 <span class="zc-kicker">{e(L(p["cat"], lang))}</span><h3 style="font-size:26px">{e(p["name"])}</h3>
 <p style="color:#E7C468;font-family:Fraunces,serif;font-style:italic">{e(L(p["pos"], lang))}</p><p>{e(L(p["msg"], lang))}</p>{btns(ctas)}</div>''')
-    return grid(out, "cols-3")
+    return grid(out)
 
 
 def agents_json(lang):
@@ -362,22 +365,41 @@ def product_features(p, lang):
 # ================================================================== PAGES
 built = []
 
+EXPERTISE = [
+    (("Stratégie & conseil IA", "AI strategy & advisory"), ("Maturité IA, cas d'usage, feuille de route, adoption.", "AI maturity, use cases, roadmap, adoption."), "transformation-ia.html#strategie"),
+    (("Architecture IA", "AI architecture"), ("Architecture d'entreprise, multi-agent, hybride, intégration des LLM.", "Enterprise, multi-agent and hybrid architecture, LLM integration."), "transformation-ia.html#architecture"),
+    (("Agents IA & automatisation", "AI agents & automation"), ("Agents spécialisés, orchestration, automatisation des processus.", "Specialised agents, orchestration, process automation."), "ai-team.html"),
+    (("AI Skills & coûts de l'IA", "AI Skills & AI costs"), ("Skills sur mesure, optimisation des tokens, routage des modèles, budgets.", "Custom Skills, token optimisation, model routing, budgets."), "ai-skills.html"),
+    (("IA locale, privée & cloud", "Local, private & cloud AI"), ("LLM on-premise, souveraineté des données, Azure, AWS, Google Cloud.", "On-premise LLMs, data sovereignty, Azure, AWS, Google Cloud."), "transformation-ia.html#ia-locale"),
+    (("Intégration & migration", "Integration & migration"), ("Connecteurs, API, migration des données et applications, RAG.", "Connectors, APIs, data and application migration, RAG."), "migration-intelligente.html"),
+    (("Sécurité & gouvernance de l'IA", "AI security & governance"), ("Protection des données, injection de prompt, RGPD, AI Act.", "Data protection, prompt injection, GDPR, AI Act."), "security.html"),
+    (("Produits SaaS & formation", "SaaS products & training"), ("Smart Tower (essai gratuit), GrowthAI, puis DOCYRA AI et ZirconAI Academy à venir.", "Smart Tower (free trial), GrowthAI, with DOCYRA AI and ZirconAI Academy coming soon."), "produits.html"),
+]
+
+
+def expertise(lang):
+    return grid([card(L(t, lang), L(d, lang), href=u, more="Découvrir" if lang == "fr" else "Discover") for t, d, u in EXPERTISE])
+
+
 # ---------------- HOME FR
 home_faq = [
-    ("Qu'est-ce que ZirconAI ?", "ZirconAI est une entreprise SaaS native IA basée à Paris. Elle conçoit, publie et exploite ses propres produits SaaS intelligents (Smart Tower Project, DOCYRA AI, ZirconAI Academy), développe des agents IA propriétaires et des AI Skills spécialisées, et accompagne la transformation IA des entreprises."),
-    ("Quels produits ZirconAI propose-t-elle ?", "Trois produits : Smart Tower Project, plateforme de gestion de projet propulsée par l'IA (disponible) ; DOCYRA AI, gestion documentaire intelligente (bientôt disponible) ; ZirconAI Academy, plateforme de formation à l'IA (bientôt disponible)."),
+    ("Qu'est-ce que ZirconAI ?", "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle intervient sur tout ce qui entoure l'IA : stratégie, architecture, agents IA, AI Skills, IA locale et cloud, automatisation, intégration, migration, sécurité, maîtrise des coûts et formation. Elle édite aussi ses propres produits SaaS : Smart Tower Project, GrowthAI, DOCYRA AI et ZirconAI Academy."),
+    ("Peut-on essayer Smart Tower gratuitement ?", f"Oui, ZirconAI offre un essai gratuit de Smart Tower Project, sa plateforme de gestion de projet propulsée par l'IA : {TOWER}"),
+    ("Quels produits ZirconAI propose-t-elle ?", "Quatre produits : Smart Tower Project, plateforme de gestion de projet propulsée par l'IA (disponible, essai gratuit) ; GrowthAI, SaaS de SEO, GEO et prospection (disponible) ; DOCYRA AI, gestion documentaire intelligente (bientôt disponible) ; ZirconAI Academy, plateforme de formation à l'IA (bientôt disponible)."),
     ("Qui est Victor ?", "Victor est l'orchestrateur IA en chef de ZirconAI : il analyse une demande, sélectionne les agents spécialisés adaptés et consolide leurs résultats. Sur ce site, Victor est disponible en mode accueil pour vous orienter."),
     ("Comment ZirconAI aide-t-elle à maîtriser les coûts de l'IA ?", "Avec des AI Skills dédiées : gestion des budgets IA, optimisation des tokens, routage intelligent entre modèles, prévision des dépenses, gestion du contexte et analyse de la performance des fournisseurs."),
     ("Comment contacter ZirconAI ?", f"Par le formulaire de la page Contact ou par e-mail à {MAIL}."),
 ]
-body = hero("ZirconAI · Entreprise SaaS native IA", "Construire la nouvelle génération de SaaS intelligents",
-            "ZirconAI conçoit, publie et exploite des produits SaaS intelligents, des agents IA propriétaires et des AI Skills spécialisées. Nous aidons aussi les entreprises à transformer leurs systèmes d'information en organisations intelligentes, connectées et propulsées par l'IA.",
-            [("Parler à Victor", "ai-team.html#victor", "victor"), ("Transformer votre entreprise avec l'IA", "transformation-ia.html")],
+body = hero("ZirconAI · Tout l'écosystème de l'IA", "L'IA de bout en bout : SaaS intelligents, agents IA et transformation des entreprises",
+            "Stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, intégration, migration, sécurité, maîtrise des coûts et formation : ZirconAI couvre tout ce qui entoure l'intelligence artificielle — et conçoit ses propres produits SaaS intelligents.",
+            [("Parler à Victor", "ai-team.html#victor", "victor"), ("Essayer Smart Tower gratuitement", TOWER)],
             slogan="Intelligence Engineered. Automation Reimagined.")
-body += section("Quatre piliers", "Une entreprise SaaS native IA, pas une agence", pillars("fr"),
-                intro="ZirconAI possède et exploite ses propres logiciels intelligents et développe des capacités IA propriétaires, sur quatre piliers complémentaires.")
-body += section("Produits", "Le catalogue officiel ZirconAI", product_cards("fr"), alt=True,
-                intro="Trois produits SaaS intelligents, conçus et exploités par ZirconAI.")
+body += section("Expertise IA à 360°", "Tout ce qui entoure l'IA, sous un même toit", expertise("fr"),
+                intro="Les produits SaaS ne sont qu'une partie de notre métier : ZirconAI accompagne les entreprises sur l'ensemble de leurs projets d'intelligence artificielle, du conseil à l'exploitation.")
+body += section("Quatre piliers", "Une entreprise technologique de l'IA, pas une simple agence", pillars("fr"),
+                intro="ZirconAI possède et exploite ses propres logiciels intelligents et développe des capacités IA propriétaires, sur quatre piliers complémentaires.", alt=True)
+body += section("Produits", "Le catalogue officiel ZirconAI", product_cards("fr"),
+                intro="Quatre produits SaaS intelligents, conçus et exploités par ZirconAI. Smart Tower (essai gratuit) et GrowthAI sont disponibles.")
 body += section("Équipe IA", "Rencontrez la main-d'œuvre intelligente de ZirconAI",
                 agents_grid("fr") + btns([("Voir toute l'équipe IA", "ai-team.html"), ("Parler à Victor", "ai-team.html#victor", "victor")]),
                 intro="Des agents spécialisés, configurés avec des rôles, des Skills, des outils et des permissions, qui collaborent sous l'orchestration de Victor.")
@@ -395,24 +417,27 @@ body += section("Témoignages clients", "Votre histoire de transformation pourra
                 '<p class="zc-intro">Nous publierons ici uniquement des témoignages réels, avec l\'autorisation de nos clients.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation")]))
 body += faq(home_faq, "fr") + cta_band("fr")
 web = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "#website", "name": "ZirconAI", "url": BASE, "inLanguage": ["fr-FR", "en"], "publisher": {"@id": BASE + "#organization"}}
-built.append(page("index.html", "fr", "ZirconAI | Produits SaaS intelligents & transformation IA des entreprises",
-                  "ZirconAI conçoit des produits SaaS intelligents, des agents IA propriétaires et des AI Skills spécialisées. Découvrez Smart Tower, DOCYRA AI, AI Cost Intelligence et la transformation IA des entreprises.",
+built.append(page("index.html", "fr", "ZirconAI | Expert IA : SaaS intelligents, agents IA & transformation IA",
+                  "ZirconAI couvre tout ce qui entoure l'IA : stratégie, architecture, agents IA, AI Skills, IA locale et cloud, migration, sécurité et coûts de l'IA. Essayez gratuitement Smart Tower, notre SaaS de gestion de projet IA.",
                   body, None, [web, faq_ld(home_faq)], alt="en.html"))
 
 # ---------------- HOME EN
 en_faq = [
-    ("What is ZirconAI?", "ZirconAI is an AI-native SaaS company based in Paris. It designs, publishes and operates its own intelligent SaaS products (Smart Tower Project, DOCYRA AI, ZirconAI Academy), develops proprietary AI agents and specialised AI Skills, and supports enterprise AI transformation."),
+    ("What is ZirconAI?", "ZirconAI is a Paris-based artificial intelligence technology company. It covers everything around AI: strategy, architecture, AI agents, AI Skills, local and cloud AI, automation, integration, migration, security, cost control and training — and it publishes its own SaaS products: Smart Tower Project, GrowthAI, DOCYRA AI and ZirconAI Academy."),
+    ("Can I try Smart Tower for free?", f"Yes, ZirconAI offers a free trial of Smart Tower Project, its AI-powered project management platform: {TOWER}"),
     ("Which products does ZirconAI offer?", "Smart Tower Project, an AI-powered project management platform (available); DOCYRA AI, intelligent document management (coming soon); and ZirconAI Academy, an AI learning platform (coming soon)."),
     ("Who is Victor?", "Victor is ZirconAI's Chief AI Orchestrator: he analyses a request, selects the right specialised agents and consolidates their results. On this website, Victor is available as a concierge to guide you."),
     ("How does ZirconAI help control AI costs?", "With dedicated AI Skills: AI budget management, token optimisation, intelligent model routing, cost forecasting, context management and provider performance analysis."),
 ]
-body = hero("ZirconAI · AI-Native SaaS Company", "Building the Next Generation of Intelligent SaaS",
-            "ZirconAI builds intelligent SaaS products, proprietary AI agents and specialised AI Skills — and helps businesses transform traditional information systems into intelligent, connected, AI-powered organisations.",
-            [("Talk to Victor", "en-ai-team.html#victor", "victor"), ("Transform Your Business With AI", "en-contact.html?interest=AI%20Transformation")],
+body = hero("ZirconAI · The whole AI ecosystem", "End-to-End AI: Intelligent SaaS, AI Agents and Enterprise Transformation",
+            "AI strategy and architecture, AI agents, AI Skills, local and cloud AI, automation, integration, migration, security, cost control and training: ZirconAI covers everything around artificial intelligence — and builds its own intelligent SaaS products.",
+            [("Talk to Victor", "en-ai-team.html#victor", "victor"), ("Try Smart Tower for free", TOWER)],
             slogan="Intelligence Engineered. Automation Reimagined.", lang="en")
-body += section("Four pillars", "An AI-native SaaS company, not an agency", pillars("en"),
+body += section("360° AI expertise", "Everything around AI, under one roof", expertise("en"),
+                intro="SaaS products are only part of what we do: ZirconAI supports companies across their whole artificial intelligence journey, from advisory to operations.")
+body += section("Four pillars", "An AI technology company, not just an agency", pillars("en"), alt=True,
                 intro="ZirconAI owns and operates its own intelligent software products and develops proprietary AI capabilities.")
-body += section("Products", "The official ZirconAI catalogue", product_cards("en"), alt=True)
+body += section("Products", "The official ZirconAI catalogue", product_cards("en"))
 body += section("AI Team", "Meet the ZirconAI Intelligent Workforce", agents_grid("en") + btns([("Meet all agents", "en-ai-team.html"), ("Talk to Victor", "en-ai-team.html#victor", "victor")]),
                 intro="Specialised agents configured with roles, Skills, tools and permissions, collaborating under Victor's orchestration.")
 body += section("AI Cost Intelligence", "Control Your AI Costs. Maximize Every Token.",
@@ -420,20 +445,20 @@ body += section("AI Cost Intelligence", "Control Your AI Costs. Maximize Every T
                 btns([("Optimize Your AI Costs", "en-ai-cost-intelligence.html"), ("Explore AI Cost Intelligence", "en-ai-cost-intelligence.html#dashboard")]), alt=True)
 body += faq(en_faq, "en") + cta_band("en")
 web_en = dict(web); web_en["@id"] = BASE + "en.html#website"; web_en["url"] = BASE + "en.html"
-built.append(page("en.html", "en", "ZirconAI | Intelligent SaaS Products & Enterprise AI Transformation",
-                  "ZirconAI builds intelligent SaaS products, proprietary AI agents and specialized AI Skills. Discover Smart Tower, DOCYRA AI, AI Cost Intelligence and enterprise AI transformation solutions.",
+built.append(page("en.html", "en", "ZirconAI | End-to-End AI: Intelligent SaaS, AI Agents & Enterprise AI Transformation",
+                  "ZirconAI covers everything around AI: strategy, architecture, AI agents, AI Skills, local and cloud AI, migration, security and AI costs. Try Smart Tower, our AI project management SaaS, for free.",
                   body, [("Home", "en.html")], [faq_ld(en_faq)], alt="index.html"))
 
 # ---------------- PRODUCTS catalogue
-body = hero("Produits", "Trois produits SaaS intelligents, conçus et exploités par ZirconAI",
-            "Smart Tower Project est disponible. DOCYRA AI et ZirconAI Academy sont en préparation : nous n'annonçons ni date de lancement ni fonctionnalité qui ne soit pas encore opérationnelle.",
+body = hero("Produits", "Quatre produits SaaS intelligents, conçus et exploités par ZirconAI",
+            "Smart Tower Project (avec essai gratuit) et GrowthAI sont disponibles. DOCYRA AI et ZirconAI Academy sont en préparation : nous n'annonçons ni date de lancement ni fonctionnalité qui ne soit pas encore opérationnelle.",
             [("Découvrir Smart Tower", "smart-tower.html"), ("Nous contacter", "contact.html")], crumbs=[("Accueil", "index.html"), ("Produits", None)])
 body += section("Catalogue", "Le catalogue officiel", product_cards("fr"))
 body += cta_band("fr")
 items = {"@context": "https://schema.org", "@type": "ItemList", "name": "Produits ZirconAI", "itemListElement": [
-    {"@type": "ListItem", "position": i + 1, "name": PRODUCTS[k]["name"], "url": BASE + PRODUCTS[k]["fr_slug"]} for i, k in enumerate(("tower", "docyra", "academy"))]}
-built.append(page("produits.html", "fr", "Produits SaaS intelligents ZirconAI — Smart Tower, DOCYRA AI, ZirconAI Academy",
-                  "Le catalogue officiel ZirconAI : Smart Tower Project (gestion de projet IA, disponible), DOCYRA AI (gestion documentaire IA, bientôt) et ZirconAI Academy (formation IA, bientôt).",
+    {"@type": "ListItem", "position": i + 1, "name": PRODUCTS[k]["name"], "url": BASE + PRODUCTS[k]["fr_slug"]} for i, k in enumerate(("tower", "growth", "docyra", "academy"))]}
+built.append(page("produits.html", "fr", "Produits SaaS intelligents ZirconAI — Smart Tower, GrowthAI, DOCYRA AI, ZirconAI Academy",
+                  "Le catalogue officiel ZirconAI : Smart Tower Project (gestion de projet IA, essai gratuit), GrowthAI (SEO, GEO et prospection), DOCYRA AI (gestion documentaire IA, bientôt) et ZirconAI Academy (formation IA, bientôt).",
                   body, [("Accueil", "index.html"), ("Produits", "produits.html")], [items], active="produits"))
 
 
@@ -442,11 +467,12 @@ def product_page(key, lang):
     p = PRODUCTS[key]
     fr = lang == "fr"
     slug, alt = (p["fr_slug"], p["en_slug"]) if fr else (p["en_slug"], p["fr_slug"])
-    st = ("st-available", L(PSTATUS["available"], lang)) if p["status"] == "available" else ("st-soon", L(PSTATUS["soon"], lang))
+    st = ("st-available", L(PSTATUS["available"], lang) + (L((" · Essai gratuit", " · Free trial"), lang) if key == "tower" else "")) if p["status"] == "available" else ("st-soon", L(PSTATUS["soon"], lang))
     contact = "contact.html" if fr else "en-contact.html"
     if key == "tower":
-        ctas = [(L(("Découvrir Smart Tower", "Discover Smart Tower"), lang), "#fonctionnalites"), (L(("Explorer les fonctionnalités", "Explore Features"), lang), "#fonctionnalites"), (L(("Accéder à la plateforme", "Access Platform"), lang), TOWER)]
-        ctas = [ctas[2], ctas[1]]
+        ctas = [(L(("Essayer gratuitement Smart Tower", "Try Smart Tower for free"), lang), TOWER), (L(("Explorer les fonctionnalités", "Explore Features"), lang), "#fonctionnalites")]
+    elif key == "growth":
+        ctas = [(L(("Accéder à GrowthAI", "Open GrowthAI"), lang), GROWTH), (L(("Demander une démo", "Request a demo"), lang), contact + "?interet=GrowthAI")]
     elif key == "docyra":
         ctas = [(L(("Rejoindre la liste d'attente", "Join Waiting List"), lang), contact + "?interet=DOCYRA%20AI"), (L(("Découvrir les fonctionnalités prévues", "Discover planned features"), lang), "#fonctionnalites")]
     else:
@@ -462,6 +488,9 @@ def product_page(key, lang):
         body += section(L(("Thèmes", "Topics"), lang), L(("Les thèmes de formation", "Training topics"), lang),
                         '<ul class="zc-feats">' + "".join(f"<li>{e(t)}</li>" for t in p["topics"]) + "</ul>", sid="themes", alt=True)
     if key == "tower":
+        body += section(L(("Essai gratuit", "Free trial"), lang), L(("Essayez Smart Tower gratuitement", "Try Smart Tower for free"), lang),
+                        f'<p class="zc-intro">{e(L(("ZirconAI vous offre un essai gratuit de Smart Tower Project : créez votre espace, invitez votre équipe et pilotez votre premier projet avec l’IA.", "ZirconAI offers you a free trial of Smart Tower Project: create your workspace, invite your team and run your first project with AI."), lang))}</p>' +
+                        btns([(L(("Démarrer l'essai gratuit", "Start the free trial"), lang), TOWER), (L(("Demander une démo", "Request a demo"), lang), contact + "?interet=Smart%20Tower")]), sid="essai", alt=True)
         body += section(L(("Équipe IA", "AI team"), lang), L(("Des agents IA intégrés au cycle de vie du projet", "AI agents across the project lifecycle"), lang),
                         grid([card("Nathalie", L(("Cheffe de projet IA : planification, jalons, risques, reporting.", "AI Project Manager: planning, milestones, risks, reporting."), lang)),
                               card("Victor", L(("Orchestrateur : délègue aux agents spécialisés et consolide.", "Orchestrator: delegates to specialised agents and consolidates."), lang)),
@@ -475,7 +504,11 @@ def product_page(key, lang):
     qa = {
         "tower": [(L(("Qu'est-ce que Smart Tower Project ?", "What is Smart Tower Project?"), lang), L(("Smart Tower Project est la plateforme SaaS de ZirconAI pour gérer le cycle de vie complet de tout type de projet grâce à la collaboration entre humains et intelligence artificielle.", "Smart Tower Project is ZirconAI's SaaS platform for managing the full lifecycle of any project through collaboration between humans and AI."), lang)),
                   (L(("Smart Tower est-il disponible ?", "Is Smart Tower available?"), lang), L((f"Oui, la plateforme est accessible en ligne : {TOWER}", f"Yes, the platform is available online: {TOWER}"), lang)),
+                  (L(("Peut-on essayer Smart Tower gratuitement ?", "Can I try Smart Tower for free?"), lang), L((f"Oui, ZirconAI vous offre un essai gratuit de Smart Tower. Créez votre accès sur {TOWER}", f"Yes, ZirconAI offers a free trial of Smart Tower. Get started at {TOWER}"), lang)),
                   (L(("Smart Tower gère-t-il les tests et la QA ?", "Does Smart Tower handle testing and QA?"), lang), L(("Oui, la gestion des tests et de la QA fait partie des fonctionnalités, avec le suivi du temps, des jalons et des risques.", "Yes, test and QA management is included, alongside time, milestone and risk tracking."), lang))],
+        "growth": [(L(("Qu'est-ce que GrowthAI ?", "What is GrowthAI?"), lang), L((p["desc"][0], p["desc"][1]), lang)),
+                   (L(("Quelle différence entre SEO et GEO ?", "What is the difference between SEO and GEO?"), lang), L(("Le SEO vise le classement dans les moteurs de recherche comme Google et Bing. Le GEO (Generative Engine Optimization) vise la visibilité et la citation de votre marque dans les réponses des assistants IA comme ChatGPT, Perplexity, Gemini ou Claude.", "SEO targets rankings in search engines such as Google and Bing. GEO (Generative Engine Optimization) targets your brand's visibility and citation in AI assistant answers such as ChatGPT, Perplexity, Gemini or Claude."), lang)),
+                   (L(("Comment accéder à GrowthAI ?", "How do I access GrowthAI?"), lang), L((f"La plateforme est accessible en ligne : {GROWTH}", f"The platform is available online: {GROWTH}"), lang))],
         "docyra": [(L(("DOCYRA AI est-il disponible ?", "Is DOCYRA AI available?"), lang), L(("Pas encore. DOCYRA AI est en préparation et aucune date de lancement n'est annoncée. Vous pouvez rejoindre la liste d'attente.", "Not yet. DOCYRA AI is in preparation and no launch date has been announced. You can join the waiting list."), lang)),
                    (L(("Qu'est-ce que DOCYRA AI ?", "What is DOCYRA AI?"), lang), L((p["desc"][0], p["desc"][1]), lang))],
         "academy": [(L(("ZirconAI Academy est-elle disponible ?", "Is ZirconAI Academy available?"), lang), L(("Pas encore. La plateforme est en préparation ; les certifications ne seront proposées que lorsqu'elles seront effectivement disponibles.", "Not yet. The platform is in preparation; certifications will only be offered when they are actually available."), lang)),
@@ -483,10 +516,12 @@ def product_page(key, lang):
     }[key]
     body += faq(qa, lang) + cta_band(lang)
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["name"], "applicationCategory": "BusinessApplication",
-           "applicationSubCategory": L(p["cat"], lang), "operatingSystem": "Web", "description": L(p["desc"], lang), "url": TOWER if key == "tower" else BASE + slug,
+           "applicationSubCategory": L(p["cat"], lang), "operatingSystem": "Web", "description": L(p["desc"], lang), "url": {"tower": TOWER, "growth": GROWTH}.get(key, BASE + slug),
            "publisher": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}, "inLanguage": "fr-FR" if fr else "en",
            "featureList": [L(x, lang) for _, items in p["groups"] for x in items]}
-    if key != "tower":
+    if key == "tower":
+        app["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "url": TOWER, "description": L(("Essai gratuit", "Free trial"), lang)}
+    if p["status"] != "available":
         app["releaseNotes"] = L(("Bientôt disponible — aucune date annoncée.", "Coming soon — no date announced."), lang)
     titles = {"tower": (("Smart Tower Project — Gestion de projet intelligente & orchestration humain-IA | ZirconAI", "Smart Tower | AI-Powered Project Management & Intelligent Automation"),
                         ("Smart Tower Project, la plateforme SaaS de gestion de projet propulsée par l'IA : planification, cycle de vie, agents IA, orchestration multi-agent, tests et QA, suivi du temps, reporting et intégrations API.",
@@ -494,6 +529,9 @@ def product_page(key, lang):
               "docyra": (("DOCYRA AI — Gestion documentaire intelligente (ECM IA) | ZirconAI", "DOCYRA AI — The Next Generation of Intelligent Document Management | ZirconAI"),
                          ("DOCYRA AI, la future plateforme ECM propulsée par l'IA : OCR, classification, recherche sémantique, RAG, workflows et intégrations Microsoft 365. Bientôt disponible — rejoignez la liste d'attente.",
                           "DOCYRA AI, the upcoming AI-powered ECM platform: OCR, classification, semantic search, RAG, workflows and Microsoft 365 integrations. Coming soon — join the waiting list.")),
+              "growth": (("GrowthAI — SaaS SEO, GEO et prospection propulsé par l'IA | ZirconAI", "GrowthAI — AI-Powered SEO, GEO & Prospecting SaaS | ZirconAI"),
+                         ("GrowthAI, le SaaS de ZirconAI pour gérer votre SEO, votre GEO (visibilité dans ChatGPT, Perplexity, Gemini) et vos campagnes de prospection.",
+                          "GrowthAI, ZirconAI's SaaS to manage your SEO, your GEO (visibility in ChatGPT, Perplexity, Gemini) and your prospecting campaigns.")),
               "academy": (("ZirconAI Academy — Formation IA et développement des compétences | ZirconAI", "ZirconAI Academy — Learn AI. Build Skills. Transform Your Future."),
                           ("ZirconAI Academy, la future plateforme de formation professionnelle à l'IA : IA générative, LLM, agents, RAG, prompt engineering, architecture IA. Bientôt disponible.",
                            "ZirconAI Academy, the upcoming professional AI learning platform: generative AI, LLMs, agents, RAG, prompt engineering, AI architecture. Coming soon."))}[key]
@@ -501,7 +539,7 @@ def product_page(key, lang):
     return page(slug, lang, L(titles[0], lang), L(titles[1], lang), body, bc, [app, faq_ld(qa)], alt=alt, active="produits")
 
 
-for k in ("tower", "docyra", "academy"):
+for k in ("tower", "growth", "docyra", "academy"):
     built.append(product_page(k, "fr")); built.append(product_page(k, "en"))
 
 

@@ -1,6 +1,7 @@
 """Content data for the v2 site (FR + EN)."""
 
 TOWER = "https://www.smarttowerproject.zirconai.fr/"
+GROWTH = "https://growthai.zirconai.fr/"
 MAIL = "ContactAI@zirconai.fr"
 BLOG_URL = "https://infosetarchitectureszirocanai.blogspot.com/"
 
@@ -33,6 +34,19 @@ PRODUCTS = {
             (("Rechercher et découvrir", "Search and discover"), [("Recherche sémantique", "Semantic search"), ("Découverte documentaire par IA", "AI-powered document discovery"), ("Recherche conversationnelle", "Conversational document search"), ("RAG et connaissance d'entreprise", "RAG and enterprise knowledge"), ("Assistants documentaires intelligents", "Intelligent document assistants"), ("Analyse de factures et de contrats", "Invoice and contract analysis")]),
             (("Gouverner et automatiser", "Govern and automate"), [("Détection des doublons", "Duplicate detection"), ("Gestion des versions", "Document version management"), ("Automatisation des workflows", "Workflow automation"), ("Circuits d'approbation", "Approval processes"), ("Cycle de vie documentaire", "Document lifecycle management"), ("Sécurité et pistes d'audit", "Security and audit trails")]),
             (("S'intégrer", "Integrate"), [("Architecture multi-tenant", "Multi-tenant architecture"), ("Intégrations Microsoft 365, SharePoint, OneDrive et Teams", "Microsoft 365, SharePoint, OneDrive and Teams integrations")]),
+        ]),
+    "growth": dict(
+        name="GrowthAI", status="available", fr_slug="growthai.html", en_slug="en-growthai.html",
+        cat=("SaaS de croissance : SEO, GEO et prospection", "Growth SaaS: SEO, GEO and prospecting"),
+        pos=("Votre visibilité et votre prospection, pilotées par l'IA", "Your visibility and prospecting, powered by AI"),
+        msg=("Une seule plateforme pour gérer votre référencement naturel, votre visibilité dans les moteurs de réponse IA et vos campagnes de prospection.",
+             "One platform to manage your search rankings, your visibility in AI answer engines and your prospecting campaigns."),
+        desc=("GrowthAI est le SaaS de ZirconAI qui gère le SEO, le GEO (visibilité dans les moteurs de réponse IA comme ChatGPT, Perplexity ou Gemini) et les campagnes de prospection, pour attirer et convertir plus de clients.",
+              "GrowthAI is ZirconAI's SaaS for managing SEO, GEO (visibility in AI answer engines such as ChatGPT, Perplexity or Gemini) and prospecting campaigns, to attract and convert more customers."),
+        groups=[
+            (("SEO", "SEO"), [("Pilotage du référencement naturel", "Search engine optimisation management"), ("Suivi de la visibilité sur Google et Bing", "Visibility tracking on Google and Bing")]),
+            (("GEO", "GEO"), [("Visibilité dans les moteurs de réponse IA", "Visibility in AI answer engines"), ("Présence dans ChatGPT, Perplexity, Gemini et Claude", "Presence in ChatGPT, Perplexity, Gemini and Claude")]),
+            (("Prospection", "Prospecting"), [("Gestion des campagnes de prospection", "Prospecting campaign management"), ("Suivi des contacts et des résultats", "Contact and results tracking")]),
         ]),
     "academy": dict(
         name="ZirconAI Academy", status="soon", fr_slug="zirconai-academy.html", en_slug="en-zirconai-academy.html",
@@ -173,5 +187,5 @@ CASES = [
                   ("Microsoft — Siemens and Microsoft scale industrial AI", "https://news.microsoft.com/2024/10/24/siemens-and-microsoft-scale-industrial-ai/", "24 oct. 2024")]),
 ]
 
-INTERESTS = ["Smart Tower", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
+INTERESTS = ["Smart Tower", "GrowthAI", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
              "Intelligent Migration", "AI Skills Engineering", "AI Cost Optimization", "Token Optimization", "AI Agents", "Multi-Model Orchestration", "Partnerships", "Other"]

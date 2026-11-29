@@ -57,7 +57,7 @@ $hits[] = $now;
 @file_put_contents($rlFile, json_encode(array_values($hits)), LOCK_EX);
 if (count($hits) > $cfg['rate_max']) reply(429, ['ok' => false, 'error' => 'rate_limited']);
 
-$INTERESTS = ['Smart Tower', 'DOCYRA AI', 'ZirconAI Academy', 'AI Transformation', 'AI Architecture', 'Local & Private AI', 'Cloud & Hybrid AI',
+$INTERESTS = ['Smart Tower', 'GrowthAI', 'DOCYRA AI', 'ZirconAI Academy', 'AI Transformation', 'AI Architecture', 'Local & Private AI', 'Cloud & Hybrid AI',
     'Intelligent Migration', 'AI Skills Engineering', 'AI Cost Optimization', 'Token Optimization', 'AI Agents', 'Multi-Model Orchestration', 'Partnerships', 'Other'];
 $LIMITS = ['name' => 120, 'company' => 160, 'email' => 254, 'phone' => 40, 'country' => 80, 'subject' => 160, 'message' => 5000];
 
