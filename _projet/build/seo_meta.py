@@ -1,0 +1,77 @@
+"""Titres (≤ 65 car.) et meta descriptions (≤ 160 car.) optimisés pour Google.
+À lancer après v2_build.py :  python3 _projet/build/seo_meta.py .
+Met à jour <title>, meta description, og:title/og:description et twitter:title/twitter:description."""
+import re, sys, pathlib, html
+
+META = {
+    "index.html": ("ZirconAI | Expert IA : SaaS, agents IA & transformation",
+                   "Stratégie, architecture, agents IA, AI Skills, migration et coûts de l'IA : ZirconAI couvre tout l'écosystème IA. Essayez Smart Tower gratuitement."),
+    "en.html": ("ZirconAI | End-to-End AI: SaaS, AI Agents & Transformation",
+                "Strategy, architecture, AI agents, AI Skills, migration and AI costs: ZirconAI covers the whole AI ecosystem. Try Smart Tower for free."),
+    "produits.html": ("Produits SaaS IA : Smart Tower, GrowthAI, DOCYRA AI | ZirconAI",
+                      "Smart Tower (gestion de projet IA, essai gratuit), GrowthAI (SEO, GEO, prospection), DOCYRA AI et ZirconAI Academy : les SaaS de ZirconAI."),
+    "smart-tower.html": ("Smart Tower : logiciel de gestion de projet IA | Essai gratuit",
+                         "Planifiez, pilotez et optimisez vos projets avec des agents IA : tâches, risques, jalons, temps, tests et QA. Essai gratuit de Smart Tower."),
+    "en-smart-tower.html": ("Smart Tower | AI-Powered Project Management — Free Trial",
+                            "Plan, run and optimise projects with AI agents: tasks, risks, milestones, time tracking, test and QA management. Start your free Smart Tower trial."),
+    "growthai.html": ("GrowthAI : SaaS SEO, GEO et prospection par l'IA | ZirconAI",
+                      "GrowthAI gère votre SEO, votre visibilité dans ChatGPT, Perplexity et Gemini (GEO) et vos campagnes de prospection, dans une seule plateforme."),
+    "en-growthai.html": ("GrowthAI | AI-Powered SEO, GEO & Prospecting SaaS",
+                         "GrowthAI manages your SEO, your visibility in ChatGPT, Perplexity and Gemini (GEO) and your prospecting campaigns in one platform."),
+    "docyra-ai.html": ("DOCYRA AI : gestion documentaire intelligente (ECM IA)",
+                       "OCR, classification, recherche sémantique, RAG et workflows : DOCYRA AI, la future GED propulsée par l'IA. Rejoignez la liste d'attente."),
+    "en-docyra-ai.html": ("DOCYRA AI | Intelligent Document Management (AI ECM)",
+                          "OCR, classification, semantic search, RAG and workflows: DOCYRA AI, the upcoming AI-powered ECM. Join the waiting list."),
+    "zirconai-academy.html": ("ZirconAI Academy : formation à l'IA et aux agents IA",
+                              "IA générative, LLM, agents, RAG, prompt engineering, architecture IA : la future plateforme de formation professionnelle de ZirconAI."),
+    "en-zirconai-academy.html": ("ZirconAI Academy | Learn AI. Build Skills.",
+                                 "Generative AI, LLMs, agents, RAG, prompt engineering, AI architecture: ZirconAI's upcoming professional AI learning platform."),
+    "ai-team.html": ("Équipe IA : 14 agents IA orchestrés par Victor | ZirconAI",
+                     "Victor, Nathalie, Rodolphe, Saphir, Samantha… Découvrez les 14 agents IA spécialisés de ZirconAI, leurs rôles, Skills et collaborations."),
+    "en-ai-team.html": ("AI Team: 14 Specialised AI Agents Led by Victor | ZirconAI",
+                        "Victor, Nathalie, Rodolphe, Saphir, Samantha… Meet ZirconAI's 14 specialised AI agents, their roles, Skills and collaborations."),
+    "ai-skills.html": ("AI Skills Engineering : Skills IA sur mesure | ZirconAI",
+                       "Conception, intégration multi-modèles, évaluation et maintenance d'AI Skills : gestion de projet, documents, RAG, SQL, DevOps, coûts IA."),
+    "ai-cost-intelligence.html": ("Optimisation des coûts IA et des tokens | ZirconAI",
+                                  "Budgets IA, optimisation des tokens, routage intelligent des modèles, prévision des dépenses : maîtrisez les coûts de votre IA."),
+    "en-ai-cost-intelligence.html": ("AI Cost Optimization & Token Optimization | ZirconAI",
+                                     "AI budgets, token optimization, intelligent model routing and spend forecasting: keep your AI costs under control."),
+    "transformation-ia.html": ("Transformation IA des entreprises : stratégie et IA | ZirconAI",
+                               "Stratégie IA, architecture multi-agent, IA locale et privée, cloud hybride, automatisation et RAG : faites de votre entreprise une organisation IA."),
+    "migration-intelligente.html": ("Migration IT intelligente vers l'IA, de bout en bout | ZirconAI",
+                                    "Audit, stratégie, migration des données et applications, intégration de l'IA, tests et exploitation : modernisez votre SI avec ZirconAI."),
+    "technologies.html": ("Écosystème IA et démonstrations d'architecture | ZirconAI",
+                          "Modèles d'IA, cloud, Microsoft 365, SAP, ServiceNow, n8n, bases vectorielles : l'écosystème que ZirconAI intègre et 6 architectures types."),
+    "etudes-de-cas.html": ("IA en entreprise : Morgan Stanley, Moderna, Siemens | ZirconAI",
+                           "Trois adoptions de l'IA documentées publiquement, analysées de façon indépendante et sourcée : connaissance, transformation, IA industrielle."),
+    "contact.html": ("Contact ZirconAI : projet IA, démo ou devis",
+                     "Smart Tower, GrowthAI, transformation IA, AI Skills ou coûts de l'IA : décrivez votre projet, nous vous répondons rapidement."),
+    "en-contact.html": ("Contact ZirconAI: AI Project, Demo or Quote",
+                        "Smart Tower, GrowthAI, AI transformation, AI Skills or AI costs: tell us about your project and we will get back to you quickly."),
+    "blog.html": ("Blog ZirconAI : IA, données, agents et cybersécurité",
+                  "Analyses des architectes ZirconAI : protection des données face à l'IA, agents IA, AI Skills et maîtrise des coûts de l'IA."),
+    "apropos.html": ("À propos de ZirconAI : entreprise technologique de l'IA à Paris",
+                     "ZirconAI, entreprise technologique de l'intelligence artificielle basée à Paris : SaaS, agents IA, transformation IA. France, Europe, Maghreb."),
+    "ziricon-assistant.html": ("Ziricon : assistant IA architecte de solutions (gratuit)",
+                               "Ziricon, l'architecte IA gratuit de ZirconAI : cadrez une mission technique, comparez des options d'architecture et générez un document."),
+}
+
+root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+e = lambda s: html.escape(s, quote=True)
+for f, (t, d) in META.items():
+    assert len(t) <= 66, (f, len(t))
+    assert 70 <= len(d) <= 160, (f, len(d))
+    p = root / f
+    s = p.read_text(encoding="utf-8")
+    s, n = re.subn(r"<title>.*?</title>", f"<title>{e(t)}</title>", s, count=1, flags=re.S)
+    assert n == 1, f
+    for pat, val in [
+        (r'<meta (?:content="[^"]*" name="description"|name="description" content="[^"]*")\s*/?>', f'<meta content="{e(d)}" name="description"/>'),
+        (r'<meta (?:content="[^"]*" property="og:title"|property="og:title" content="[^"]*")\s*/?>', f'<meta content="{e(t)}" property="og:title"/>'),
+        (r'<meta (?:content="[^"]*" property="og:description"|property="og:description" content="[^"]*")\s*/?>', f'<meta content="{e(d)}" property="og:description"/>'),
+        (r'<meta (?:content="[^"]*" name="twitter:title"|name="twitter:title" content="[^"]*")\s*/?>', f'<meta content="{e(t)}" name="twitter:title"/>'),
+        (r'<meta (?:content="[^"]*" name="twitter:description"|name="twitter:description" content="[^"]*")\s*/?>', f'<meta content="{e(d)}" name="twitter:description"/>'),
+    ]:
+        s = re.sub(pat, lambda m, v=val: v, s, count=1)
+    p.write_text(s, encoding="utf-8")
+print("meta mis à jour :", len(META), "pages")
