@@ -89,6 +89,10 @@ def build_founder_page(g):
     tl = "".join(f'<li><span class="zc-kicker">{e(d)}</span><b>{e(t)}</b><p>{e(x)}</p></li>' for d, t, x in TIMELINE)
     body += section("Parcours", "De l'expertise SharePoint à l'architecture des systèmes IA", f'<ol class="zc-timeline">{tl}</ol>', alt=True)
     body += section("Domaines de compétence", "Technologies maîtrisées", '<ul class="zc-feats">' + "".join(f"<li>{e(x)}</li>" for x in KNOWS) + "</ul>")
+    qa = [("Qui a fondé ZirconAI ?", f"ZirconAI a été fondée par un architecte de solutions IA qui cumule {F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en intelligence artificielle."),
+          ("Qui a créé Victor, l'orchestrateur IA de ZirconAI ?", "Victor a été conçu par le fondateur de ZirconAI. Il orchestre l'équipe d'agents IA spécialisés : il analyse une demande, la répartit entre les agents et consolide leur travail sous contrôle humain."),
+          ("Quelles certifications détient le fondateur de ZirconAI ?", "Claude Certified Architect – Professional et – Foundations (Anthropic), Microsoft Certified: Agentic AI Business Solutions Architect (AB-100), Microsoft Certified: Azure Solutions Architect Expert (AZ-305), AWS Certified Solutions Architect – Professional et AWS Certified Generative AI Developer – Professional.")]
+    body += g["faq"](qa, "fr")
     body += cta_band("fr", "Échangez directement avec le fondateur",
                      "Un projet d'IA, d'agents, de migration ou de transformation digitale ? Parlons de vos enjeux.")
     body = '<link rel="stylesheet" href="assets/zc-success.css?v=3"/>\n' + body
@@ -97,4 +101,4 @@ def build_founder_page(g):
           "about": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}}
     return page("notre-fondateur.html", "fr", "Notre fondateur : parcours et certifications | ZirconAI",
                 f"Le fondateur de ZirconAI : {F['years']} ans d'expérience, certifié Claude, Copilot, Azure et AWS.",
-                body, [("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html")], [wp], active="about")
+                body, [("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html")], [wp, g["faq_ld"](qa)], active="about")

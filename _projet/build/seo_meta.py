@@ -4,7 +4,7 @@ Met à jour <title>, meta description, og:title/og:description et twitter:title/
 import re, sys, pathlib, html
 
 META = {
-    "index.html": ("ZirconAI | Expert IA : SaaS, agents IA & transformation",
+    "index.html": ("ZirconAI | Expert IA à Paris : SaaS, agents IA & transformation",
                    "Stratégie, architecture, agents IA, AI Skills, migration et coûts de l'IA : ZirconAI couvre tout l'écosystème IA. Essayez Smart Tower gratuitement."),
     "en.html": ("ZirconAI | End-to-End AI: SaaS, AI Agents & Transformation",
                 "Strategy, architecture, AI agents, AI Skills, migration and AI costs: ZirconAI covers the whole AI ecosystem. Try Smart Tower for free."),

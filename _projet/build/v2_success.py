@@ -174,6 +174,17 @@ def build_success_pages(g):
            ("Rentabilité & ROI", "Méthode de calcul et simulateur interactif.", "ai-business-roi"),
            ("Success stories mondiales", "Analyses indépendantes d'adoptions publiques (non-clients).", "etudes-de-cas.html")]
     body += section("Explorer la rubrique", "Tout ce qui démontre notre valeur", grid([card(t, d, href=u, more="Ouvrir") for t, d, u in rub], "cols-3"))
+    named = [f"{company_label(c)}" + (f" ({c['sector'].lower()})" if c["sector_confirmed"] and c["sector"] else "") for c in S["companies"] if c["name_authorized"]]
+    hub_qa = []
+    if named:
+        hub_qa.append(("Quelles entreprises ZirconAI a-t-elle accompagnées ?",
+                       "ZirconAI a notamment accompagné " + ", ".join(named[:-1]) + (" et " + named[-1] if len(named) > 1 else named[0]) +
+                       " dans leur transformation par l'intelligence artificielle. Les fiches détaillées de chaque réalisation sont publiées au fur et à mesure de leur validation par les clients."))
+    hub_qa += [("Quels types de projets d'intelligence artificielle ZirconAI réalise-t-elle ?",
+                "Trois types de réalisations : des prestations de conseil (stratégie et architecture IA), des développements spécifiques (agents IA, AI Skills, workflows et intégrations) et la mise à disposition de ses produits SaaS, dont Smart Tower (gestion de projet IA) et GrowthAI (SEO, GEO et prospection)."),
+               ("Comment ZirconAI mesure-t-elle les résultats d'un projet IA ?",
+                "Chaque résultat est qualifié de constaté, estimé, potentiel ou objectif, avec sa source et sa période. Le ROI se calcule ainsi : gain annuel net divisé par l'investissement initial ; un simulateur ROI gratuit est disponible sur /ai-business-roi.")]
+    body += faq(hub_qa, "fr")
     body += cta_band("fr", "Votre transformation pourrait être la prochaine réalisation",
                      "Parlez-nous de votre problématique : nous cadrons la solution, mesurons la situation de départ et suivons les résultats avec vous.")
     cp = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": BASE + "success-stories", "inLanguage": "fr-FR",
@@ -184,7 +195,7 @@ def build_success_pages(g):
            "url": BASE + "success-stories"}
     built.append(page("success-stories.html", "fr", "Nos réalisations — transformations IA accompagnées | ZirconAI",
                       "Réalisations ZirconAI : entreprises accompagnées, solutions IA livrées, AI Skills, études de cas, témoignages et ROI mesuré.",
-                      body, [HOME, HUB], [cp, svc], active="realisations"))
+                      body, [HOME, HUB], [cp, svc, faq_ld(hub_qa)], active="realisations"))
     finalize("success-stories.html")
 
     # ============================================================ /success-stories/14-companies

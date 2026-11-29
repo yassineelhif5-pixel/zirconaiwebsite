@@ -141,3 +141,12 @@ Le modèle de consentement figure sur `/temoignages#collecte`.
 - Les réécritures d'URL propres sont à vérifier sur l'hébergement OVH après déploiement : tester `/success-stories/14-companies`.
 - Le filtre secteur / compétence de la page 14-companies utilise le filtre générique du site. Si les deux rangées sont utilisées ensemble, le dernier filtre cliqué l'emporte.
 - La rubrique n'existe qu'en français. Les pages EN y renvoient par des liens « (FR) ».
+
+## 8. Audit SEO / GEO (29/11/2026)
+
+- Contrôle des 38 pages : titres et descriptions uniques et dans les longueurs recommandées, une seule balise H1 par page, URL canonique, langue déclarée, images avec texte alternatif, données structurées valides.
+- Titres principaux (H1) réécrits pour contenir les mots-clés recherchés : « Agents IA » (équipe IA), « Écosystème technologique IA », « Méthode de transformation IA », « Cybersécurité de l'IA », « entreprise d'intelligence artificielle basée à Paris » (à propos).
+- Titre de l'accueil : ajout de la localisation « à Paris ».
+- FAQ citables (FAQPage) ajoutées sur `/success-stories` (entreprises accompagnées, types de projets, mesure des résultats) et sur la page fondateur (fondateur, créateur de Victor, certifications).
+- robots.txt : ajout de MistralAI-User (Le Chat), DuckAssistBot (DuckDuckGo AI) et Meta-ExternalFetcher (Meta AI). ChatGPT, Claude, Perplexity, Gemini, Copilot (Bingbot), Apple et Amazon étaient déjà autorisés.
+- Reste à traiter : `aboutme.html` n'a ni description, ni URL canonique, ni directive robots, et contient le nom du fondateur.

@@ -589,7 +589,7 @@ for k in ("tower", "growth", "migration", "control", "docyra", "academy"):
 # ---------------- AI TEAM
 def team_page(lang):
     fr = lang == "fr"
-    body = hero(L(("Équipe IA", "AI Team"), lang), L(("Rencontrez la main-d'œuvre intelligente de ZirconAI", "Meet the ZirconAI Intelligent Workforce"), lang),
+    body = hero(L(("Équipe IA", "AI Team"), lang), L(("Agents IA : rencontrez l'équipe d'intelligences spécialisées de ZirconAI", "AI Agents: Meet the ZirconAI Intelligent Workforce"), lang),
                 L(("ZirconAI a développé ses propres agents IA spécialisés, configurés avec des instructions, des rôles, des Skills, des outils et des mécanismes d'orchestration dédiés. Ensemble, ils forment une main-d'œuvre numérique connectée, sous contrôle humain.",
                    "ZirconAI has developed its own specialised AI agents, configured with dedicated instructions, roles, Skills, tools and orchestration mechanisms. Together they form a connected digital workforce under human control."), lang),
                 [(L(("Parler à Victor", "Talk to Victor"), lang), "#victor", "victor"), (L(("Voir l'intelligence connectée", "See connected intelligence"), lang), "#connected")],
@@ -707,7 +707,7 @@ built.append(page("migration-intelligente.html", "fr", "Migration intelligente �
 
 # ---------------- TECHNOLOGIES
 tech_html = "".join(f'<h3 style="margin:26px 0 12px;font-size:20px">{e(cat)}</h3><div class="zc-tech">' + "".join(f"<span>{e(t)} <i>Intégrable</i></span>" for t in items) + "</div>" for cat, items in TECH)
-body = hero("Technologie", "Connecter les technologies IA mondiales. Construire des organisations intelligentes.",
+body = hero("Technologie", "Écosystème technologique IA : connecter les technologies mondiales pour construire des organisations intelligentes",
             "ZirconAI travaille avec les principaux écosystèmes d'IA, de cloud, d'applications d'entreprise, d'automatisation et de données, et les intègre dans des architectures cohérentes.",
             [("Voir les démonstrations", "#demos"), ("Success stories", "etudes-de-cas.html")], crumbs=[("Accueil", "index.html"), ("Technologie", None)])
 body += section("Écosystème", "Fournisseurs technologiques", tech_html +
