@@ -4,6 +4,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from v2_data import *
 from v2_agents import AGENTS, STATUS_LABEL, portrait
 from v2_success import build_success_pages, skills_matrix_section
+from v2_founder import build_founder_page
 
 ROOT = pathlib.Path(sys.argv[1])
 BASE = "https://zirconai.fr/"
@@ -40,7 +41,8 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + 
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
        "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration"],
        "contactPoint": {"@type": "ContactPoint", "email": MAIL, "contactType": "sales", "availableLanguage": ["French", "English"], "url": BASE + "contact.html"},
-       "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL]}
+       "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL],
+       "founder": {"@type": "Person", "@id": BASE + "notre-fondateur.html#person", "name": "Yassine El Hif", "url": BASE + "notre-fondateur.html"}}
 
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
@@ -81,7 +83,7 @@ def header(lang, active, alt):
         links = "".join(f'<a href="{u}">{e(t)}{("<small>" + e(s) + "</small>") if s else ""}</a>' for t, u, s in sub)
         items.append(f'<div class="zc-dd{" active" if key == active else ""}"><button type="button" aria-expanded="false" aria-haspopup="true">{e(label)}</button><div class="zc-menu">{links}</div></div>')
     if lang == "fr":
-        tail = (f'<a href="apropos.html"{" class=\"active\"" if active == "about" else ""}>À propos</a>'
+        tail = (f'<div class="zc-dd{" active" if active == "about" else ""}"><button type="button" aria-expanded="false" aria-haspopup="true">À propos</button><div class="zc-menu"><a href="apropos.html">ZirconAI<small>Notre entreprise</small></a><a href="notre-fondateur.html">Notre fondateur<small>Parcours et certifications</small></a></div></div>'
                 f'<a href="contact.html"{" class=\"active\"" if active == "contact" else ""}>Contact</a>'
                 f'<a class="zc-lang" href="{alt or "en.html"}" hreflang="en" lang="en">EN</a>'
                 '<a class="zc-cta" href="ai-team.html#victor" data-talk-victor>Parler à Victor</a>')
@@ -102,7 +104,7 @@ FOOT_LINKS = {
         ("Transformation", [("Transformation IA", "transformation-ia.html"), ("Migration intelligente", "migration-intelligente.html"), ("Cybersécurité IA", "security.html"), ("Méthode", "methode.html")]),
         ("AI Skills & Tech", [("AI Skills", "ai-skills.html"), ("AI Cost Intelligence", "ai-cost-intelligence.html"), ("Écosystème IA", "technologies.html"), ("Success stories", "etudes-de-cas.html")]),
         ("Réalisations", [("Nos réalisations", "/success-stories"), ("Entreprises accompagnées", "/success-stories/14-companies"), ("Études de cas", "/case-studies"), ("Témoignages", "/temoignages"), ("ROI & simulateur", "/ai-business-roi")]),
-        ("ZirconAI", [("À propos", "apropos.html"), ("Blog", "blog.html"), ("Contact", "contact.html"), ("English", "en.html"), (MAIL, "mailto:" + MAIL)])],
+        ("ZirconAI", [("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html"), ("Blog", "blog.html"), ("Contact", "contact.html"), ("English", "en.html"), (MAIL, "mailto:" + MAIL)])],
  "en": [("Products", [("Smart Tower", "en-smart-tower.html"), ("GrowthAI", "en-growthai.html"), ("ZirconAI Migration", "en-zirconai-migration.html"), ("SaaS Control Tower", "en-saas-control-tower.html"), ("DOCYRA AI", "en-docyra-ai.html"), ("ZirconAI Academy", "en-zirconai-academy.html")]),
         ("AI Team", [("Meet our agents", "en-ai-team.html"), ("Talk to Victor", "en-ai-team.html#victor")]),
         ("AI Skills", [("AI Cost Intelligence", "en-ai-cost-intelligence.html"), ("Token Optimization", "en-ai-cost-intelligence.html#token")]),
@@ -794,6 +796,7 @@ built.append(page("blog.html", "fr", "Blog ZirconAI — IA, agents, données et 
 
 # ---------------- RÉALISATIONS (success stories, témoignages, ROI, études de cas)
 built += build_success_pages(globals())
+built.append(build_founder_page(globals()))
 
 print("built", len(built), "pages:", " ".join(built))
 json.dump({"nav_fr": header("fr", None, None), "footer_fr": footer("fr")}, open(pathlib.Path(__file__).parent / "v2_chrome.json", "w"), ensure_ascii=False)

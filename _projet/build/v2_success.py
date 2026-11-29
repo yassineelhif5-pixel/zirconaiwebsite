@@ -18,7 +18,7 @@ CLEAN = {
     "ai-business-roi.html": "ai-business-roi",
     "case-studies.html": "case-studies",
 }
-ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=2"/><script defer src="assets/zc-success.js?v=2"></script>\n'
+ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=3"/><script defer src="assets/zc-success.js?v=3"></script>\n'
 MAILTO_TEMOIGNAGE = "mailto:ContactAI@zirconai.fr?subject=T%C3%A9moignage%20client%20ZirconAI"
 
 
@@ -409,6 +409,6 @@ def skills_matrix_section(g):
     inner = (f'<div class="zc-matrix" id="zc-matrix">{f1}{f2}<p class="zc-mcount" aria-live="polite"></p>{groups}</div>'
              f'<p class="zc-note">Statuts : {legend}. Une compétence n\'est présentée comme livrée chez un client que si la livraison est documentée et sa publication autorisée — '
              f'ce n\'est le cas d\'aucune compétence à ce jour ({cnt["livre"]}). Voir aussi <a href="/success-stories">nos réalisations</a> et le <a href="/ai-business-roi">ROI de l\'IA</a>.</p>')
-    return ('<link rel="stylesheet" href="assets/zc-success.css?v=2"/><script defer src="assets/zc-success.js?v=2"></script>' +
+    return ('<link rel="stylesheet" href="assets/zc-success.css?v=3"/><script defer src="assets/zc-success.js?v=3"></script>' +
             section("Compétences livrées", "Nos AI Skills — des compétences IA transformées en solutions opérationnelles", inner, sid="matrice",
                     intro=f"{len(AI_CAPABILITIES)} compétences réparties en cinq domaines, chacune avec son statut réel, son niveau de maturité et ses preuves sur ce site."))

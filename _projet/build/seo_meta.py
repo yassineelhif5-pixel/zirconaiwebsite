@@ -72,6 +72,8 @@ META = {
                              "Mesurez la rentabilité de vos projets IA : formules du ROI, gains constatés ou estimés, coûts des tokens et simulateur ROI gratuit."),
     "case-studies.html": ("Études de cas : transformations IA réelles | ZirconAI",
                           "Études de cas ZirconAI en 12 étapes : problème, analyse, solution IA, architecture, AI Skills, résultats opérationnels et économiques."),
+    "notre-fondateur.html": ("Notre fondateur, Yassine El Hif | ZirconAI",
+                             "Yassine El Hif, fondateur de ZirconAI : 18 ans d'expérience, architecte certifié Claude, Microsoft Copilot, Azure et AWS."),
 }
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
