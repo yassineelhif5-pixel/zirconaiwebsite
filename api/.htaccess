@@ -1,0 +1,4 @@
+# Seul contact.php est accessible dans /api.
+<FilesMatch "^(?!contact\.php$).*$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,18 @@
+{
+  "name": "ZirconAI",
+  "short_name": "ZirconAI",
+  "description": "ZirconAI accompagne les entreprises dans la stratégie IA, l’automatisation, les agents intelligents, les solutions SaaS et la cybersécurité.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1620",
+  "theme_color": "#0A1620",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

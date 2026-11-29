@@ -1,0 +1,42 @@
+# ZirconAI
+
+> ZirconAI est une entreprise SaaS native IA basée à Paris (France), au service des organisations en France, en Europe et au Maghreb. Elle conçoit, publie, exploite et maintient ses propres produits SaaS intelligents, des agents IA propriétaires et des AI Skills spécialisées, et accompagne la transformation IA et la migration intelligente des entreprises. Slogan : « Intelligence Engineered. Automation Reimagined. » Vision : « One Connected Intelligence. Infinite Possibilities. »
+
+ZirconAI n'est pas une agence de développement ni une ESN : c'est un éditeur SaaS natif IA, organisé autour de quatre piliers — produits SaaS intelligents ; agents IA propriétaires et intelligence connectée ; conception, optimisation et maintenance d'AI Skills ; transformation IA et migration intelligente.
+
+## Produits (catalogue officiel : 3 produits)
+
+- [Smart Tower Project](https://zirconai.fr/smart-tower.html) ([EN](https://zirconai.fr/en-smart-tower.html)) — DISPONIBLE. SaaS de gestion de projet propulsé par l'IA : « Intelligent Project Management & Human-AI Orchestration ». Planification intelligente, cycle de vie, tâches, ressources, portefeuille, assistants et agents IA, orchestration multi-agent, risques, jalons, suivi du temps, tests et QA, workflows automatisés, reporting, tableaux de bord, intégrations API. Plateforme : https://www.smarttowerproject.zirconai.fr/
+- [DOCYRA AI](https://zirconai.fr/docyra-ai.html) ([EN](https://zirconai.fr/en-docyra-ai.html)) — BIENTÔT DISPONIBLE, aucune date annoncée. Gestion documentaire intelligente / ECM propulsé par l'IA : capture, OCR IA, classification, recherche sémantique, RAG, workflows, cycle de vie documentaire, audit, intégrations Microsoft 365. Liste d'attente via le formulaire de contact.
+- [ZirconAI Academy](https://zirconai.fr/zirconai-academy.html) ([EN](https://zirconai.fr/en-zirconai-academy.html)) — BIENTÔT DISPONIBLE. Plateforme de formation professionnelle à l'IA (IA générative, LLM, agents, RAG, prompt engineering, architecture IA, IA locale, orchestration multi-modèles).
+
+Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Monitor ne font plus partie du catalogue.
+
+## Équipe IA
+
+- [Équipe IA](https://zirconai.fr/ai-team.html) ([EN](https://zirconai.fr/en-ai-team.html)) : 14 agents propriétaires orchestrés par Victor (orchestrateur IA en chef) — Nathalie (cheffe de projet IA), Noémie (assistante de direction IA), Rodolphe (architecte de solutions IA), Saphir (sécurité IA), Nathan (support technique IA), Romain (helpdesk & support vocal IA), Raphaël (tech lead IA), Samantha (développeuse IA principale), Clara (données), Elias (marketing & GEO), Maya (RH), Adam (finance), Inès (connaissance). Sur le site, seul Victor converse aujourd'hui, en mode accueil ; les autres agents sont marqués « bientôt disponibles ».
+
+## AI Skills et maîtrise des coûts
+
+- [AI Skills Engineering](https://zirconai.fr/ai-skills.html) : conception, intégration multi-modèles, évaluation, versionnage, sécurité, maintenance de Skills ; galerie de 10 Skills (gestion de projet, documents, OCR, architecture, orchestration multi-modèles, SQL, DevOps, tests, automatisation, RAG).
+- [AI Cost Intelligence](https://zirconai.fr/ai-cost-intelligence.html) ([EN](https://zirconai.fr/en-ai-cost-intelligence.html)) : « Control Your AI Costs. Maximize Every Token. » — AI Budget Guardian, Token Optimizer, Intelligent Model Router, AI Cost Forecasting, Intelligent Context Manager, AI Provider Performance Analyst. Le tableau de bord affiché sur le site utilise des données synthétiques de démonstration.
+
+## Transformation et migration
+
+- [Transformation IA](https://zirconai.fr/transformation-ia.html) : stratégie IA, architecture IA d'entreprise et multi-agent, IA locale et privée, cloud et IA hybride, automatisation intelligente, systèmes de connaissance (RAG).
+- [Migration intelligente](https://zirconai.fr/migration-intelligente.html) : découverte, stratégie, migration des données et applications, intégration de l'IA, tests, mise en production et exploitation.
+
+## Technologie et études de cas
+
+- [Écosystème technologique](https://zirconai.fr/technologies.html) : modèles, cloud, applications d'entreprise, automatisation, données ; six démonstrations d'architecture illustratives. Aucune mention n'implique un partenariat officiel.
+- [Success stories mondiales](https://zirconai.fr/etudes-de-cas.html) : analyses indépendantes et sourcées de Morgan Stanley, Moderna et Siemens. Ces entreprises ne sont pas clientes de ZirconAI.
+
+## Contact
+
+- E-mail : ContactAI@zirconai.fr
+- [Formulaire de contact](https://zirconai.fr/contact.html) ([EN](https://zirconai.fr/en-contact.html))
+- Localisation : Paris, France
+
+## Ressources
+
+- [À propos](https://zirconai.fr/apropos.html) · [Blog](https://zirconai.fr/blog.html) · [Ziricon, architecte IA](https://zirconai.fr/ziricon-assistant.html)

@@ -1,0 +1,41 @@
+# ZirconAI — robots.txt
+# robots.txt n'est PAS un mécanisme de sécurité : les routes privées et les API
+# sont protégées par authentification côté serveur.
+
+# --- Moteurs de recherche ---
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+# --- Robots de recherche et de récupération des assistants IA (citations, réponses en direct) ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# --- Robots d'entraînement des modèles (contrôlés séparément) ---
+# Autorisés pour que les futurs modèles connaissent ZirconAI et ses produits.
+# Pour refuser l'entraînement, remplacez "Allow: /" par "Disallow: /" dans ce bloc.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+
+# --- Autres robots ---
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://zirconai.fr/sitemap.xml

@@ -1,0 +1,14 @@
+# Anciennes URL -> nouvelles pages (301). Lu par Netlify et Cloudflare Pages.
+/saas.html                          /produits.html            301
+/saas                               /produits.html            301
+/saas-docwise.html                  /docyra-ai.html           301
+/saas-invoiceflow.html              /produits.html            301
+/saas-stockpilot.html               /produits.html            301
+/saas-shieldai.html                 /ai-cost-intelligence.html 301
+/saas-zirconai-monitor.html         /ai-team.html             301
+/saas-smart-tower-project.html      /smart-tower.html         301
+/en-smart-tower-project.html        /en-smart-tower.html      301
+/expertise-ia.html                  /transformation-ia.html   301
+/en-ai-solutions.html               /en.html                  301
+/services.html                      /transformation-ia.html   301
+/ai-team/                           /ai-team.html             301

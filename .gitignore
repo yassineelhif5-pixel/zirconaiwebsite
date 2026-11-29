@@ -1,0 +1,11 @@
+# Secrets et fichiers locaux
+api/config.php
+.env
+*.env
+# Ancien WordPress : ne jamais versionner (contient des identifiants)
+old/
+wp-config.php
+# Divers
+__pycache__/
+.DS_Store
+Thumbs.db

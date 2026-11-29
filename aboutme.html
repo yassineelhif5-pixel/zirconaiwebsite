@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yassine El Hif — Architecte Solutions ECM &amp; IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --bg-raised: #0f141c;
+    --line: #1e2833;
+    --gold: #c9a24a;
+    --gold-soft: #8a7a4e;
+    --teal: #4fa39a;
+    --text: #eef1f4;
+    --text-dim: #8b95a3;
+    --text-dimmer: #59626e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.06em; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  /* background grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0);
+    background-size: 26px 26px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  .status-badge{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:999px;
+    border:1px solid #2a3a2f; background:rgba(79,163,154,0.08);
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#7fd4b8;
+  }
+  .status-dot{ width:7px; height:7px; border-radius:50%; background:#5cc2b8; box-shadow:0 0 8px #5cc2b8; }
+  @media (max-width:900px){ .status-badge{ display:none; } }
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 32px;
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0;
+    background:rgba(10,14,20,0.85);
+    backdrop-filter: blur(10px);
+    z-index:10;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:34px; height:34px; border-radius:8px;
+    background: linear-gradient(155deg, #1c2836, #0a0e14);
+    border:1px solid var(--gold-soft);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 3px 8px rgba(0,0,0,0.4);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--gold); font-size:14px;
+  }
+  .brand-name{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em;}
+  .brand-role{ font-size:11px; color:var(--text-dimmer); font-family:'IBM Plex Mono', monospace; letter-spacing:0.05em;}
+  .nav-links{ display:flex; align-items:center; gap:18px; }
+  .nav-links a{
+    color:var(--text-dim); text-decoration:none; font-size:13.5px;
+    transition:color 0.2s; white-space:nowrap;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta-group{ display:flex; align-items:center; gap:10px; }
+  .wa-nav-btn{
+    display:flex; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(79,163,154,0.1); border:1px solid #2a3a2f;
+    color:#5cc2b8; transition:all 0.2s;
+  }
+  .wa-nav-btn:hover{ background:#5cc2b8; color:#0a0e14; }
+  .wa-nav-btn svg{ width:18px; height:18px; }
+  .nav-cta{
+    padding:10px 20px; border-radius:999px;
+    border:1px solid var(--gold-soft); background:none;
+    color:var(--gold); text-decoration:none; font-size:13px;
+    font-family:'IBM Plex Mono', monospace; cursor:pointer;
+    transition:all 0.2s;
+  }
+  .nav-cta:hover{ background:var(--gold); color:#0a0e14; }
+  @media (max-width:900px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  .hero{ padding:90px 0 60px; }
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    color:var(--gold); font-size:12px; text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .eyebrow .dash{ width:24px; height:1px; background:var(--gold-soft); }
+  .hero-grid{ display:grid; grid-template-columns: 1.35fr 1fr; gap:60px; align-items:start; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(34px, 4.4vw, 56px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:26px;
+  }
+  h1 .accent{ color:var(--gold); }
+
+  .lede{ color:var(--text-dim); font-size:16.5px; max-width:520px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--gold); color:#0a0e14; border:none;
+    padding:14px 26px; border-radius:6px; font-weight:600; font-size:14px;
+    text-decoration:none; display:inline-block; font-family:'Inter', sans-serif;
+    transition:transform 0.15s;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--text);
+    padding:14px 26px; border-radius:6px; font-size:14px;
+    text-decoration:none; display:inline-block;
+    transition:border-color 0.2s;
+  }
+  .btn-ghost:hover{ border-color:var(--gold-soft); }
+
+  .mode-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .mode-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);
+    border:1px solid var(--line); padding:7px 13px; border-radius:999px;
+  }
+  @media (max-width:900px){ .sector-grid{ grid-template-columns:1fr 1fr !important; } }
+  @media (max-width:600px){ .sector-grid{ grid-template-columns:1fr !important; } }
+
+  /* orbit diagram - signature element */
+  .orbit-panel{
+    position:relative; height:420px;
+    border:1px solid var(--line); border-radius:14px;
+    background: radial-gradient(circle at 50% 40%, #101720 0%, #0a0e14 70%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .orbit-panel svg{ width:100%; height:100%; }
+  .orbit-label{
+    position:absolute; bottom:18px; left:18px; right:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-dimmer);
+    display:flex; justify-content:space-between;
+  }
+  .orbit-label b{ color:var(--gold); font-weight:500; }
+
+  /* facts strip */
+  .facts{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; margin-top:64px;
+  }
+  .fact{ background:var(--bg-raised); padding:24px 22px; }
+  .fact .n{ font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:700; color:var(--gold); }
+  .fact .l{ font-size:12.5px; color:var(--text-dim); margin-top:6px; }
+  @media (max-width:900px){ .facts{ grid-template-columns:1fr 1fr; } }
+
+  /* SECTION generic */
+  section{ padding:90px 0; border-top:1px solid var(--line); }
+  .sec-head{ margin-bottom:50px; }
+  .sec-eyebrow{ color:var(--gold); font-size:12px; text-transform:uppercase; margin-bottom:14px; }
+  .sec-title{ font-family:'Space Grotesk', sans-serif; font-size:32px; font-weight:600; max-width:640px; }
+  .sec-sub{ color:var(--text-dim); margin-top:14px; max-width:620px; font-size:15px; }
+
+  /* TIMELINE */
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:8px; bottom:8px; width:1px;
+    background:linear-gradient(var(--gold-soft), var(--line));
+  }
+  .tl-item{ position:relative; padding-bottom:52px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--gold);
+  }
+  .tl-period{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dimmer);
+    margin-bottom:8px; display:block;
+  }
+  .tl-role{ font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:600; margin-bottom:2px; }
+  .tl-org{ color:var(--gold); font-size:14px; margin-bottom:16px; display:block; }
+  .tl-list{ list-style:none; }
+  .tl-list li{
+    color:var(--text-dim); font-size:14.5px; padding-left:18px; position:relative; margin-bottom:10px;
+  }
+  .tl-list li::before{
+    content:"—"; position:absolute; left:0; color:var(--text-dimmer);
+  }
+
+  /* project detail button */
+  .tl-detail-btn{
+    margin-top:18px; display:inline-flex; align-items:center; gap:8px;
+    background:none; border:1px solid var(--gold-soft); color:var(--gold);
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    padding:9px 16px; border-radius:6px; cursor:pointer;
+    transition:all 0.2s;
+  }
+  .tl-detail-btn:hover{ background:var(--gold); color:#0a0e14; }
+
+  .sub-projects{ margin-top:26px; border-top:1px solid var(--line); padding-top:22px; }
+  .sub-project-label{ font-size:11px; color:var(--text-dimmer); margin-bottom:14px; }
+  .sub-project-card{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:8px;
+    padding:16px 18px; margin-bottom:10px;
+  }
+  .sub-project-card .tl-detail-btn{ margin-top:0; flex-shrink:0; }
+  .sp-title{ font-family:'Space Grotesk', sans-serif; font-size:14.5px; font-weight:600; }
+  .sp-sub{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dimmer); margin-top:3px; }
+
+  /* modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(6,9,13,0.78);
+    backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center;
+    z-index:100; padding:24px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:14px;
+    max-width:680px; width:100%; max-height:86vh; overflow-y:auto;
+    padding:40px 42px; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:22px; right:24px;
+    background:none; border:1px solid var(--line); color:var(--text-dim);
+    width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+  }
+  .modal-close:hover{ border-color:var(--gold-soft); color:var(--text); }
+  .modal-period{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dimmer); }
+  .modal-title{ font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:600; margin:6px 0 2px; }
+  .modal-org{ color:var(--gold); font-size:14px; margin-bottom:26px; display:block; }
+  .modal-meta{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:30px; }
+  .modal-meta div{ background:var(--bg); padding:14px 16px; }
+  .modal-meta .ml{ font-size:11px; color:var(--text-dimmer); font-family:'IBM Plex Mono', monospace; margin-bottom:5px; }
+  .modal-meta .mv{ font-size:14px; color:var(--text); }
+  .modal-section{ margin-bottom:26px; }
+  .modal-section h5{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; letter-spacing:0.06em; }
+  .modal-section p{ color:var(--text-dim); font-size:14.5px; }
+  .modal-section ul{ list-style:none; }
+  .modal-section ul li{ color:var(--text-dim); font-size:14px; padding-left:16px; position:relative; margin-bottom:8px; }
+  .modal-section ul li::before{ content:"—"; position:absolute; left:0; color:var(--text-dimmer); }
+  .modal-kw{ display:flex; flex-wrap:wrap; gap:8px; }
+  @media (max-width:600px){ .modal-meta{ grid-template-columns:1fr 1fr; } .modal-box{ padding:30px 24px; } }
+  .tl-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-dim);
+    border:1px solid var(--line); padding:5px 10px; border-radius:5px;
+  }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  @media (max-width:800px){ .skills-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-card{ background:var(--bg-raised); padding:28px 26px; }
+  .skill-card .icon{ color:var(--gold); font-size:20px; margin-bottom:14px; font-family:'IBM Plex Mono', monospace; }
+  .skill-card h4{ font-family:'Space Grotesk', sans-serif; font-size:16px; margin-bottom:10px; }
+  .skill-card p{ color:var(--text-dim); font-size:13.5px; }
+
+  /* CONTACT */
+  .contact-box{
+    display:flex; justify-content:space-between; align-items:center; gap:30px;
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:14px;
+    padding:44px 46px;
+  }
+  @media (max-width:800px){ .contact-box{ flex-direction:column; align-items:flex-start; } }
+  .contact-box h3{ font-family:'Space Grotesk', sans-serif; font-size:26px; margin-bottom:10px; }
+  .contact-box p{ color:var(--text-dim); font-size:14.5px; max-width:420px; }
+  .contact-links{ display:flex; flex-direction:column; gap:14px; font-family:'IBM Plex Mono', monospace; font-size:13.5px; }
+  .contact-links a{ color:var(--text); text-decoration:none; }
+  .contact-links a:hover{ color:var(--gold); }
+  .contact-links span{ color:var(--text-dimmer); }
+  .contact-row{ display:flex; align-items:center; gap:10px; }
+  .c-icon{ width:17px; height:17px; color:var(--text-dimmer); flex-shrink:0; }
+  .wa-btn{
+    display:flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(79,163,154,0.1); border:1px solid #2a3a2f;
+    color:#5cc2b8; margin-left:4px;
+    transition:all 0.2s;
+  }
+  .wa-btn:hover{ background:#5cc2b8; color:#0a0e14; }
+  .wa-btn svg{ width:16px; height:16px; }
+
+  footer{ padding:34px 0; text-align:center; color:var(--text-dimmer); font-size:12px; font-family:'IBM Plex Mono', monospace; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">YE</div>
+    <div>
+      <div class="brand-name">Yassine El Hif</div>
+      <div class="brand-role">ARCHITECTE SOLUTIONS ECM &amp; IA</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <span class="status-badge"><span class="status-dot"></span>DISPONIBLE — FREELANCE / CDI</span>
+    <a href="#profil">Profil</a>
+    <a href="#pourquoi">Pourquoi moi</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#secteurs">Secteurs</a>
+    <a href="#competences">Compétences</a>
+    <a href="#produits">Produits</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-cta-group">
+    <a class="wa-nav-btn" href="https://wa.me/33626571068" target="_blank" rel="noopener" aria-label="WhatsApp" title="Écrire sur WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z" stroke="currentColor" stroke-width="1.4"/></svg>
+    </a>
+    <button class="nav-cta" onclick="openContactModal()">Me contacter</button>
+  </div>
+</nav>
+
+<header class="hero" id="profil">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow mono"><span class="dash"></span> TECH LEAD &amp; ARCHITECTE — DISPONIBLE EN FREELANCE OU CDI</div>
+        <h1>Je conçois les architectures qui relient <span class="accent">contenus, processus et IA</span> à l'échelle de l'entreprise.</h1>
+        <p class="lede">15 ans à concevoir, piloter et faire évoluer des systèmes ECM, workflow et case management — aujourd'hui orientés IA. Je m'intègre vite à une équipe existante ou je pilote un chantier de A à Z en autonomie.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://wa.me/33626571068" target="_blank" rel="noopener">Discuter d'un projet ou d'un poste</a>
+          <a class="btn-ghost" href="#parcours">Voir mon parcours</a>
+        </div>
+        <div class="mode-chips">
+          <span class="mode-chip">Mission freelance (régie / forfait)</span>
+          <span class="mode-chip">Poste CDI</span>
+          <span class="mode-chip">Remote / Hybride — Île-de-France</span>
+        </div>
+      </div>
+
+      <div class="orbit-panel">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="sphereGlow" cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#1b2735" stop-opacity="0.9"/>
+              <stop offset="60%" stop-color="#0f1620" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#0a0e14" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="coreGrad" cx="42%" cy="38%" r="70%">
+              <stop offset="0%" stop-color="#20293a"/>
+              <stop offset="100%" stop-color="#0c1119"/>
+            </radialGradient>
+            <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8c877"/>
+              <stop offset="100%" stop-color="#8a7132"/>
+            </linearGradient>
+            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- ambient sphere glow -->
+          <ellipse cx="200" cy="195" rx="175" ry="175" fill="url(#sphereGlow)"/>
+
+          <!-- perspective latitude rings (fake 3D sphere) -->
+          <ellipse cx="200" cy="200" rx="150" ry="150" fill="none" stroke="#1e2833" stroke-width="1"/>
+          <ellipse cx="200" cy="200" rx="150" ry="52" fill="none" stroke="#20303f" stroke-width="1"/>
+          <ellipse cx="200" cy="200" rx="150" ry="52" fill="none" stroke="#20303f" stroke-width="1" transform="rotate(60 200 200)"/>
+          <ellipse cx="200" cy="200" rx="150" ry="52" fill="none" stroke="#20303f" stroke-width="1" transform="rotate(120 200 200)"/>
+          <circle cx="200" cy="200" r="105" fill="none" stroke="#1e2833" stroke-width="1"/>
+          <circle cx="200" cy="200" r="60" fill="none" stroke="#243040" stroke-width="1"/>
+
+          <!-- core -->
+          <circle cx="200" cy="200" r="27" fill="url(#coreGrad)" stroke="url(#goldEdge)" stroke-width="1.5" filter="url(#softGlow)"/>
+          <text x="200" y="196" text-anchor="middle" fill="#e8c877" font-family="IBM Plex Mono" font-size="10">ARCHITECTE</text>
+          <text x="200" y="209" text-anchor="middle" fill="#8b95a3" font-family="IBM Plex Mono" font-size="9">ECM · IA</text>
+
+          <!-- nodes -->
+          <g font-family="IBM Plex Mono" font-size="10.5" fill="#eef1f4">
+            <line x1="200" y1="50" x2="200" y2="174" stroke="#243040" stroke-width="1"/>
+            <line x1="330" y1="130" x2="226" y2="188" stroke="#243040" stroke-width="1"/>
+            <line x1="330" y1="270" x2="226" y2="212" stroke="#243040" stroke-width="1"/>
+            <line x1="200" y1="350" x2="200" y2="226" stroke="#243040" stroke-width="1"/>
+            <line x1="70" y1="270" x2="174" y2="212" stroke="#243040" stroke-width="1"/>
+            <line x1="70" y1="130" x2="174" y2="188" stroke="#243040" stroke-width="1"/>
+
+            <circle cx="200" cy="50" r="5.5" fill="#5cc2b8" filter="url(#softGlow)"/>
+            <text x="200" y="34" text-anchor="middle">GED</text>
+
+            <circle cx="330" cy="130" r="5.5" fill="#5cc2b8" filter="url(#softGlow)"/>
+            <text x="343" y="126" text-anchor="start">Workflow</text>
+
+            <circle cx="330" cy="270" r="5.5" fill="#e8c877" filter="url(#softGlow)"/>
+            <text x="343" y="274" text-anchor="start">IA</text>
+
+            <circle cx="200" cy="350" r="5.5" fill="#5cc2b8" filter="url(#softGlow)"/>
+            <text x="200" y="368" text-anchor="middle">Case Mgmt</text>
+
+            <circle cx="70" cy="270" r="5.5" fill="#5cc2b8" filter="url(#softGlow)"/>
+            <text x="57" y="274" text-anchor="end">SQL</text>
+
+            <circle cx="70" cy="130" r="5.5" fill="#5cc2b8" filter="url(#softGlow)"/>
+            <text x="57" y="126" text-anchor="end">Azure</text>
+          </g>
+
+          <!-- floating particles for depth -->
+          <circle cx="120" cy="80" r="1.6" fill="#8b95a3" opacity="0.5"/>
+          <circle cx="300" cy="90" r="1.4" fill="#8b95a3" opacity="0.4"/>
+          <circle cx="90" cy="320" r="1.6" fill="#8b95a3" opacity="0.4"/>
+          <circle cx="320" cy="330" r="1.4" fill="#8b95a3" opacity="0.5"/>
+          <circle cx="350" cy="200" r="1.4" fill="#8b95a3" opacity="0.35"/>
+          <circle cx="50" cy="200" r="1.4" fill="#8b95a3" opacity="0.35"/>
+        </svg>
+        <div class="orbit-label">
+          <span>Domaines <b>d'architecture</b></span>
+          <span>6 briques techniques</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="n">15 ans</div><div class="l">d'expérience technique</div></div>
+      <div class="fact"><div class="n">34</div><div class="l">instances pays pilotées</div></div>
+      <div class="fact"><div class="n">3</div><div class="l">certifications (Hyland, M-Files, Azure)</div></div>
+      <div class="fact"><div class="n">M365</div><div class="l">Azure · SharePoint · Power Platform</div></div>
+      <div class="fact"><div class="n">3 ans</div><div class="l">Tech Lead &amp; Resp. Support N3 (2022–2025)</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="pourquoi" style="padding-top:70px;">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:36px;">
+      <div class="sec-eyebrow mono">— CE QUE ÇA CHANGE POUR VOUS</div>
+      <h2 class="sec-title">Autonome dès le premier jour, fiable jusqu'à la livraison.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon mono">→</div>
+        <h4>Montée en charge rapide</h4>
+        <p>Habitué à reprendre des systèmes existants complexes et à devenir opérationnel rapidement, sans phase d'apprentissage prolongée.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">→</div>
+        <h4>Pilotage de bout en bout</h4>
+        <p>De l'architecture au déploiement puis au support — un seul interlocuteur technique pour sécuriser l'ensemble du chantier.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">→</div>
+        <h4>Éprouvé à l'échelle</h4>
+        <p>Déploiements et support gérés sur 34 instances pays et 7 ans de continuité de service — la fiabilité tient dans la durée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— PARCOURS</div>
+      <h2 class="sec-title">Du support technique à l'architecture de systèmes IA</h2>
+      <p class="sec-sub">Une progression construite sur la même colonne vertébrale : comprendre un système en profondeur avant de le faire évoluer.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-period mono">2018 — AUJOURD'HUI</span>
+        <div class="tl-role">Architecte Solutions ECM &amp; IA — Tech Lead</div>
+        <span class="tl-org">Partitio — Groupe Konica Minolta</span>
+        <ul class="tl-list">
+          <li>Pilotage technique et architecture de solutions ECM (M-Files, OnBase, Hyland) déployées sur 34 instances pays, garantissant cohérence technique et scalabilité.</li>
+          <li>Leadership d'une équipe technique pluridisciplinaire : cadrage des choix d'architecture, revue de code, arbitrages techniques.</li>
+          <li>Tech Lead de l'équipe et responsable du support N3 pendant 3 ans (2022 – 2025), pilotant à la fois la montée en compétence de l'équipe et la résolution des incidents complexes.</li>
+          <li>Conception et mise en œuvre de l'intégration et de l'orchestration de l'IA dans les processus métiers et l'écosystème applicatif, avec une expérience approfondie sur l'intégration de modèles comme Google Gemini dans des cas d'usage d'entreprise.</li>
+          <li>Collaboration avec des équipes réparties sur plusieurs continents (Abidjan, France, Suisse, Inde, Afrique du Sud), avec une capacité d'adaptation aux fuseaux horaires, contextes culturels et modes de travail à distance.</li>
+          <li>Maîtrise de Microsoft Azure et de Power Automate pour l'automatisation des workflows et l'intégration inter-systèmes.</li>
+          <li>Rédaction des dossiers d'architecture : choix structurants, gestion des risques, prérequis infrastructure.</li>
+          <li>Conception d'architectures de solutions SaaS, pilotage de la mise en place, du déploiement et de la maintenance en conditions opérationnelles.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tag">M-Files</span><span class="tag">OnBase</span><span class="tag">Hyland</span>
+          <span class="tag">Azure</span><span class="tag">Power Platform</span><span class="tag">Orchestration IA</span>
+          <span class="tag">Google Gemini</span><span class="tag">Tech Lead</span><span class="tag">Support N3</span>
+          <span class="tag">Équipes internationales</span>
+          <span class="tag">Architecture SaaS</span>
+        </div>
+        <button class="tl-detail-btn" onclick="openProjectModal('partitio')">Voir le détail du projet →</button>
+
+        <div class="sub-projects">
+          <div class="sub-project-label mono">PROJETS CLÉS MENÉS CHEZ PARTITIO</div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Migration ECM OnBase → M-Files SaaS Cloud</div>
+              <div class="sp-sub">Janv. 2026 — en cours</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('mfiles-migration')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Migration Cloud Azure — OnBase multi-instances</div>
+              <div class="sp-sub">Fév. — mars 2024</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('onbase-azure-migration')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Solution ECM — suivi de facturation client</div>
+              <div class="sp-sub">2024</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('ecm-facturation-client')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Solution GED — facturation fournisseur</div>
+              <div class="sp-sub">2022</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('ged-facturation-fournisseur')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Solution GED — gestion des factures Transit</div>
+              <div class="sp-sub">2020 — 2022</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('ged-factures-transit')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Pilotage TMA — GED &amp; Case Management</div>
+              <div class="sp-sub">Avr. 2018 — mars 2021</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('tma-ged-case-management')">Voir le détail →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-period mono">DÉC. 2017 — AVR. 2018</span>
+        <div class="tl-role">Expert Technique SharePoint &amp; Office 365</div>
+        <span class="tl-org">Adservio</span>
+        <ul class="tl-list">
+          <li>Conception et organisation de portails SharePoint : structuration de l'arborescence, bibliothèques documentaires et espaces collaboratifs adaptés aux besoins métiers.</li>
+          <li>Paramétrage et administration technique de SharePoint et de l'environnement Office 365.</li>
+          <li>Accompagnement des utilisateurs sur les bonnes pratiques d'organisation et de gouvernance documentaire.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tag">SharePoint</span><span class="tag">Office 365</span><span class="tag">Microsoft 365</span><span class="tag">Gouvernance documentaire</span>
+        </div>
+        <button class="tl-detail-btn" onclick="openProjectModal('adservio')">Voir le détail du projet →</button>
+
+        <div class="sub-projects">
+          <div class="sub-project-label mono">PROJET CLÉ MENÉ CHEZ ADSERVIO</div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Portail client bancaire — facturation électronique</div>
+              <div class="sp-sub">Janv. — avr. 2018</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('portail-bancaire')">Voir le détail →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-period mono">JANV. 2011 — NOV. 2017</span>
+        <div class="tl-role">Expert SharePoint &amp; Responsable Support N3</div>
+        <span class="tl-org">Laboratoires Medis (groupe pharmaceutique) — Tunisie</span>
+        <ul class="tl-list">
+          <li>Administration, développement et maintenance de solutions SharePoint on-premise (versions 2010 et 2013).</li>
+          <li>Conception de solutions .NET intégrées à l'écosystème SharePoint pour répondre aux besoins métiers.</li>
+          <li>Mise en place et maintenance de connecteurs API entre SharePoint et des solutions tierces, notamment SAP.</li>
+          <li>Support technique N3 et TMA sur l'ensemble des solutions, garantissant la continuité de service sur 7 ans.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tag">SharePoint 2010/2013</span><span class="tag">.NET</span><span class="tag">SAP</span>
+          <span class="tag">API</span><span class="tag">TMA</span><span class="tag">Support N3</span>
+        </div>
+        <button class="tl-detail-btn" onclick="openProjectModal('medis')">Voir le détail du projet →</button>
+
+        <div class="sub-projects">
+          <div class="sub-project-label mono">PROJETS CLÉS MENÉS CHEZ LABORATOIRES MEDIS</div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Migration SharePoint 2010 → 2016 — Multi-Pays</div>
+              <div class="sp-sub">Sept. 2016 — avr. 2017</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('sharepoint-2010-2016')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Digitalisation du suivi des projets R&amp;D</div>
+              <div class="sp-sub">Août 2014 — fév. 2016</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('sharepoint-rd')">Voir le détail →</button>
+          </div>
+          <div class="sub-project-card">
+            <div>
+              <div class="sp-title">Solution GED &amp; suivi QHSE</div>
+              <div class="sp-sub">Juil. 2012 — août 2013</div>
+            </div>
+            <button class="tl-detail-btn" onclick="openProjectModal('qhse-medis')">Voir le détail →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="secteurs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— SECTEURS &amp; DOMAINES FONCTIONNELS</div>
+      <h2 class="sec-title">Des projets menés dans des environnements métiers exigeants</h2>
+      <p class="sec-sub">Une connaissance concrète des contraintes réglementaires, opérationnelles et documentaires propres à chaque secteur — et une habitude du travail avec des équipes réparties sur plusieurs continents.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px;" class="sector-grid">
+      <div>
+        <div class="mono" style="color:var(--text-dimmer); font-size:12px; margin-bottom:16px;">DOMAINES FONCTIONNELS</div>
+        <div class="mode-chips" style="margin-top:0;">
+          <span class="mode-chip">Finance</span>
+          <span class="mode-chip">Comptabilité</span>
+          <span class="mode-chip">QHSE</span>
+          <span class="mode-chip">Gestion des stocks</span>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="color:var(--text-dimmer); font-size:12px; margin-bottom:16px;">SECTEURS D'ACTIVITÉ</div>
+        <div class="mode-chips" style="margin-top:0;">
+          <span class="mode-chip">Transit</span>
+          <span class="mode-chip">Transport</span>
+          <span class="mode-chip">Maritime</span>
+          <span class="mode-chip">Pharmaceutique</span>
+          <span class="mode-chip">Banque</span>
+          <span class="mode-chip">Assurance</span>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="color:var(--text-dimmer); font-size:12px; margin-bottom:16px;">ÉQUIPES INTERNATIONALES</div>
+        <div class="mode-chips" style="margin-top:0;">
+          <span class="mode-chip">Abidjan</span>
+          <span class="mode-chip">France</span>
+          <span class="mode-chip">Suisse</span>
+          <span class="mode-chip">Inde</span>
+          <span class="mode-chip">Afrique du Sud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— COMPÉTENCES</div>
+      <h2 class="sec-title">Les briques d'un architecte ECM / IA</h2>
+      <p class="sec-sub">Construites sur le terrain, projet après projet — de la structuration d'un portail documentaire à l'orchestration de systèmes IA.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon mono">01</div>
+        <h4>GED / ECM</h4>
+        <p>Conception et administration de plateformes de gestion de contenus d'entreprise (M-Files, OnBase, Hyland, SharePoint), structuration documentaire et gouvernance.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">02</div>
+        <h4>Workflow &amp; Automatisation</h4>
+        <p>Conception de workflows métiers, automatisation de processus avec Power Automate, intégration inter-systèmes.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">03</div>
+        <h4>Case Management</h4>
+        <p>Modélisation de processus orientés dossier/cas au sein de plateformes ECM, pilotage de bout en bout d'un cycle métier documentaire.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">04</div>
+        <h4>Intégration &amp; Orchestration IA</h4>
+        <p>Intégration de modèles d'IA générative — dont Google Gemini — et orchestration de l'automatisation intelligente dans les processus métiers et l'écosystème applicatif d'entreprise.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">05</div>
+        <h4>Écosystème Microsoft &amp; Azure</h4>
+        <p>Architecture et administration de solutions sur l'écosystème Microsoft : Azure (infrastructure, sécurité, Azure AD), Microsoft 365, SharePoint (on-premise et Online), Power Platform (Power Automate, Power Apps), au service des plateformes ECM et des projets d'automatisation.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">06</div>
+        <h4>Connecteurs &amp; API</h4>
+        <p>Développement et maintenance de connecteurs entre systèmes tiers (SAP, .NET), fiabilisant les échanges de données inter-applicatifs.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">07</div>
+        <h4>Solutions &amp; Architecture SaaS</h4>
+        <p>Conception d'architectures SaaS, mise en place, déploiement et maintenance en conditions opérationnelles — de la solution multi-tenant à l'intégration dans l'écosystème client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— PRODUITS &amp; PLATEFORMES</div>
+      <h2 class="sec-title">Des produits que je maîtrise en profondeur</h2>
+      <p class="sec-sub">Pas seulement des notions théoriques : des plateformes que j'ai déployées, configurées et fait évoluer sur le terrain, projet après projet.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>M-Files</h4>
+        <p>Conception d'architectures documentaires, paramétrage avancé, gestion des workflows et déploiement multi-instances à l'échelle internationale (34 pays).</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>OnBase (Hyland)</h4>
+        <p>Pilotage technique de plateformes OnBase : structuration des contenus, processus de case management et maintenance en conditions opérationnelles.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>Power Platform</h4>
+        <p>Power Automate pour l'automatisation de workflows métiers et l'intégration inter-systèmes ; Power Apps pour la construction d'interfaces métiers connectées à l'écosystème ECM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— CERTIFICATIONS</div>
+      <h2 class="sec-title">Certifications officielles</h2>
+      <p class="sec-sub">Certifications délivrées par les éditeurs eux-mêmes, en complément de l'expertise acquise sur le terrain.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>M-Files Solutions Architect</h4>
+        <p>Certification M-Files — obtenue le 13/08/2026.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>M-Files Certified System Specialist</h4>
+        <p>Certification M-Files — obtenue le 25/05/2026.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">◆</div>
+        <h4>OnBase Certified API Developer</h4>
+        <p>Certification Hyland — obtenue le 20/08/2019.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="langues">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow mono">— LANGUES</div>
+      <h2 class="sec-title">Une polyvalance linguistique au service des équipes internationales</h2>
+      <p class="sec-sub">Un vrai atout pour travailler efficacement avec des équipes réparties sur plusieurs continents.</p>
+    </div>
+    <div class="skills-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="skill-card">
+        <div class="icon mono">FR</div>
+        <h4>Français</h4>
+        <p>Langue maternelle.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon mono">EN</div>
+        <h4>Anglais</h4>
+        <p>Niveau C1 : compréhension orale, compréhension écrite, interaction orale et expression écrite. Niveau B2 à l'oral en continu — un niveau professionnel complet pour évoluer dans des équipes et des projets internationaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h3>Un projet à cadrer, un poste à pourvoir ?</h3>
+        <p>Ouvert aux missions freelance (régie ou forfait) comme aux postes en CDI. Réponse rapide, échange sans engagement.</p>
+      </div>
+      <div class="contact-links">
+        <span class="contact-row">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none"><path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+          <a href="mailto:yassineelhif5@gmail.com">yassineelhif5@gmail.com</a>
+        </span>
+        <span class="contact-row">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <a href="tel:+33626571068">+33 6 26 57 10 68</a>
+          <a href="https://wa.me/33626571068" target="_blank" rel="noopener" class="wa-btn" aria-label="Écrire sur WhatsApp" title="Écrire sur WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z" stroke="currentColor" stroke-width="1.4"/></svg>
+          </a>
+        </span>
+        <span class="contact-row">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span style="color:var(--text-dim)">Dammarie-lès-Lys, Île-de-France</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 YASSINE EL HIF — ARCHITECTE SOLUTIONS ECM &amp; IA
+</footer>
+
+<div class="modal-overlay" id="contactModalOverlay" onclick="if(event.target===this) closeContactModal()">
+  <div class="modal-box" style="max-width:520px;">
+    <button class="modal-close" onclick="closeContactModal()">✕</button>
+    <div class="modal-title" style="margin-top:0;">Yassine El Hif</div>
+    <span class="modal-org">Architecte Solutions ECM &amp; IA — Tech Lead</span>
+
+    <div class="modal-section">
+      <h5>Parcours</h5>
+      <p>15 ans d'expérience à concevoir, piloter et faire évoluer des systèmes de gestion de contenus (GED/ECM), de workflow et de case management — de l'administration SharePoint on-premise jusqu'à l'architecture de solutions ECM déployées sur 34 instances pays. Depuis 2022, Tech Lead d'équipe et responsable support N3, avec une expertise récente orientée vers l'intégration et l'orchestration de l'IA (dont Google Gemini) dans les processus d'entreprise. Disponible en freelance ou en CDI.</p>
+    </div>
+
+    <div class="modal-section">
+      <h5>Téléphone</h5>
+      <p><a href="tel:+33626571068" style="color:var(--text)">+33 6 26 57 10 68</a></p>
+    </div>
+
+    <div class="modal-section" style="margin-bottom:0;">
+      <h5>Email</h5>
+      <p><a href="mailto:yassineelhif5@gmail.com" style="color:var(--text)">yassineelhif5@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeProjectModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeProjectModal()">✕</button>
+    <span class="modal-period mono" id="mPeriod"></span>
+    <div class="modal-title" id="mTitle"></div>
+    <span class="modal-org" id="mOrg"></span>
+
+    <div class="modal-meta">
+      <div><div class="ml mono">DURÉE</div><div class="mv" id="mDuration"></div></div>
+      <div><div class="ml mono">ÉQUIPE</div><div class="mv" id="mTeam"></div></div>
+      <div><div class="ml mono">MON RÔLE</div><div class="mv" id="mRole"></div></div>
+    </div>
+
+    <div class="modal-section">
+      <h5>Description du projet</h5>
+      <p id="mDesc"></p>
+    </div>
+
+    <div class="modal-section" id="mAchievementsSection">
+      <h5>Réalisations clés</h5>
+      <ul id="mAchievements"></ul>
+    </div>
+
+    <div class="modal-section" id="mAtoutsSection">
+      <h5>Mes atouts sur ce projet</h5>
+      <ul id="mAtouts"></ul>
+    </div>
+
+    <div class="modal-section" id="mLearnedSection">
+      <h5>Ce que j'ai appris</h5>
+      <ul id="mLearned"></ul>
+    </div>
+
+    <div class="modal-section" id="mImprovedSection">
+      <h5>Points d'amélioration que j'ai proposés</h5>
+      <ul id="mImproved"></ul>
+    </div>
+
+    <div class="modal-section" style="margin-bottom:0;">
+      <h5>Technologies &amp; mots-clés</h5>
+      <div class="modal-kw" id="mKeywords"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  "mfiles-migration": {
+    period: "JANV. 2026 — EN COURS",
+    title: "Migration d'une plateforme ECM OnBase vers M-Files SaaS Cloud",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "En cours",
+    team: "Équipes ECM, M-Files, Azure, Infrastructure, Sécurité, DBA",
+    role: "ECM Solution Architect & Technical Lead",
+    desc: "Conception et pilotage technique d'un projet de migration et de modernisation d'une plateforme ECM Hyland OnBase vers M-Files Cloud, reposant sur une architecture SaaS intégrée à l'écosystème Microsoft Azure. Le projet couvre la migration des documents, objets métier et métadonnées, tout en repensant l'architecture documentaire, les mécanismes d'intégration et la sécurité.",
+    achievements: [
+      "Définition de la stratégie de migration des documents, objets métier et métadonnées vers M-Files Cloud.",
+      "Conception de l'architecture cible SaaS et des flux d'intégration avec le SI, avec mapping entre structures documentaires OnBase et M-Files.",
+      "Mise en place de l'authentification et de la sécurisation des échanges via Microsoft Entra ID / OAuth 2.0, avec définition des App Registrations.",
+      "Conception des mécanismes d'échange entre M-Files et les systèmes externes via API REST.",
+      "Définition des contrôles d'intégrité, de cohérence et de qualité des données avant et après migration.",
+      "Coordination technique entre les équipes ECM, M-Files, Azure, Infrastructure, Sécurité, DBA et intégration."
+    ],
+    keywords: ["M-Files Cloud","Hyland OnBase","Microsoft Azure","Microsoft Entra ID","OAuth 2.0","REST API","SaaS","Migration"]
+  },
+  "onbase-azure-migration": {
+    period: "FÉV. 2024 — MARS 2024",
+    title: "Migration Cloud Azure d'une plateforme ECM OnBase multi-instances",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "2 mois",
+    team: "Équipes Azure, Infrastructure, Réseau, Sécurité, DBA",
+    role: "ECM Technical Lead / Cloud Migration Expert",
+    desc: "Pilotage technique de la migration de plusieurs instances Hyland OnBase depuis une infrastructure on-premises vers Microsoft Azure, avec modernisation de l'architecture, sécurisation des accès et mise en place d'une authentification centralisée via Microsoft Entra ID.",
+    achievements: [
+      "Migration de plusieurs environnements et instances OnBase on-premises vers une infrastructure Cloud Azure.",
+      "Conception et validation de l'architecture cible Azure, bascule des services applicatifs et bases de données.",
+      "Mise en place de l'authentification et du SSO via Microsoft Entra ID.",
+      "Participation à la définition des flux réseau, DNS, certificats, Load Balancing et règles de sécurité.",
+      "Préparation du Cutover / Go-Live et accompagnement de la bascule vers Azure.",
+      "Stabilisation et optimisation de la plateforme après mise en production."
+    ],
+    keywords: ["Hyland OnBase","Microsoft Azure","Microsoft Entra ID","SSO","SQL Server","Load Balancer","Cloud"]
+  },
+  "ecm-facturation-client": {
+    period: "2024",
+    title: "Conception d'une solution ECM de suivi de facturation client",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "~1,5 mois",
+    team: "Équipe de développement encadrée",
+    role: "ECM Solution Architect & Technical Lead",
+    desc: "Architecture et pilotage technique d'une équipe chargée de concevoir et développer une solution ECM de gestion et de suivi du processus de facturation client, centralisant les documents, automatisant les traitements et assurant la traçabilité des factures.",
+    achievements: [
+      "Conception de l'architecture fonctionnelle et technique de la solution ECM, du modèle documentaire et des workflows.",
+      "Encadrement technique de l'équipe de développement et définition des standards de développement.",
+      "Conception des mécanismes d'intégration (API, Web Services) avec les systèmes d'information externes.",
+      "Mise en place de traitements automatisés pour l'intégration, l'indexation et le classement des documents.",
+      "Revue des développements et validation des solutions proposées par l'équipe."
+    ],
+    keywords: ["Architecture ECM","Hyland OnBase","Workflow","API & Web Services","SQL Server","Technical Leadership"]
+  },
+  "ged-facturation-fournisseur": {
+    period: "2022",
+    title: "Conception et amélioration d'une solution GED de facturation fournisseur",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "~2 mois",
+    team: "Équipe projet ECM/GED",
+    role: "ECM / GED Solution Expert & Technical Lead",
+    desc: "Conception et évolution d'une solution GED dédiée à la gestion des factures fournisseurs, avec pour objectif de digitaliser le processus documentaire, automatiser le traitement des factures et améliorer les performances de la solution existante.",
+    achievements: [
+      "Audit technique et fonctionnel de la solution GED existante pour identifier les axes d'amélioration.",
+      "Optimisation du modèle documentaire, des métadonnées et des workflows de traitement/validation des factures.",
+      "Automatisation de l'intégration, de l'indexation, du classement et du routage des documents.",
+      "Optimisation des traitements existants pour améliorer performances et stabilité de la plateforme.",
+      "Mise en œuvre et optimisation des échanges avec les systèmes tiers via API et Web Services."
+    ],
+    keywords: ["GED / ECM","Hyland OnBase","Facturation fournisseur","Workflow","SQL Server","API & Web Services"]
+  },
+  "ged-factures-transit": {
+    period: "2020 — 2022",
+    title: "Conception d'une solution GED pour la gestion des factures Transit",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "~1 an et 8 mois",
+    team: "Équipe de développement + équipes métier",
+    role: "ECM / GED Solution Expert & Technical Lead",
+    desc: "Conception et mise en œuvre d'une solution GED dédiée à la gestion et au suivi des factures liées aux activités Transit, permettant de centraliser les documents, automatiser leur traitement et assurer leur traçabilité tout au long du processus métier.",
+    achievements: [
+      "Conception de l'architecture fonctionnelle et technique de la solution GED, du modèle documentaire et des règles de gestion.",
+      "Conception et paramétrage des workflows de traitement des factures, avec gestion du cycle de vie complet.",
+      "Intégration avec les systèmes tiers via API, Web Services et traitements automatisés.",
+      "Développement et optimisation de traitements SQL pour le suivi et l'exploitation des données.",
+      "Accompagnement technique des équipes de développement et des équipes métier."
+    ],
+    keywords: ["Hyland OnBase","GED / ECM","Facturation Transit","Workflow","SQL Server","API & Web Services"]
+  },
+  "tma-ged-case-management": {
+    period: "AVR. 2018 — MARS 2021",
+    title: "Pilotage TMA et amélioration continue de solutions GED & Case Management",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "Près de 3 ans",
+    team: "Équipes développement, support, Infra, Réseau, Sécurité, DBA",
+    role: "ECM Technical Lead / TMA Lead",
+    desc: "Pilotage technique de la Tierce Maintenance Applicative (TMA) d'un portefeuille de solutions GED/ECM et Case Management, avec responsabilité sur le maintien en conditions opérationnelles, les évolutions fonctionnelles et techniques, la qualité de service et l'amélioration continue.",
+    achievements: [
+      "Pilotage technique de la TMA de plusieurs solutions GED/ECM et Case Management en production.",
+      "Analyse, qualification et priorisation des incidents, anomalies et demandes d'évolution ; analyse des causes racines.",
+      "Amélioration et optimisation des workflows documentaires et processus de Case Management.",
+      "Supervision des interfaces, API, Web Services et traitements batch entre plateformes ECM et SI externes.",
+      "Contribution à l'amélioration continue et à la réduction de la dette technique des solutions existantes."
+    ],
+    keywords: ["Hyland OnBase","Case Management","TMA","Workflow","SQL Server","Support N2/N3","Problem Management"]
+  },
+  "portail-bancaire": {
+    period: "JANV. 2018 — AVR. 2018",
+    title: "Portail client bancaire de gestion de la facturation électronique",
+    org: "Adservio",
+    duration: "~2,5 mois",
+    team: "Équipes métier, sécurité, Azure, infrastructure, développement",
+    role: "Solution Architect / Technical Lead Power Platform & Azure",
+    desc: "Conception et mise en œuvre d'un portail client destiné à un établissement bancaire pour digitaliser et sécuriser la gestion de la facturation électronique, en s'appuyant sur Microsoft Power Platform et les services Microsoft Azure.",
+    achievements: [
+      "Conception de l'architecture fonctionnelle et technique du portail sécurisé (dépôt, consultation, suivi des factures).",
+      "Développement et orchestration des processus métier avec Power Automate, composants applicatifs avec Power Apps / Power Pages.",
+      "Mise en place de l'authentification et de la sécurisation des accès avec Microsoft Entra ID.",
+      "Mise en place d'API et services d'intégration Azure pour communiquer avec les applications internes.",
+      "Participation à la définition des principes de gouvernance et de gestion du cycle de vie des applications Power Platform."
+    ],
+    keywords: ["Power Platform","Power Apps","Power Automate","Microsoft Azure","Microsoft Entra ID","Dataverse","Portail client"]
+  },
+  "sharepoint-2010-2016": {
+    period: "SEPT. 2016 — AVR. 2017",
+    title: "Migration de portails SharePoint 2010 vers SharePoint 2016 — Environnement Multi-Pays",
+    org: "Laboratoires Medis — Tunisie",
+    duration: "~7 mois",
+    team: "Équipes techniques et métiers multi-pays",
+    role: "SharePoint Technical Lead / Migration Expert",
+    desc: "Pilotage technique et réalisation d'un projet de migration de plusieurs portails Microsoft SharePoint 2010 vers SharePoint 2016, utilisés par différentes entités et filiales internationales, en tenant compte des spécificités de chaque pays.",
+    achievements: [
+      "Audit et inventaire des sites, bibliothèques documentaires, listes, contenus et fonctionnalités existantes.",
+      "Définition de la stratégie et du plan de migration, préparation et validation de l'architecture cible.",
+      "Migration des documents, métadonnées, listes et structures documentaires vers la nouvelle plateforme.",
+      "Planification des vagues de migration en fonction des différents pays et environnements.",
+      "Préparation et réalisation des opérations de Cutover / Go-Live, support et stabilisation post-migration."
+    ],
+    keywords: ["SharePoint 2010","SharePoint 2016","PowerShell","SQL Server","Migration de données","Multi-Pays"]
+  },
+  "sharepoint-rd": {
+    period: "AOÛT 2014 — FÉV. 2016",
+    title: "Digitalisation du suivi des projets Recherche & Développement sous SharePoint",
+    org: "Laboratoires Medis — Tunisie",
+    duration: "~1 an et 6 mois",
+    team: "Mission en autonomie, en lien avec le département R&D",
+    role: "SharePoint Consultant / Solution Developer",
+    desc: "Conception et développement d'une solution collaborative sous SharePoint dédiée au suivi des activités et projets de Recherche & Développement, centralisant les informations et automatisant les circuits de validation.",
+    achievements: [
+      "Conception de la solution et du modèle de données, développement de formulaires SharePoint personnalisés.",
+      "Mise en place de listes et bibliothèques pour centraliser les données et documents des projets R&D.",
+      "Conception et mise en œuvre de workflows de validation multi-étapes avec notifications automatiques.",
+      "Développement de vues de suivi pour les utilisateurs et responsables.",
+      "Accompagnement des utilisateurs lors des phases de recette et de mise en production."
+    ],
+    keywords: ["SharePoint","SharePoint Workflows","R&D","Automatisation des processus","Développement SharePoint"]
+  },
+  "qhse-medis": {
+    period: "JUIL. 2012 — AOÛT 2013",
+    title: "Solution GED & suivi QHSE — Assurance Qualité, Audits et Plans d'Actions",
+    org: "Laboratoires Medis — Tunisie",
+    duration: "~1 an et 2 mois",
+    team: "Département Assurance Qualité / QHSE",
+    role: "SharePoint Consultant / Solution Developer",
+    desc: "Conception et développement d'une solution GED et de suivi des processus QHSE (Qualité, Hygiène, Sécurité, Environnement) sous SharePoint, pour centraliser la documentation, gérer les audits et piloter les actions correctives et préventives.",
+    achievements: [
+      "Mise en place d'une GED centralisée pour les documents qualité et QHSE, avec structuration des bibliothèques et métadonnées.",
+      "Digitalisation du processus de déclaration et de suivi des actions correctives et préventives.",
+      "Conception de workflows et circuits de validation multi-étapes, avec notifications et relances automatiques.",
+      "Centralisation et suivi des audits, constats, non-conformités et plans d'actions associés.",
+      "Gestion du cycle de vie des documents QHSE : création, validation, publication, archivage."
+    ],
+    keywords: ["SharePoint","GED / Gestion documentaire","QHSE","Assurance Qualité","Gestion des audits","Workflow d'approbation"]
+  },
+  partitio: {
+    period: "2018 — AUJOURD'HUI",
+    title: "Architecte Solutions ECM & IA — Tech Lead",
+    org: "Partitio — Groupe Konica Minolta",
+    duration: "8 ans (en cours)",
+    team: "Équipe technique pluridisciplinaire (devs + consultants)",
+    role: "Tech Lead & Architecte — pilotage technique et arbitrages",
+    desc: "Conception et pilotage de l'architecture de solutions ECM (M-Files, OnBase, Hyland) déployées sur 34 instances pays. Depuis 2022, Tech Lead de l'équipe et responsable du support N3, en parallèle du développement de l'intégration et de l'orchestration de l'IA (dont Google Gemini) dans les processus métiers. Collaboration régulière avec des équipes basées à Abidjan, en France, en Suisse, en Inde et en Afrique du Sud.",
+    atouts: [
+      "Capacité à porter à la fois la vision d'architecture et le pilotage opérationnel de l'équipe.",
+      "Expérience rare de déploiement à l'échelle internationale (34 pays) avec des contraintes locales variées.",
+      "Passage réussi d'une expertise ECM pure vers l'intégration de l'IA en environnement d'entreprise."
+    ],
+    learned: [
+      "Concilier standardisation technique globale et adaptation aux besoins locaux de chaque pays.",
+      "Faire évoluer une équipe technique tout en maintenant un haut niveau de support N3 au quotidien.",
+      "Cadrer l'intégration de l'IA générative dans des processus métiers déjà établis, avec les enjeux de gouvernance que ça implique."
+    ],
+    improved: [
+      "Proposition d'une revue technique systématique avant chaque déploiement pays, pour réduire les incidents post-livraison.",
+      "Mise en place d'une documentation d'architecture centralisée pour fluidifier la montée en compétence de l'équipe.",
+      "Suggestion d'un cadre de gouvernance IA pour sécuriser les cas d'usage avant leur généralisation."
+    ],
+    keywords: ["M-Files","OnBase","Hyland","Azure","Power Platform","Google Gemini","Tech Lead","Architecture SaaS","Équipes internationales"]
+  },
+  adservio: {
+    period: "DÉC. 2017 — AVR. 2018",
+    title: "Expert Technique SharePoint & Office 365",
+    org: "Adservio",
+    duration: "5 mois",
+    team: "Mission en solo, en lien direct avec les équipes client",
+    role: "Expert technique SharePoint",
+    desc: "Conception et organisation de portails SharePoint pour des clients : structuration de l'arborescence documentaire, bibliothèques et espaces collaboratifs, paramétrage de l'environnement Office 365.",
+    atouts: [
+      "Capacité à structurer un portail SharePoint from scratch en s'adaptant rapidement à un nouveau contexte client.",
+      "Sens de la pédagogie pour accompagner des utilisateurs peu familiers de l'outil.",
+      "Autonomie complète sur des missions courtes à fort enjeu d'organisation."
+    ],
+    learned: [
+      "L'importance de la gouvernance documentaire dès la conception d'un portail, pour éviter la dette organisationnelle.",
+      "Adapter rapidement une méthodologie de structuration à des contextes métiers très différents d'un client à l'autre."
+    ],
+    improved: [
+      "Proposition de conventions de nommage et d'arborescence types, réutilisables d'un projet client à l'autre.",
+      "Suggestion de sessions courtes de sensibilisation utilisateurs pour limiter la désorganisation post-déploiement."
+    ],
+    keywords: ["SharePoint","Office 365","Microsoft 365","Gouvernance documentaire"]
+  },
+  medis: {
+    period: "JANV. 2011 — NOV. 2017",
+    title: "Expert SharePoint & Responsable Support N3",
+    org: "Laboratoires Medis (groupe pharmaceutique) — Tunisie",
+    duration: "7 ans",
+    team: "Équipe support IT + collaboration avec experts SAP",
+    role: "Expert SharePoint & Responsable support N3",
+    desc: "Administration, développement et maintenance de solutions SharePoint on-premise (2010/2013), développement de solutions .NET intégrées, connecteurs API vers SAP. Support technique N3 et TMA garantissant la continuité de service sur 7 ans dans un environnement pharmaceutique réglementé.",
+    atouts: [
+      "Rare stabilité et continuité sur une même plateforme pendant 7 ans, avec une connaissance très fine du système.",
+      "Double compétence développement (.NET, connecteurs API) et support N3 — rare de maîtriser les deux bouts de la chaîne.",
+      "Expérience directe des contraintes réglementaires et de traçabilité propres au secteur pharmaceutique."
+    ],
+    learned: [
+      "Gérer la criticité d'un support N3 dans un secteur où la continuité de service a un impact réglementaire direct.",
+      "Maintenir un système vieillissant tout en le faisant évoluer sans interruption de service.",
+      "Fiabiliser des échanges de données inter-systèmes (SharePoint ↔ SAP) dans la durée."
+    ],
+    improved: [
+      "Proposition d'une procédure de qualification systématique des connecteurs API avant mise en production.",
+      "Mise en place d'un suivi structuré des incidents N3 pour identifier les causes récurrentes et les traiter à la racine.",
+      "Suggestion d'une revue de code technique avant chaque évolution .NET, pour limiter la dette technique accumulée."
+    ],
+    keywords: ["SharePoint 2010/2013",".NET","SAP","API","TMA","Support N3"]
+  }
+};
+
+function openProjectModal(id){
+  const p = projects[id];
+  document.getElementById('mPeriod').textContent = p.period;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mOrg').textContent = p.org;
+  document.getElementById('mDuration').textContent = p.duration;
+  document.getElementById('mTeam').textContent = p.team || '—';
+  document.getElementById('mRole').textContent = p.role;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mKeywords').innerHTML = p.keywords.map(x => `<span class="tag">${x}</span>`).join('');
+
+  const achSec = document.getElementById('mAchievementsSection');
+  const atoutsSec = document.getElementById('mAtoutsSection');
+  const learnedSec = document.getElementById('mLearnedSection');
+  const improvedSec = document.getElementById('mImprovedSection');
+
+  if(p.achievements){
+    achSec.style.display = '';
+    document.getElementById('mAchievements').innerHTML = p.achievements.map(x => `<li>${x}</li>`).join('');
+    atoutsSec.style.display = 'none';
+    learnedSec.style.display = 'none';
+    improvedSec.style.display = 'none';
+  } else {
+    achSec.style.display = 'none';
+    atoutsSec.style.display = '';
+    learnedSec.style.display = '';
+    improvedSec.style.display = '';
+    document.getElementById('mAtouts').innerHTML = p.atouts.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('mLearned').innerHTML = p.learned.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('mImproved').innerHTML = p.improved.map(x => `<li>${x}</li>`).join('');
+  }
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeProjectModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openContactModal(){
+  document.getElementById('contactModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeContactModal(){
+  document.getElementById('contactModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeProjectModal(); closeContactModal(); } });
+</script>
+
+</body>
+</html>

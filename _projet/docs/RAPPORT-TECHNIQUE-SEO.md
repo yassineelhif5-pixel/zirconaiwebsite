@@ -1,0 +1,113 @@
+# ZirconAI : rapport technique et SEO de la refonte « AI-Native SaaS Company »
+
+Date : 28 novembre 2026. Site : français (principal), avec les pages clés en anglais reliées par hreflang.
+
+## 1. Inventaire initial
+
+- **Technologie** : site statique HTML/CSS/JS sans framework, avec un CSS propre à chaque page. Pas de backend : le formulaire passait par EmailJS, avec des clés dans la page.
+- **Produits initiaux** : DocWise, InvoiceFlow, StockPilot, ShieldAI, ZirconAI Monitor et Smart Tower Project. Seul Smart Tower est conservé.
+- **Agents et orchestration** : aucun service d'inférence connecté au site. Il y avait seulement un assistant à base de connaissances (ajouté précédemment) et la page de démonstration Ziricon, avec des réponses scriptées.
+- **E-mail** : EmailJS vers ai@zirconai.fr, remplacé par une fonction serveur vers ContactAI@zirconai.fr.
+- **Dossier `old/`** : ancien WordPress contenant des identifiants. Il est exclu du livrable.
+
+## 2. Ce qui est livré (sections 1 à 18 du master prompt)
+
+| # | Livrable | Statut | Où |
+|---|---|---|---|
+| 1 | Nouvelle page d'accueil | Fait | index.html, en.html |
+| 2 | Catalogue officiel à 3 produits | Fait | produits.html ; anciens SaaS supprimés et redirigés en 301 |
+| 3 | Smart Tower | Fait (disponible) | smart-tower.html, en-smart-tower.html |
+| 4 | DOCYRA AI | Fait (« bientôt disponible », sans date) | docyra-ai.html, en-docyra-ai.html |
+| 5 | ZirconAI Academy | Fait (« bientôt disponible ») | zirconai-academy.html, en-zirconai-academy.html |
+| 6 | Page Équipe IA, 14 agents | Fait | ai-team.html, en-ai-team.html |
+| 7 | Fiches interactives des agents | Fait | rôle, description, capacités, Skills, outils autorisés, collaborations, statut, chat |
+| 8 | Conversations réelles | Partiel | Victor répond en mode accueil (base de connaissances). Les autres agents sont « Bientôt disponible », chat désactivé. Passerelle LLM prête : workers/agents |
+| 9 | Visualisation de l'intelligence connectée | Fait | ai-team.html#connected, marquée « Démonstration illustrative » |
+| 10 | Galerie de Skills (au moins 10) | Fait (16) | ai-skills.html#galerie, filtrable, statuts Intégrée / Disponible / Démonstration |
+| 11–16 | Les 6 Skills de coût | Fait | ai-cost-intelligence.html |
+| 17 | Tableau de bord AI Cost Intelligence | Fait | données synthétiques clairement signalées |
+| 18 | Pages Transformation IA | Fait | transformation-ia.html (6 domaines, ancres) |
+| 19 | Migration intelligente | Fait | migration-intelligente.html |
+| 20 | Écosystème technologique | Fait | technologies.html (noms en texte, sans logos) |
+| 21 | 3 études de cas sourcées | Fait | etudes-de-cas.html (Morgan Stanley, Moderna, Siemens) |
+| 22 | 6 démonstrations d'architecture | Fait | technologies.html#demos, marquées « Architecture illustrative — concept ZirconAI » |
+| 23 | Formulaire de contact | Fait | contact.html, en-contact.html, plus les fonctions Netlify et Cloudflare |
+| 24–28 | Métadonnées, JSON-LD, robots, sitemap, llms.txt | Fait | voir section 3 |
+| 29 | Responsive et accessibilité | Vérifié | voir section 5 |
+| 30 | Rapport | Ce document | — |
+
+**Backend de la plateforme d'agents (section 15)** : seules les fondations sont livrées, pas une plateforme déployée.
+- `backend/schema.sql` (PostgreSQL/Supabase) couvre :
+  - le registre des agents, des Skills, des fournisseurs et des modèles ;
+  - les règles de routage, les sessions et les messages ;
+  - le comptage des tokens et des coûts, et les politiques budgétaires ;
+  - les permissions d'outils, les approbations humaines et le journal d'audit ;
+  - l'isolation par client (RLS).
+- `workers/agents/agents-worker.js` gère :
+  - le registre et les prompts système des agents ;
+  - la liste des agents autorisés ;
+  - un filtre anti-injection de prompt ;
+  - le comptage des tokens et un budget quotidien ;
+  - un journal d'audit.
+
+Le code source des produits (Smart Tower, etc.) n'était pas dans le zip, donc aucune orchestration existante n'a pu être réutilisée.
+
+## 3. SEO et GEO
+
+- **Titres et meta descriptions** : uniques sur chaque page. L'accueil EN reprend exactement le titre, la description et le H1 recommandés. L'accueil FR en est la traduction : « Construire la nouvelle génération de SaaS intelligents ».
+- **Structure** : un seul H1 par page (vérifié automatiquement) et un fil d'Ariane visible.
+- **JSON-LD (tout validé comme JSON)** :
+  - Organization (avec slogan, zones servies, domaines d'expertise, contact) ;
+  - WebSite ;
+  - SoftwareApplication pour les 3 produits, en FR et en EN ;
+  - Service pour la transformation, la migration et AI Cost Intelligence ;
+  - Article pour les études de cas ;
+  - ItemList pour les produits et les agents ;
+  - ContactPage, Blog, BreadcrumbList ;
+  - FAQPage uniquement lorsque la FAQ est visible sur la page.
+- **Mots-clés prioritaires** : intégrés au contenu visible (AI SaaS Company, Intelligent SaaS Products, AI Agent Ecosystem, Multi-Agent Orchestration, AI Skills Engineering, AI Cost Optimization, Token Optimization, AI Budget Management, Intelligent Model Routing, Enterprise/Hybrid AI Architecture, Intelligent IT Migration, Local AI, Human-AI Collaboration…).
+- **robots.txt** : trois groupes distincts.
+  - Moteurs de recherche : autorisés.
+  - Robots de recherche et de récupération des IA (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot…) : autorisés.
+  - Robots d'entraînement (GPTBot, ClaudeBot, Google-Extended, CCBot…) : autorisés par défaut. Une ligne suffit pour les refuser.
+  - `/api/` est exclu, et le fichier rappelle que robots.txt n'est pas une mesure de sécurité.
+- **sitemap.xml** : 25 URL, avec les alternatives FR/EN déclarées.
+- **llms.txt** : décrit le nouveau positionnement, les 3 produits et leur statut, les 14 agents, les Skills, et précise que les études de cas ne concernent pas des clients ZirconAI.
+- **Redirections 301** : vers les nouvelles pages pour toutes les anciennes URL (`_redirects` et `.htaccess`).
+
+## 4. Règles d'honnêteté appliquées
+
+- Aucune date de lancement, aucun client, aucune certification, aucun partenariat ni chiffre de performance inventé.
+- Les études de cas portent la mention « Étude de cas technologique mondiale — analyse indépendante ». Elles distinguent les faits rapportés (avec source et date) de l'interprétation ZirconAI, et ne contiennent aucune citation.
+- La section témoignages affiche « Votre histoire de transformation pourrait être la prochaine » tant qu'il n'existe pas de témoignage réel.
+- Les noms de technologies sont affichés en texte, sans logos, avec un avertissement sur l'absence de partenariat. Le statut par défaut est « Intégrable ».
+- Le tableau de bord affiche des données synthétiques, signalées comme telles.
+
+## 5. Tests effectués (navigateur Chrome headless)
+
+- **Les 26 pages** : aucun lien interne cassé ni ancre manquante, un seul H1, JSON-LD valide, aucune erreur JavaScript, aucune image sans texte alternatif, aucune mention des anciens produits ni de l'ancienne adresse e-mail.
+- **Interactions** :
+  - menus déroulants et menu mobile ;
+  - fiche de Saphir avec chat désactivé ;
+  - bascule vers Victor, qui répond ;
+  - animation du réseau ;
+  - filtre des Skills ;
+  - formulaire : validation, pré-sélection du domaine d'intérêt depuis l'URL, message de succès.
+- **Fonction de contact** : 7 scénarios testés.
+  - Cas acceptés (200) : envoi valide, honeypot.
+  - Cas refusés : consentement absent (422), e-mail ou domaine d'intérêt invalide (422), mauvaise origine (403), 6e envoi depuis la même IP (429), clé manquante (500).
+  - Le HTML du message est bien échappé.
+- **Mobile (390 px)** : aucun débordement horizontal sur l'accueil, l'équipe IA, les coûts, le contact, À propos et l'accueil EN.
+
+## 6. À vérifier ou compléter par ZirconAI
+
+1. **Statut des Skills** : les mentions Intégrée, Disponible et Démonstration sont des propositions, à confirmer Skill par Skill.
+2. **Statut des technologies** : passer en « Utilisé » ou « Testé » celles que vous utilisez réellement.
+3. **Agents** : n'ouvrir la conversation d'un agent qu'une fois sa passerelle déployée.
+4. **Pages à créer ensuite** (avec captures et démos réelles) : une page par famille de fonctionnalités Smart Tower, une page par service de transformation, et les versions EN de la transformation, de la migration, des Skills, de la technologie et des études de cas.
+5. **Anciennes pages conservées** : `methode.html` et `security.html` gardent leur contenu d'origine, seuls le menu et le pied de page ont changé. `aboutme.html` (CV personnel) n'est relié à aucune page : à retirer du site public si vous voulez un positionnement 100 % éditeur.
+6. **Smart Tower** : coller `docs/smart-tower-head-seo.html` dans l'application. Son titre actuel est « Control Tower · Configuration ».
+
+## 7. Régénérer les pages
+
+Les pages principales sont produites par `build/v2_build.py` à partir de `build/v2_data.py` (produits, Skills, études de cas…) et de `build/v2_agents.py` (agents). Après une modification, lancez `python3 build/v2_build.py public`.
