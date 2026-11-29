@@ -164,6 +164,8 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
     if crumbs:
         extra += ld(crumbs_ld(crumbs))
     out = h + extra + "\n</head>\n" + header(lang, active, alt) + f'<main id="main" class="zc-main">\n{body}\n</main>\n' + footer(lang)
+    # L'accueil a une seule adresse : « / » (évite le doublon /index.html dans Google)
+    out = out.replace('href="index.html"', 'href="/"').replace('href="/index.html"', 'href="/"').replace(BASE + "index.html", BASE)
     (ROOT / slug).write_text(out, encoding="utf-8")
     return slug
 
