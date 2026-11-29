@@ -37,7 +37,7 @@ ROLES = [
 ]
 
 TIMELINE = [
-    ("Aujourd'hui", "Fondateur de ZirconAI", "Produits SaaS intelligents, agents IA, AI Skills et accompagnement des entreprises dans leur transformation IA."),
+    ("Aujourd'hui", "Fondateur de ZirconAI et créateur de Victor", "Conception de Victor, l'orchestrateur IA de ZirconAI, et de son équipe d'agents spécialisés ; produits SaaS intelligents, AI Skills et accompagnement des entreprises dans leur transformation IA."),
     ("2018 — aujourd'hui", "Architecte solutions ECM & IA — Tech Lead · Partitio (groupe Konica Minolta)",
      "Architecture de solutions de gestion de contenus déployées sur 34 instances pays ; Tech Lead et responsable du support N3 (2022 – 2025) ; intégration de l'IA dans les processus métier ; migrations vers Azure et le SaaS."),
     ("2017 — 2018", "Expert technique SharePoint & Office 365 · Adservio",
@@ -58,7 +58,7 @@ def build_founder_page(g):
     fmt = lambda d: "/".join(reversed(d.split("-")))
 
     body = hero("Notre fondateur", "Le fondateur de ZirconAI",
-                f"Fondateur de ZirconAI, {F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en "
+                f"Fondateur de ZirconAI et créateur de Victor, l'orchestrateur IA qui a fait ses preuves sur des tâches complexes. {F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en "
                 "intelligence artificielle. Certifié architecte sur Claude, Microsoft Copilot, Azure et AWS.",
                 [("Parler de votre projet", "contact.html?interet=AI%20Transformation")],
                 crumbs=[("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", None)])
@@ -66,6 +66,10 @@ def build_founder_page(g):
     kpis = [(f"{F['years']} ans", "d'expérience technique"), ("34", "instances pays pilotées"), (str(n_cert), "certifications officielles"), ("3 ans", "Tech Lead & responsable support N3")]
     body += section("En bref", "Un parcours construit sur le terrain",
                     '<div class="zc-kpis zc-kpis-static">' + "".join(f'<div class="zc-kpi"><b>{e(v)}</b><span>{e(l)}</span></div>' for v, l in kpis) + "</div>")
+    body += section("Victor", "Le créateur de Victor, l'orchestrateur IA de ZirconAI",
+                    '<p class="zc-intro">Victor est l\'orchestrateur en chef de l\'équipe IA de ZirconAI : il analyse une demande, la découpe, la confie aux agents spécialisés '
+                    'et consolide leur travail sous le contrôle de l\'humain. Conçu par le fondateur, il a fait ses preuves sur des tâches complexes.</p>'
+                    + btns([("Découvrir Victor et l'équipe IA", "ai-team.html#victor"), ("Parler à Victor", "ai-team.html#victor", "victor")]), sid="victor")
     body += section("Expertises", "Trois métiers réunis", grid([card(t, d, kicker=f"0{i + 1}") for i, (t, d) in enumerate(ROLES)], "cols-3"), alt=True)
 
     groups = ""

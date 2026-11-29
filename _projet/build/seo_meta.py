@@ -73,7 +73,7 @@ META = {
     "case-studies.html": ("Études de cas : transformations IA réelles | ZirconAI",
                           "Études de cas ZirconAI en 12 étapes : problème, analyse, solution IA, architecture, AI Skills, résultats opérationnels et économiques."),
     "notre-fondateur.html": ("Notre fondateur : parcours et certifications | ZirconAI",
-                             "Le fondateur de ZirconAI : 18 ans d'expérience, architecte certifié Claude, Microsoft Copilot, Azure et AWS."),
+                             "Le fondateur de ZirconAI, créateur de l'orchestrateur IA Victor : 18 ans d'expérience, certifié Claude, Copilot, Azure et AWS."),
 }
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
