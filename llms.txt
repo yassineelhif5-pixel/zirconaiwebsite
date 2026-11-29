@@ -59,7 +59,7 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 - E-mail : ContactAI@zirconai.fr
 - [Formulaire de contact](https://zirconai.fr/contact.html) ([EN](https://zirconai.fr/en-contact.html))
 - Localisation : Paris, France
-- LinkedIn : https://www.linkedin.com/company/147029811/
+- LinkedIn : https://www.linkedin.com/company/zirconai-tech/
 - Facebook : https://www.facebook.com/profile.php?id=61592434586424
 - YouTube : https://www.youtube.com/@zirconai
 - GitHub : https://github.com/masterzirconAI
