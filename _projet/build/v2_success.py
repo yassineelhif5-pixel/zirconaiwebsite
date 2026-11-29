@@ -18,7 +18,7 @@ CLEAN = {
     "ai-business-roi.html": "ai-business-roi",
     "case-studies.html": "case-studies",
 }
-ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=1"/><script defer src="assets/zc-success.js?v=1"></script>\n'
+ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=2"/><script defer src="assets/zc-success.js?v=2"></script>\n'
 MAILTO_TEMOIGNAGE = "mailto:ContactAI@zirconai.fr?subject=T%C3%A9moignage%20client%20ZirconAI"
 
 
@@ -90,6 +90,8 @@ def build_success_pages(g):
         if c["results_authorized"]:
             parts.append(results(c["results_economic"], "Résultats économiques"))
             parts.append(results(c["productivity"], "Gains de productivité"))
+        if len([x for x in parts if x]) == 1:
+            parts.append('<p class="zc-pending">Fiche détaillée en cours de documentation : problématique, solution livrée, technologies et résultats seront ajoutés après validation.</p>')
         if c["testimonial_id"]:
             parts.append('<a class="zc-more" href="temoignages">Lire le témoignage →</a>')
         if c["case_study_id"]:
@@ -407,6 +409,6 @@ def skills_matrix_section(g):
     inner = (f'<div class="zc-matrix" id="zc-matrix">{f1}{f2}<p class="zc-mcount" aria-live="polite"></p>{groups}</div>'
              f'<p class="zc-note">Statuts : {legend}. Une compétence n\'est présentée comme livrée chez un client que si la livraison est documentée et sa publication autorisée — '
              f'ce n\'est le cas d\'aucune compétence à ce jour ({cnt["livre"]}). Voir aussi <a href="/success-stories">nos réalisations</a> et le <a href="/ai-business-roi">ROI de l\'IA</a>.</p>')
-    return ('<link rel="stylesheet" href="assets/zc-success.css?v=1"/><script defer src="assets/zc-success.js?v=1"></script>' +
+    return ('<link rel="stylesheet" href="assets/zc-success.css?v=2"/><script defer src="assets/zc-success.js?v=2"></script>' +
             section("Compétences livrées", "Nos AI Skills — des compétences IA transformées en solutions opérationnelles", inner, sid="matrice",
                     intro=f"{len(AI_CAPABILITIES)} compétences réparties en cinq domaines, chacune avec son statut réel, son niveau de maturité et ses preuves sur ce site."))

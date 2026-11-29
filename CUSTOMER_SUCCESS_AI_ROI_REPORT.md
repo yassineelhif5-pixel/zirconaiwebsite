@@ -20,6 +20,18 @@ Ce fichier est interne : `.htaccess` bloque l'accès web aux fichiers `.md`.
 
 **Décision :** le chiffre « 14 entreprises accompagnées » **n'est pas affiché** sur le site. La mission demande de le vérifier, et le dépôt ne permet pas de le justifier. Le titre l'affichera automatiquement dès que des fiches seront justifiées et validées (voir § 4).
 
+## 1 bis. Mise à jour du 29/11/2026 — 5 entreprises communiquées
+
+| Fiche | Société | Secteur | Nom publiable | Preuve | Contenu de la fiche |
+|---|---|---|---|---|---|
+| 01 | Novel Pharma | Pharmaceutique | Oui (confirmé par ZirconAI) | à fournir | à fournir |
+| 02 | NEXTIS Comptabilité | Comptabilité / expertise comptable | Oui | à fournir | à fournir |
+| 03 | NextPrompt | Informatique | Oui | à fournir | à fournir |
+| 04 | RIVA TECH INNO | Technologie | Oui | à fournir | à fournir |
+| 05 | Robost | à préciser | Oui | à fournir | à fournir |
+
+Les 5 fiches sont publiées avec le nom et le secteur seulement. La page `/success-stories/14-companies` est désormais indexée et figure dans le sitemap. Le titre « N entreprises accompagnées » reste neutre tant qu'aucune preuve d'accompagnement n'est renseignée (`engagement_verified`). Les 9 autres entreprises restent à communiquer. Suivi : feuille de calcul privée « Entreprises accompagnées — informations à compléter ».
+
 ## 2. Ce qui a été réalisé
 
 ### Pages (FR)

@@ -74,6 +74,24 @@ def _company(i):
 
 COMPANIES = [_company(i) for i in range(1, DECLARED_COMPANIES + 1)]
 
+# Saisies du 29/11/2026 (feuille « Entreprises accompagnées — informations à compléter ») :
+# noms et secteurs communiqués par ZirconAI, publication des noms confirmée « Oui » par ZirconAI.
+# Preuve d'accompagnement, problématique, solution et résultats : non encore fournis.
+_SAISIES = [
+    (1, "Novel Pharma", "Pharmaceutique"),
+    (2, "NEXTIS Comptabilité", "Comptabilité / expertise comptable"),
+    (3, "NextPrompt", "Informatique"),
+    (4, "RIVA TECH INNO", "Technologie"),
+    (5, "Robost", None),  # secteur à préciser
+]
+for _i, _name, _sector in _SAISIES:
+    COMPANIES[_i - 1].update(
+        name=_name, name_authorized=True,
+        authorization_ref="Publication du nom confirmée par ZirconAI le 2026-11-29 (feuille de suivi)",
+        sector=_sector, sector_confirmed=_sector is not None,
+        status="publie", published_at="2026-11-29", updated_at="2026-11-29",
+    )
+
 # Témoignages : uniquement des propos réellement recueillis, mot pour mot, avec autorisation écrite.
 # Modèle d'entrée :
 # {"id": "t-01", "company_id": "entreprise-01", "category": "dirigeant" | "technique" | "metier",
