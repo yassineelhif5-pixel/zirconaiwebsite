@@ -235,8 +235,8 @@ AI_CAPABILITIES = [
      "Conception à la demande de connecteurs MCP (Model Context Protocol) qui relient les assistants IA — Claude, ChatGPT, Microsoft Copilot — aux applications et aux données de l'entreprise.",
      "Des assistants IA coupés des outils internes, qui ne peuvent ni lire les données métier ni agir dans les applications.",
      "Un serveur MCP spécifique expose les outils et ressources métier choisis, avec authentification, droits d'accès par utilisateur et journalisation des appels.",
-     ["Model Context Protocol (MCP)", "API REST", "OAuth 2.0"], ["Accès aux données métier", "Actions dans les applications internes", "Assistants connectés au SI"], "expertise",
-     [("Transformation IA — connecteurs MCP", "transformation-ia.html#mcp")]),
+     ["Model Context Protocol (MCP)", "API REST", "OAuth 2.0"], ["Accès aux données métier", "Actions dans les applications internes", "Assistants connectés au SI"], "livre",
+     [("Transformation IA — connecteurs MCP", "transformation-ia.html#mcp"), ("Réalisations MCP", "transformation-ia.html#mcp-realisations")]),
     ("process", "development", "Automatisation des processus",
      "Modélisation et automatisation de processus métier avec human-in-the-loop.",
      "Des tâches répétitives à faible valeur ajoutée.",
@@ -361,6 +361,19 @@ AI_CAPABILITIES = [
      ["Smart Tower"], ["Analyse des risques projet", "Revue d'architecture"], "production",
      [("Smart Tower", "smart-tower.html"), ("AI Architecture Advisor Skill", "ai-skills.html#galerie")]),
 ]
+
+# Réalisations documentées par compétence (déclarées par ZirconAI le 29/11/2026).
+# Client non nommé ; taux de réussite non encore communiqué : ne rien afficher tant que "success_rate" est None.
+CAP_DELIVERIES = {
+    "mcp": [
+        {"title": "Connecteur MCP : plateforme d'audit ↔ Claude", "period": "Début 2026", "client": "Client non nommé — plateforme d'audit",
+         "what": "Connecteur MCP sur mesure qui donne à Claude un accès contrôlé aux données et aux fonctions d'une plateforme d'audit.",
+         "success_rate": None, "success_basis": None},
+        {"title": "Connecteur MCP : plateforme d'audit ↔ ChatGPT", "period": "Début 2026", "client": "Client non nommé — plateforme d'audit",
+         "what": "Connecteur MCP sur mesure qui relie la même plateforme d'audit à ChatGPT.",
+         "success_rate": None, "success_basis": None},
+    ],
+}
 
 # Produits : besoin, valeur, AI Skills associées (identifiants AI_CAPABILITIES). Statut repris de v2_data.PRODUCTS.
 PRODUCT_LINKS = {

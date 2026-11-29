@@ -142,6 +142,10 @@ Le modèle de consentement figure sur `/temoignages#collecte`.
 - Le filtre secteur / compétence de la page 14-companies utilise le filtre générique du site. Si les deux rangées sont utilisées ensemble, le dernier filtre cliqué l'emporte.
 - La rubrique n'existe qu'en français. Les pages EN y renvoient par des liens « (FR) ».
 
+## 7 bis. Réalisations MCP (29/11/2026)
+
+Deux connecteurs MCP sur mesure, déclarés livrés par ZirconAI début 2026 : une plateforme d'audit reliée à Claude, et la même plateforme reliée à ChatGPT. Le client n'est pas nommé. La compétence « Connecteurs MCP sur mesure » passe au statut « Livré chez un client ». Taux de réussite : non communiqué, donc non affiché (`CAP_DELIVERIES` dans `success_data.py`, champs `success_rate` et `success_basis`).
+
 ## 8. Audit SEO / GEO (29/11/2026)
 
 - Contrôle des 38 pages : titres et descriptions uniques et dans les longueurs recommandées, une seule balise H1 par page, URL canonique, langue déclarée, images avec texte alternatif, données structurées valides.

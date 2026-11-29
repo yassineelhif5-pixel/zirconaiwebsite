@@ -8,7 +8,7 @@ import re
 import json
 from success_data import (COMPANIES, TESTIMONIALS, CASE_STUDIES, ROI_RECORDS, CASE_SECTIONS, NATURES, GAIN_TYPES,
                           EDITORIAL_STATUS, PUBLIC, COUNTABLE, DECLARED_COMPANIES, LAST_REVIEW, AI_CAPABILITIES, CAP_STATUS,
-                          CAP_MATURITY, CAP_CATS, PRODUCT_LINKS, SIM_DEFAULTS)
+                          CAP_MATURITY, CAP_CATS, PRODUCT_LINKS, SIM_DEFAULTS, CAP_DELIVERIES)
 
 # fichier généré -> URL propre (réécriture interne dans .htaccess et _redirects)
 CLEAN = {
@@ -401,6 +401,19 @@ Les valeurs proposées par défaut sont un exemple de saisie, pas des résultats
 def skills_matrix_section(g):
     """Section « Matrice des compétences » ajoutée à ai-skills.html."""
     e, section = g["e"], g["section"]
+    def benef(cid):
+        d = CAP_DELIVERIES.get(cid)
+        if not d:
+            return "Aucune publication autorisée à ce jour"
+        groups = {}
+        for x in d:
+            groups.setdefault((x["client"], x["period"].lower()), []).append(x)
+        return "; ".join(f"{c} — {len(v)} réalisation{'s' if len(v) > 1 else ''} ({p})" for (c, p), v in groups.items())
+
+    def resmes(cid):
+        d = [x for x in CAP_DELIVERIES.get(cid, []) if x["success_rate"] is not None]
+        return "; ".join(f"{x['title']} : {x['success_rate']} ({x['success_basis']})" for x in d) if d else "Non publiés — aucune mesure client validée"
+
     rows = []
     for cid, cat, name, desc, prob, how, tech, uses, status, proofs in AI_CAPABILITIES:
         lab, cls = CAP_STATUS[status]
@@ -408,7 +421,7 @@ def skills_matrix_section(g):
         rows.append(f'''<details class="zc-card zc-cap" data-cat="{cat}" data-status="{status}" id="cap-{cid}"><summary><span class="zc-badge {cls}">{e(lab)}</span><b>{e(name)}</b><span class="zc-cap-d">{e(desc)}</span></summary>
 <dl><dt>Problématique résolue</dt><dd>{e(prob)}</dd><dt>Fonctionnement</dt><dd>{e(how)}</dd><dt>Technologies associées</dt><dd>{e(", ".join(tech))}</dd>
 <dt>Cas d'utilisation</dt><dd>{e(", ".join(uses))}</dd><dt>Niveau de maturité</dt><dd>{e(CAP_MATURITY[status])}</dd>
-<dt>Entreprise bénéficiaire</dt><dd>Aucune publication autorisée à ce jour</dd><dt>Résultats mesurables</dt><dd>Non publiés — aucune mesure client validée</dd>
+<dt>Entreprise bénéficiaire</dt><dd>{e(benef(cid))}</dd><dt>Résultats mesurables</dt><dd>{e(resmes(cid))}</dd>
 <dt>Preuves</dt><dd>{pr}</dd></dl></details>''')
     cnt = {k: sum(1 for c in AI_CAPABILITIES if c[8] == k) for k in CAP_STATUS}
     f1 = '<div class="zc-mfilter" role="group" aria-label="Filtrer par catégorie" data-key="cat"><button type="button" data-v="all" aria-pressed="true">Toutes les catégories</button>' + "".join(
@@ -419,7 +432,7 @@ def skills_matrix_section(g):
     legend = " ; ".join(f"<b>{e(CAP_STATUS[k][0])}</b> — {e(CAP_MATURITY[k].lower())}" for k in CAP_STATUS)
     inner = (f'<div class="zc-matrix" id="zc-matrix">{f1}{f2}<p class="zc-mcount" aria-live="polite"></p>{groups}</div>'
              f'<p class="zc-note">Statuts : {legend}. Une compétence n\'est présentée comme livrée chez un client que si la livraison est documentée et sa publication autorisée — '
-             f'ce n\'est le cas d\'aucune compétence à ce jour ({cnt["livre"]}). Voir aussi <a href="/success-stories">nos réalisations</a> et le <a href="/ai-business-roi">ROI de l\'IA</a>.</p>')
+             f'{cnt["livre"]} compétence(s) concernée(s) à ce jour. Voir aussi <a href="/success-stories">nos réalisations</a> et le <a href="/ai-business-roi">ROI de l\'IA</a>.</p>')
     return ('<link rel="stylesheet" href="assets/zc-success.css?v=3"/><script defer src="assets/zc-success.js?v=3"></script>' +
             section("Compétences livrées", "Nos AI Skills — des compétences IA transformées en solutions opérationnelles", inner, sid="matrice",
                     intro=f"{len(AI_CAPABILITIES)} compétences réparties en cinq domaines, chacune avec son statut réel, son niveau de maturité et ses preuves sur ce site."))

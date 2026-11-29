@@ -5,6 +5,7 @@ from v2_data import *
 from v2_agents import AGENTS, STATUS_LABEL, portrait
 from v2_success import build_success_pages, skills_matrix_section
 from v2_founder import build_founder_page
+from success_data import CAP_DELIVERIES
 
 ROOT = pathlib.Path(sys.argv[1])
 BASE = "https://zirconai.fr/"
@@ -681,7 +682,12 @@ body = hero("Transformation IA", "Faites de votre organisation une entreprise pr
             "ZirconAI accompagne les entreprises vers des organisations connectées où l'expertise humaine, les applications métier et l'intelligence artificielle travaillent ensemble.",
             [("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation"), ("Migration intelligente", "migration-intelligente.html")], crumbs=[("Accueil", "index.html"), ("Transformation IA", None)])
 for i, (sid, t, items) in enumerate(TRANSFO):
-    body += section(f"0{i + 1}", t[0], '<ul class="zc-feats">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>", sid=sid, alt=i % 2 == 1)
+    extra = ""
+    if sid in CAP_DELIVERIES:
+        extra = ('<h3 class="zc-h3" id="' + sid + '-realisations" style="margin:34px 0 14px">Réalisations</h3>' + grid([card(x["title"], x["what"], badge=("st-integrated", "Livré"), kicker=x["period"],
+                 extra=f'<p class="zc-note" style="margin-top:12px">{e(x["client"])}. ' + (f'Taux de réussite : {e(x["success_rate"])} ({e(x["success_basis"])}).' if x["success_rate"] else "Taux de réussite : mesure en cours de documentation.") + "</p>")
+                 for x in CAP_DELIVERIES[sid]], "cols-3"))
+    body += section(f"0{i + 1}", t[0], '<ul class="zc-feats">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>" + extra, sid=sid, alt=i % 2 == 1)
 body += cta_band("fr")
 svc = {"@context": "https://schema.org", "@type": "Service", "name": "Transformation IA des entreprises", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
        "serviceType": [t[0] for _, t, _ in TRANSFO], "areaServed": ["France", "Europe", "Tunisie"], "url": BASE + "transformation-ia.html"}

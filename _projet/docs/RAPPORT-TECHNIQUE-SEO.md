@@ -178,4 +178,4 @@ Cette section complète le rapport du 28 novembre. Quand elles se contredisent, 
 ### Points ouverts
 - **CV (`aboutme.html`)** : visibilité en attente de la décision du fondateur (avec nom, anonymisé ou masqué aux moteurs).
 - **Mentions environnementales** : à n'ajouter qu'avec des faits vérifiables (directive (UE) 2024/825, applicable depuis le 27/09/2026).
-- **Deux réalisations MCP** : à documenter (client, connecteur, période, taux de réussite mesuré, accord de publication).
+- **Deux réalisations MCP** (plateforme d'audit ↔ Claude et ↔ ChatGPT, début 2026) : publiées sans nom de client. Taux de réussite à communiquer, avec ce qu'il mesure.
