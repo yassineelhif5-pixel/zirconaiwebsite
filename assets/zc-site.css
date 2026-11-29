@@ -207,3 +207,7 @@ a.zc-card{display:block}a.zc-card:hover{transform:translateY(-3px)}
 @media(max-width:900px){.zc-footer-links{grid-template-columns:1fr 1fr}}
 
 @media(prefers-reduced-motion:reduce){.zc-net .ln.on{animation:none}.zc-card,.zc-agent{transition:none}}
+/* réseaux sociaux (pied de page) */
+.zc-social{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(205,155,72,.35);border-radius:999px;color:var(--zc-stone);font:500 13px 'Space Grotesk',system-ui,sans-serif;background:rgba(10,29,39,.58);transition:border-color .25s,background .25s,color .25s}
+.zc-social span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--zc-gold);color:var(--zc-bg);font:700 11px 'JetBrains Mono',monospace}
+.zc-social:hover{border-color:var(--zc-gold);background:rgba(205,155,72,.1);color:var(--zc-gold2)}

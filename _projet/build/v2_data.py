@@ -4,6 +4,12 @@ TOWER = "https://www.smarttowerproject.zirconai.fr/"
 GROWTH = "https://growthai.zirconai.fr/"
 MAIL = "ContactAI@zirconai.fr"
 BLOG_URL = "https://infosetarchitectureszirocanai.blogspot.com/"
+# Réseaux sociaux officiels (adresses publiques)
+SOCIAL = [
+    ("LinkedIn", "https://www.linkedin.com/company/147029811/", "in"),
+    ("Facebook", "https://www.facebook.com/profile.php?id=61592434586424", "f"),
+    ("YouTube", "https://www.youtube.com/@zirconai", "▶"),
+]
 
 # ------------------------------------------------------------------ products
 PRODUCTS = {

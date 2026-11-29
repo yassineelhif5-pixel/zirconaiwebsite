@@ -40,7 +40,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + 
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
        "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration"],
        "contactPoint": {"@type": "ContactPoint", "email": MAIL, "contactType": "sales", "availableLanguage": ["French", "English"], "url": BASE + "contact.html"},
-       "sameAs": [BLOG_URL, TOWER, GROWTH]}
+       "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL]}
 
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
@@ -111,9 +111,16 @@ FOOT_LINKS = {
 }
 
 
+def social_html(lang):
+    label = "Suivez ZirconAI" if lang == "fr" else "Follow ZirconAI"
+    links = "".join(f'<a class="zc-social" href="{u}" rel="noopener me" target="_blank" aria-label="ZirconAI sur {n}" title="{n}"><span aria-hidden="true">{g}</span>{n}</a>' for n, u, g in SOCIAL)
+    return f'\n<span class="footer-kicker">{label}</span>\n<div class="footer-social" aria-label="{label}">{links}</div>'
+
+
 def footer(lang):
     cols = "".join(f'<div><span class="zc-fl-title">{e(t)}</span>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in links) + "</div>" for t, links in FOOT_LINKS[lang])
-    f = footer_tpl.replace("@@LINKS@@", f'<div aria-label="{"Plan du site" if lang == "fr" else "Site map"}" class="zc-footer-links" role="navigation">{cols}</div>')
+    f = re.sub(r'(<div aria-label="Expertises" class="footer-badges">.*?</div>)', lambda m: m.group(1) + social_html(lang), footer_tpl, count=1, flags=re.S)
+    f = f.replace("@@LINKS@@", f'<div aria-label="{"Plan du site" if lang == "fr" else "Site map"}" class="zc-footer-links" role="navigation">{cols}</div>')
     if lang == "en":
         f = f.replace("Construisons les entreprises intelligentes de demain.", "One Connected Intelligence. Infinite Possibilities.")
         f = f.replace("Des solutions d’intelligence artificielle, de cybersécurité et d’automatisation conçues pour transformer durablement vos opérations.",
@@ -142,7 +149,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=5"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=6"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)
