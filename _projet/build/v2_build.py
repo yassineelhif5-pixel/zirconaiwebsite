@@ -41,8 +41,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + 
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
        "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration"],
        "contactPoint": {"@type": "ContactPoint", "email": MAIL, "contactType": "sales", "availableLanguage": ["French", "English"], "url": BASE + "contact.html"},
-       "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL],
-       "founder": {"@type": "Person", "@id": BASE + "notre-fondateur.html#person", "name": "Yassine El Hif", "url": BASE + "notre-fondateur.html"}}
+       "sameAs": [BLOG_URL, TOWER, GROWTH] + [u for _, u, _ in SOCIAL]}
 
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"

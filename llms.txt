@@ -45,7 +45,7 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 ## Fondateur
 
-- [Notre fondateur](https://zirconai.fr/notre-fondateur.html) : Yassine El Hif, fondateur de ZirconAI. 18 ans d'expérience comme développeur principal, responsable technique du support (N3) et expert en transformation digitale et en IA. Certifications : Claude Certified Architect – Professional et – Foundations (Anthropic), Microsoft Certified: Agentic AI Business Solutions Architect (AB-100, Copilot), Microsoft Certified: Azure Solutions Architect Expert (AZ-305), AWS Certified Solutions Architect – Professional, AWS Certified Generative AI Developer – Professional.
+- [Notre fondateur](https://zirconai.fr/notre-fondateur.html) : le fondateur de ZirconAI : 18 ans d'expérience comme développeur principal, responsable technique du support (N3) et expert en transformation digitale et en IA. Certifications : Claude Certified Architect – Professional et – Foundations (Anthropic), Microsoft Certified: Agentic AI Business Solutions Architect (AB-100, Copilot), Microsoft Certified: Azure Solutions Architect Expert (AZ-305), AWS Certified Solutions Architect – Professional, AWS Certified Generative AI Developer – Professional.
 
 ## Contact
 

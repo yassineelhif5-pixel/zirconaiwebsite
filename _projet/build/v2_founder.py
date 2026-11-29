@@ -6,7 +6,6 @@ Pour ajouter un lien de vérification (Credly, Microsoft Learn, AWS), renseigner
 """
 
 FOUNDER = {
-    "name": "Yassine El Hif",
     "title": "Fondateur de ZirconAI — architecte de solutions ECM & IA",
     "years": 18,
 }
@@ -58,10 +57,10 @@ def build_founder_page(g):
     url = BASE + "notre-fondateur.html"
     fmt = lambda d: "/".join(reversed(d.split("-")))
 
-    body = hero("Notre fondateur", f"{F['name']}, fondateur de ZirconAI",
-                f"{F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en "
+    body = hero("Notre fondateur", "Le fondateur de ZirconAI",
+                f"Fondateur de ZirconAI, {F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en "
                 "intelligence artificielle. Certifié architecte sur Claude, Microsoft Copilot, Azure et AWS.",
-                [("Parler de votre projet", "contact.html?interet=AI%20Transformation"), ("CV détaillé", "aboutme.html")],
+                [("Parler de votre projet", "contact.html?interet=AI%20Transformation")],
                 crumbs=[("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", None)])
     n_cert = len(CERTS)
     kpis = [(f"{F['years']} ans", "d'expérience technique"), ("34", "instances pays pilotées"), (str(n_cert), "certifications officielles"), ("3 ans", "Tech Lead & responsable support N3")]
@@ -90,13 +89,8 @@ def build_founder_page(g):
                      "Un projet d'IA, d'agents, de migration ou de transformation digitale ? Parlons de vos enjeux.")
     body = '<link rel="stylesheet" href="assets/zc-success.css?v=3"/>\n' + body
 
-    person = {"@type": "Person", "@id": url + "#person", "name": F["name"], "jobTitle": "Fondateur de ZirconAI",
-              "worksFor": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}, "url": url,
-              "knowsAbout": KNOWS, "description": f"{F['years']} ans d'expérience comme développeur principal, responsable technique du support et expert en transformation digitale et en IA.",
-              "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": name, "credentialCategory": "certification",
-                                 "recognizedBy": {"@type": "Organization", "name": issuer}, **({"dateCreated": date} if date else {}), **({"url": verify} if verify else {})}
-                                for _, name, issuer, _, _, date, verify in CERTS]}
-    prof = {"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "name": f"{F['name']}, fondateur de ZirconAI", "inLanguage": "fr-FR", "mainEntity": person}
-    return page("notre-fondateur.html", "fr", "Notre fondateur, Yassine El Hif | ZirconAI",
-                f"{F['name']}, fondateur de ZirconAI : {F['years']} ans d'expérience, certifié Claude, Copilot, Azure et AWS.",
-                body, [("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html")], [prof], active="about")
+    wp = {"@context": "https://schema.org", "@type": "AboutPage", "url": url, "name": "Le fondateur de ZirconAI", "inLanguage": "fr-FR",
+          "about": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}}
+    return page("notre-fondateur.html", "fr", "Notre fondateur : parcours et certifications | ZirconAI",
+                f"Le fondateur de ZirconAI : {F['years']} ans d'expérience, certifié Claude, Copilot, Azure et AWS.",
+                body, [("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html")], [wp], active="about")
