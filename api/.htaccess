@@ -1,4 +1,6 @@
-# Seul contact.php est accessible dans /api.
-<FilesMatch "^(?!contact\.php$).*$">
+# Seul le point d'entrée du formulaire est accessible dans /api.
+# « contact » (sans extension) doit rester autorisé : Apache contrôle l'accès à l'URL /api/contact
+# AVANT que la réécriture vers contact.php ne s'applique ; l'interdire renvoie un 403 au formulaire.
+<FilesMatch "^(?!contact(\.php)?$).*$">
   Require all denied
 </FilesMatch>
