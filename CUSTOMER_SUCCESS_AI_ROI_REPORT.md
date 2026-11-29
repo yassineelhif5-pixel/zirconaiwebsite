@@ -66,7 +66,7 @@ Les 5 fiches sont publiées avec le nom et le secteur seulement. La page `/succe
 Le site est statique et n'a pas de CMS. La gestion se fait dans `_projet/build/success_data.py` :
 - `COMPANIES` : 14 fiches **en brouillon**, avec tous les champs demandés, les autorisations distinctes (nom, logo, résultats, témoignage), la preuve d'accompagnement (interne, jamais publiée), le statut et les dates.
 - `TESTIMONIALS`, `CASE_STUDIES`, `ROI_RECORDS` : modèles documentés, listes vides.
-- `AI_CAPABILITIES` : les 30 compétences, avec leur statut et leurs preuves.
+- `AI_CAPABILITIES` : les 31 compétences (dont « Connecteurs MCP sur mesure », ajoutée le 29/11/2026), avec leur statut et leurs preuves.
 - Statuts : brouillon → en_attente → valide → publie → archive. **Seul « publie » s'affiche**, et un témoignage exige en plus une `consent_ref`.
 
 Pour publier :

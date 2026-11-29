@@ -26,7 +26,7 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 ## Transformation et migration
 
-- [Transformation IA](https://zirconai.fr/transformation-ia.html) : stratégie IA, architecture IA d'entreprise et multi-agent, IA locale et privée, cloud et IA hybride, automatisation intelligente, systèmes de connaissance (RAG).
+- [Transformation IA](https://zirconai.fr/transformation-ia.html) : connecteurs MCP (Model Context Protocol) sur mesure créés à la demande pour relier Claude, ChatGPT et Microsoft Copilot aux applications et données de l'entreprise ; stratégie IA, architecture IA d'entreprise et multi-agent, IA locale et privée, cloud et IA hybride, automatisation intelligente, systèmes de connaissance (RAG).
 - [Migration intelligente](https://zirconai.fr/migration-intelligente.html) : découverte, stratégie, migration des données et applications, intégration de l'IA, tests, mise en production et exploitation.
 
 ## Technologie et études de cas
@@ -41,7 +41,7 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 - [Études de cas](https://zirconai.fr/case-studies) : structure en 12 étapes ; présente aussi Smart Tower et GrowthAI comme réalisations internes (produits conçus par ZirconAI, pas des cas clients).
 - [Témoignages](https://zirconai.fr/temoignages) : charte de publication, processus de collecte et questionnaires (dirigeants, équipes techniques, utilisateurs métiers).
 - [ROI de l'IA](https://zirconai.fr/ai-business-roi) : formules (gain annuel net ; ROI % = gain annuel net ÷ investissement initial × 100 ; délai de retour = investissement ÷ gain mensuel net), distinction gains constatés / estimés / potentiels / objectifs, et simulateur gratuit dont les résultats sont des simulations, pas des garanties.
-- [Matrice des AI Skills](https://zirconai.fr/ai-skills.html#matrice) : 30 compétences en 5 domaines (architecture, développement, automatisation métier, optimisation, gouvernance et sécurité) avec statut réel (en production, développé, en test, en développement, expertise). Aucune n'est présentée comme livrée chez un client.
+- [Matrice des AI Skills](https://zirconai.fr/ai-skills.html#matrice) : 31 compétences en 5 domaines (architecture, développement, automatisation métier, optimisation, gouvernance et sécurité) avec statut réel (en production, développé, en test, en développement, expertise). Aucune n'est présentée comme livrée chez un client.
 
 ## Fondateur
 

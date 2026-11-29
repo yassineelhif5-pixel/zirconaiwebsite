@@ -45,7 +45,7 @@ META = {
     "en-ai-cost-intelligence.html": ("AI Cost Optimization & Token Optimization | ZirconAI",
                                      "AI budgets, token optimization, intelligent model routing and spend forecasting: keep your AI costs under control."),
     "transformation-ia.html": ("Transformation IA des entreprises : stratégie et IA | ZirconAI",
-                               "Stratégie IA, architecture multi-agent, IA locale et privée, cloud hybride, automatisation et RAG : faites de votre entreprise une organisation IA."),
+                               "Stratégie IA, architecture multi-agent, connecteurs MCP sur mesure, IA locale, cloud hybride et RAG : faites de votre entreprise une organisation IA."),
     "migration-intelligente.html": ("Migration IT intelligente vers l'IA, de bout en bout | ZirconAI",
                                     "Audit, stratégie, migration des données et applications, intégration de l'IA, tests et exploitation : modernisez votre SI avec ZirconAI."),
     "technologies.html": ("Écosystème IA et démonstrations d'architecture | ZirconAI",

@@ -170,7 +170,7 @@ def build_success_pages(g):
     rub = [("Entreprises accompagnées", "Fiches individuelles, anonymisées si nécessaire, avec les seules informations vérifiées.", "success-stories/14-companies"),
            ("Études de cas", "Douze étapes, du contexte métier aux résultats économiques.", "case-studies"),
            ("Témoignages", "Dirigeants, équipes techniques, utilisateurs métiers — propos réels et autorisés.", "temoignages"),
-           ("AI Skills livrées", "Trente compétences IA avec statut, maturité et preuves.", "ai-skills.html#matrice"),
+           ("AI Skills livrées", f"{len(AI_CAPABILITIES)} compétences IA avec statut, maturité et preuves.", "ai-skills.html#matrice"),
            ("Rentabilité & ROI", "Méthode de calcul et simulateur interactif.", "ai-business-roi"),
            ("Success stories mondiales", "Analyses indépendantes d'adoptions publiques (non-clients).", "etudes-de-cas.html")]
     body += section("Explorer la rubrique", "Tout ce qui démontre notre valeur", grid([card(t, d, href=u, more="Ouvrir") for t, d, u in rub], "cols-3"))
