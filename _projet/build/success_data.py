@@ -203,9 +203,11 @@ AI_CAPABILITIES = [
     ("contexte", "architecture", "Gestion des contextes et des sessions",
      "Optimisation des fenêtres de contexte et de la mémoire : résumé, sélection de l'information pertinente, sélection RAG.",
      "Des contextes saturés, redondants et coûteux qui dégradent la qualité des réponses.",
-     "L'Intelligent Context Manager Skill résume l'historique, élimine les doublons et surveille la fenêtre de contexte.",
+     "L'Intelligent Context Manager Skill résume l'historique, élimine les doublons et surveille la fenêtre de contexte. Le moteur MIE (Memory Intelligence Engine, prototype testé) prépare une mémoire réutilisable et traçable et contrôle le budget avant chaque appel.",
      ["RAG", "Architectures multi-fournisseurs"], ["Résumé des conversations", "Sélection du contexte RAG"], "developpe",
-     [("Intelligent Context Manager Skill", "ai-cost-intelligence.html#context")]),
+     [("Intelligent Context Manager Skill", "ai-cost-intelligence.html#context"),
+      ("MIE — Memory Intelligence Engine (prototype testé)", "case-studies.html#mie"),
+      ("Code MIE sur GitHub", "https://github.com/masterzirconAI/AIOrderAndmemory")]),
     # --- AI Development
     ("agents", "development", "Développement d'agents IA",
      "Conception d'agents IA spécialisés : rôle, Skills, outils, permissions et collaboration.",
