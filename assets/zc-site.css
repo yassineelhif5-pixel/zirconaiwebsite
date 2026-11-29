@@ -71,6 +71,11 @@ a.zc-card{display:block}a.zc-card:hover{transform:translateY(-3px)}
 .zc-product{display:flex;flex-direction:column;gap:10px;min-height:100%}
 .zc-product .zc-cat{color:var(--zc-teal);font-size:13px}
 .zc-product .zc-ctas{margin-top:auto;padding-top:10px}
+.zc-product .btn{white-space:normal;text-align:center;justify-content:center;line-height:1.35;max-width:100%}
+.zc-workflow{list-style:none;counter-reset:w;display:grid;gap:12px;margin:0;padding:0;max-width:900px}
+.zc-workflow li{counter-increment:w;position:relative;padding:16px 18px 16px 62px;border:1px solid var(--zc-line);border-radius:12px;background:rgba(14,33,43,.6);color:var(--zc-dim)}
+.zc-workflow li b{color:var(--zc-stone)}
+.zc-workflow li::before{content:counter(w);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px 'JetBrains Mono',monospace;border:1px solid var(--zc-gold);color:var(--zc-gold2)}
 
 /* feature lists */
 .zc-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;list-style:none;margin:0;padding:0}

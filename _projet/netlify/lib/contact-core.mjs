@@ -2,7 +2,7 @@
  * Logique commune du formulaire de contact (Netlify Functions et Cloudflare Pages Functions).
  * Validation serveur, honeypot, Turnstile optionnel, limitation de débit, envoi via Resend.
  */
-const INTERESTS = ["Smart Tower", "GrowthAI", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
+const INTERESTS = ["Smart Tower", "GrowthAI", "ZirconAI Migration", "SaaS Control Tower", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
   "Intelligent Migration", "AI Skills Engineering", "AI Cost Optimization", "Token Optimization", "AI Agents", "Multi-Model Orchestration", "Partnerships", "Other"];
 const LIMITS = { name: 120, company: 160, email: 254, phone: 40, country: 80, subject: 160, message: 5000 };
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;

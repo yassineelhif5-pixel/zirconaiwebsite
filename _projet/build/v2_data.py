@@ -21,6 +21,27 @@ PRODUCTS = {
             (("Piloter", "Monitor"), [("Analyse des risques projet", "Project risk analysis"), ("Suivi des jalons", "Milestone tracking"), ("Suivi du temps projet", "Project time tracking"), ("Gestion des tests et de la QA", "Test and QA management"), ("Suivi de la performance", "Performance monitoring")]),
             (("Décider et connecter", "Decide and connect"), [("Reporting intelligent", "Intelligent reporting"), ("Tableaux de bord projet", "Project dashboards"), ("Intégrations API", "API integrations")]),
         ]),
+    "control": dict(
+        name="Intelligence SaaS Control Tower", status="soon", fr_slug="saas-control-tower.html", en_slug="en-saas-control-tower.html",
+        release=("Bêta — publication le 3 janvier 2027", "Beta — launching on 3 January 2027"), release_date="2027-01-03",
+        cat=("SaaS de pilotage des IA pour le développement de SaaS existants", "AI control SaaS for developing existing SaaS products"),
+        pos=("Pilotez les IA qui font évoluer vos SaaS existants", "Steer the AIs that evolve your existing SaaS"),
+        msg=("De la demande d'évolution à la livraison : Victor analyse, compare avec l'existant, mobilise développeurs et tech lead, et le chef de projet assistant IA suit tout.",
+             "From change request to delivery: Victor analyses, compares with the existing product, engages developers and the tech lead, and the AI project manager assistant tracks everything."),
+        desc=("Intelligence SaaS Control Tower est le SaaS de ZirconAI qui contrôle les IA pour développer directement sur des SaaS existants. Chaque demande d'évolution est analysée par Victor, comparée à l'existant par un assistant AMOA, puis confiée aux développeurs et au tech lead, avec un suivi par le chef de projet assistant IA.",
+              "Intelligence SaaS Control Tower is ZirconAI's SaaS for controlling AIs that develop directly on existing SaaS products. Each change request is analysed by Victor, compared with the existing product by an AMOA (business analysis) assistant, then handed to developers and the tech lead, with tracking by the AI project manager assistant."),
+        workflow=[
+            (("Réception de la demande", "Change request received"), ("La demande d'évolution du SaaS existant arrive dans la Control Tower.", "The change request for the existing SaaS arrives in the Control Tower.")),
+            (("Analyse par Victor", "Analysis by Victor"), ("Victor, l'orchestrateur IA, analyse la demande et prépare le travail.", "Victor, the AI orchestrator, analyses the request and prepares the work.")),
+            (("Assistant AMOA", "AMOA assistant"), ("Victor lance son assistant AMOA, qui compare la demande avec l'existant et gère les évolutions.", "Victor launches his AMOA assistant, which compares the request with the existing product and manages the changes.")),
+            (("Mobilisation de l'équipe", "Team engagement"), ("Victor contacte directement les développeurs et le tech lead.", "Victor contacts the developers and the tech lead directly.")),
+            (("Suivi de projet", "Project tracking"), ("Le chef de projet assistant IA suit l'avancement jusqu'à la livraison.", "The AI project manager assistant tracks progress through to delivery.")),
+        ],
+        groups=[
+            (("Contrôler les IA", "Control the AIs"), [("Pilotage des IA de développement sur des SaaS existants", "Steering development AIs on existing SaaS products"), ("Orchestration par Victor", "Orchestration by Victor")]),
+            (("Analyser les évolutions", "Analyse changes"), [("Assistant AMOA : comparaison avec l'existant", "AMOA assistant: comparison with the existing product"), ("Gestion des évolutions", "Change management")]),
+            (("Livrer et suivre", "Deliver and track"), [("Contact direct des développeurs et du tech lead", "Direct contact with developers and the tech lead"), ("Suivi par le chef de projet assistant IA", "Tracking by the AI project manager assistant")]),
+        ]),
     "docyra": dict(
         name="DOCYRA AI", status="soon", fr_slug="docyra-ai.html", en_slug="en-docyra-ai.html",
         cat=("SaaS de gestion documentaire intelligente / ECM propulsé par l'IA", "Intelligent Document Management SaaS / AI-Powered ECM"),
@@ -47,6 +68,20 @@ PRODUCTS = {
             (("SEO", "SEO"), [("Pilotage du référencement naturel", "Search engine optimisation management"), ("Suivi de la visibilité sur Google et Bing", "Visibility tracking on Google and Bing")]),
             (("GEO", "GEO"), [("Visibilité dans les moteurs de réponse IA", "Visibility in AI answer engines"), ("Présence dans ChatGPT, Perplexity, Gemini et Claude", "Presence in ChatGPT, Perplexity, Gemini and Claude")]),
             (("Prospection", "Prospecting"), [("Gestion des campagnes de prospection", "Prospecting campaign management"), ("Suivi des contacts et des résultats", "Contact and results tracking")]),
+        ]),
+    "migration": dict(
+        name="ZirconAI Migration", status="soon", fr_slug="zirconai-migration.html", en_slug="en-zirconai-migration.html",
+        release=("Disponible le 3 janvier 2027", "Available on 3 January 2027"), release_date="2027-01-03",
+        cat=("SaaS de migration de données et de documents", "Data & Document Migration SaaS"),
+        pos=("Lancez et suivez vos migrations en temps réel", "Launch and track your migrations in real time"),
+        msg=("Migrez vos données et documents depuis n'importe quel système vers un SaaS ou un composant cloud, avec un suivi réel à chaque étape.",
+             "Migrate your data and documents from any system to a SaaS or cloud component, with real tracking at every step."),
+        desc=("ZirconAI Migration aide les entreprises à lancer et à mieux suivre la migration de leurs données et de leurs documents. Grâce aux API, l'outil migre depuis n'importe quel système vers un SaaS ou un composant cloud, avec un suivi en temps réel.",
+              "ZirconAI Migration helps companies launch and better track the migration of their data and documents. Using APIs, it migrates from any system to a SaaS or cloud component, with real-time tracking."),
+        groups=[
+            (("Lancer", "Launch"), [("Préparation et lancement des migrations", "Migration preparation and launch"), ("Connexion aux systèmes sources et cibles par API", "API connections to source and target systems")]),
+            (("Migrer", "Migrate"), [("Migration de documents", "Document migration"), ("Migration de données", "Data migration"), ("Depuis n'importe quel système vers un SaaS ou un composant cloud", "From any system to a SaaS or cloud component")]),
+            (("Suivre", "Track"), [("Suivi réel de l'avancement des migrations", "Real tracking of migration progress"), ("Visibilité sur chaque étape, de la source à la cible", "Visibility on every step, from source to target")]),
         ]),
     "academy": dict(
         name="ZirconAI Academy", status="soon", fr_slug="zirconai-academy.html", en_slug="en-zirconai-academy.html",
@@ -187,5 +222,5 @@ CASES = [
                   ("Microsoft — Siemens and Microsoft scale industrial AI", "https://news.microsoft.com/2024/10/24/siemens-and-microsoft-scale-industrial-ai/", "24 oct. 2024")]),
 ]
 
-INTERESTS = ["Smart Tower", "GrowthAI", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
+INTERESTS = ["Smart Tower", "GrowthAI", "ZirconAI Migration", "SaaS Control Tower", "DOCYRA AI", "ZirconAI Academy", "AI Transformation", "AI Architecture", "Local & Private AI", "Cloud & Hybrid AI",
              "Intelligent Migration", "AI Skills Engineering", "AI Cost Optimization", "Token Optimization", "AI Agents", "Multi-Model Orchestration", "Partnerships", "Other"]

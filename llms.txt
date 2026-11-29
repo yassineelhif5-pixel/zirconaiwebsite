@@ -4,10 +4,12 @@
 
 Les produits SaaS ne sont qu'un des volets de ZirconAI, organisée autour de quatre piliers — produits SaaS intelligents ; agents IA propriétaires et intelligence connectée ; conception, optimisation et maintenance d'AI Skills ; transformation IA et migration intelligente.
 
-## Produits (catalogue officiel : 4 produits)
+## Produits (catalogue officiel : 6 produits)
 
 - [Smart Tower Project](https://zirconai.fr/smart-tower.html) ([EN](https://zirconai.fr/en-smart-tower.html)) — DISPONIBLE, ESSAI GRATUIT offert. SaaS de gestion de projet propulsé par l'IA : « Intelligent Project Management & Human-AI Orchestration ». Planification intelligente, cycle de vie, tâches, ressources, portefeuille, assistants et agents IA, orchestration multi-agent, risques, jalons, suivi du temps, tests et QA, workflows automatisés, reporting, tableaux de bord, intégrations API. Plateforme : https://www.smarttowerproject.zirconai.fr/
 - [GrowthAI](https://zirconai.fr/growthai.html) ([EN](https://zirconai.fr/en-growthai.html)) — DISPONIBLE. SaaS de croissance qui gère le SEO, le GEO (visibilité dans les moteurs de réponse IA : ChatGPT, Perplexity, Gemini, Claude) et les campagnes de prospection. Plateforme : https://growthai.zirconai.fr/
+- [ZirconAI Migration](https://zirconai.fr/zirconai-migration.html) ([EN](https://zirconai.fr/en-zirconai-migration.html)) — DISPONIBLE LE 3 JANVIER 2027. SaaS qui aide les entreprises à lancer et suivre en temps réel la migration de leurs données et documents, depuis n'importe quel système vers un SaaS ou un composant cloud, via des API.
+- [Intelligence SaaS Control Tower](https://zirconai.fr/saas-control-tower.html) ([EN](https://zirconai.fr/en-saas-control-tower.html)) — EN BÊTA, PUBLICATION LE 3 JANVIER 2027. SaaS qui contrôle les IA pour le développement direct sur des SaaS existants : réception de la demande d'évolution, analyse par Victor, assistant AMOA qui compare avec l'existant et gère les évolutions, contact direct des développeurs et du tech lead, suivi par le chef de projet assistant IA.
 - [DOCYRA AI](https://zirconai.fr/docyra-ai.html) ([EN](https://zirconai.fr/en-docyra-ai.html)) — BIENTÔT DISPONIBLE, aucune date annoncée. Gestion documentaire intelligente / ECM propulsé par l'IA : capture, OCR IA, classification, recherche sémantique, RAG, workflows, cycle de vie documentaire, audit, intégrations Microsoft 365. Liste d'attente via le formulaire de contact.
 - [ZirconAI Academy](https://zirconai.fr/zirconai-academy.html) ([EN](https://zirconai.fr/en-zirconai-academy.html)) — BIENTÔT DISPONIBLE. Plateforme de formation professionnelle à l'IA (IA générative, LLM, agents, RAG, prompt engineering, architecture IA, IA locale, orchestration multi-modèles).
 
