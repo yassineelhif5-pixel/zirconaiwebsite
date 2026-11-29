@@ -375,6 +375,25 @@ CAP_DELIVERIES = {
     ],
 }
 
+# Réalisations internes hors catalogue SaaS (statut repris du dépôt de code ; vérifié le 29/11/2026).
+INTERNAL_PROJECTS = [
+    {"id": "mie", "name": "MIE — Memory Intelligence Engine", "status": "Prototype testé", "status_cls": "st-demo",
+     "version": "0.1.0", "repo": "https://github.com/masterzirconAI/AIOrderAndmemory",
+     "need": "Donner aux assistants IA une mémoire et un contexte réutilisables, sans relire les mêmes documents et sans dépasser le budget prévu.",
+     "solution": "Moteur de mémoire, de contexte et d'orchestration multi-agents, indépendant des fournisseurs d'IA : il prépare une connaissance réutilisable à partir de documents et d'API, transmet un contexte compact aux assistants et contrôle le coût avant chaque exécution.",
+     "delivered": ["API REST (FastAPI) : état du service et catalogue des fournisseurs d'IA",
+                   "Registre des fournisseurs avec leurs capacités et leurs tarifs",
+                   "Choix du fournisseur selon le coût, avec plafond de budget par tâche : l'exécution est refusée si le plafond est dépassé",
+                   "Empreinte SHA-256 des documents, pour ne pas retraiter un contenu inchangé",
+                   "Modèle de « capsules de connaissance » avec traçabilité des sources",
+                   "5 tests automatisés, tous réussis"],
+     "roadmap": ["Base PostgreSQL et isolation par client", "Connexions réelles aux fournisseurs et clés propres (BYOK)",
+                 "Lecture sécurisée des PDF et documents Office, OCR", "Orchestration multi-agents distribuée",
+                 "Serveur MCP pour les assistants IA", "Mesure de l'usage et facturation"],
+     "tech": ["Python 3.11", "FastAPI", "Pydantic", "pytest"],
+     "skills": ["routage", "couts-api", "contexte", "orchestration"]},
+]
+
 # Produits : besoin, valeur, AI Skills associées (identifiants AI_CAPABILITIES). Statut repris de v2_data.PRODUCTS.
 PRODUCT_LINKS = {
     "tower": ("Piloter des projets avec des équipes humaines et des agents IA", ["multi-agents", "agents", "workflows", "rapports", "monitoring", "risques", "api-ia"]),

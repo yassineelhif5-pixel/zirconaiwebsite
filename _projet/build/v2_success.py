@@ -8,7 +8,7 @@ import re
 import json
 from success_data import (COMPANIES, TESTIMONIALS, CASE_STUDIES, ROI_RECORDS, CASE_SECTIONS, NATURES, GAIN_TYPES,
                           EDITORIAL_STATUS, PUBLIC, COUNTABLE, DECLARED_COMPANIES, LAST_REVIEW, AI_CAPABILITIES, CAP_STATUS,
-                          CAP_MATURITY, CAP_CATS, PRODUCT_LINKS, SIM_DEFAULTS, CAP_DELIVERIES)
+                          CAP_MATURITY, CAP_CATS, PRODUCT_LINKS, SIM_DEFAULTS, CAP_DELIVERIES, INTERNAL_PROJECTS)
 
 # fichier généré -> URL propre (réécriture interne dans .htaccess et _redirects)
 CLEAN = {
@@ -404,12 +404,21 @@ Gain de productivité = heures gagnées du mois ÷ (utilisateurs actifs × heure
 <h4>AI Skills associées</h4><p>{e(", ".join(caps[c][2] for c in cap_ids))}</p>
 <p class="zc-note">Réalisation interne : ce produit est conçu et exploité par ZirconAI. Ce n'est pas une étude de cas client, et aucun résultat client n'y est rattaché.</p>
 <a class="zc-more" href="{p["fr_slug"]}">Découvrir {e(p["name"])} →</a></article>''')
-    body += section("Réalisations internes", "Les produits que ZirconAI a conçus et met en production", '<div class="zc-grid cols-3">' + "".join(own) + "</div>",
-                    intro="En complément des études de cas clients, voici les réalisations dont ZirconAI est elle-même maître d'ouvrage, présentées comme telles.")
+    for ip in INTERNAL_PROJECTS:
+        own.append(f'''<article class="zc-card zc-case" id="{e(ip["id"])}">{badge(ip["status_cls"], ip["status"] + " · v" + ip["version"])}<span class="zc-kicker">Réalisation interne — moteur IA</span><h3>{e(ip["name"])}</h3>
+<h4>Besoin métier</h4><p>{e(ip["need"])}</p><h4>Solution</h4><p>{e(ip["solution"])}</p><h4>Livré dans la version {e(ip["version"])}</h4>{ul(ip["delivered"])}
+<h4>Prochaines étapes</h4>{ul(ip["roadmap"])}<h4>Technologies</h4><p>{e(", ".join(ip["tech"]))}</p>
+<h4>AI Skills associées</h4><p>{e(", ".join(caps[c][2] for c in ip["skills"]))}</p>
+<p class="zc-note">Prototype : ce n'est pas encore un service en production, et aucun résultat client n'y est rattaché. Le connecteur MCP fait partie de la feuille de route.</p>
+<a class="zc-more" href="{e(ip["repo"])}" rel="noopener" target="_blank">Voir le code sur GitHub →</a></article>''')
+    body += section("Réalisations internes", "Les produits et moteurs IA conçus par ZirconAI", '<div class="zc-grid cols-3">' + "".join(own) + "</div>",
+                    intro="En complément des études de cas clients, voici les réalisations dont ZirconAI est elle-même maître d'ouvrage, présentées comme telles et avec leur statut réel.")
     body += cta_band("fr")
     cp = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Études de cas ZirconAI", "url": BASE + "case-studies", "inLanguage": "fr-FR", "about": org_ref,
           "isPartOf": {"@type": "WebPage", "url": BASE + "success-stories"}, "dateModified": LAST_REVIEW,
-          "mentions": [{"@type": "SoftwareApplication", "name": PRODUCTS[k]["name"], "url": BASE + PRODUCTS[k]["fr_slug"], "applicationCategory": "BusinessApplication", "operatingSystem": "Web"} for k in ("tower", "growth")]}
+          "mentions": [{"@type": "SoftwareApplication", "name": PRODUCTS[k]["name"], "url": BASE + PRODUCTS[k]["fr_slug"], "applicationCategory": "BusinessApplication", "operatingSystem": "Web"} for k in ("tower", "growth")]
+                      + [{"@type": "SoftwareSourceCode", "name": ip["name"], "codeRepository": ip["repo"], "programmingLanguage": "Python", "version": ip["version"],
+                          "creativeWorkStatus": ip["status"], "author": org_ref, "url": BASE + "case-studies#" + ip["id"]} for ip in INTERNAL_PROJECTS]}
     arts = [{"@context": "https://schema.org", "@type": "Article", "headline": c["title"], "author": org_ref, "publisher": org_ref, "inLanguage": "fr-FR",
              "url": BASE + "case-studies#" + c["id"], "datePublished": c["published_at"]} for c in S["cases"]]
     built.append(page("case-studies.html", "fr", "Études de cas : transformations IA réelles | ZirconAI",

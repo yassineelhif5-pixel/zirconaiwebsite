@@ -146,6 +146,18 @@ Le modèle de consentement figure sur `/temoignages#collecte`.
 
 Deux connecteurs MCP sur mesure, déclarés livrés par ZirconAI début 2026 : une plateforme d'audit reliée à Claude, et la même plateforme reliée à ChatGPT. Le client n'est pas nommé. La compétence « Connecteurs MCP sur mesure » passe au statut « Livré chez un client ». Taux de réussite : non communiqué, donc non affiché (`CAP_DELIVERIES` dans `success_data.py`, champs `success_rate` et `success_basis`).
 
+## 7 ter. MIE — Memory Intelligence Engine (29/11/2026)
+
+Dépôt : https://github.com/masterzirconAI/AIOrderAndmemory (v0.1.0). Publié dans « Réalisations internes » de `/case-studies` avec le statut **prototype testé**, à la demande de ZirconAI et en cohérence avec le README du dépôt (« Foundation prototype — not a production SaaS »).
+
+Vérifications :
+- 5 tests automatisés réussis ;
+- `ruff` signale 2 erreurs corrigeables automatiquement ;
+- le README mentionne une intégration continue GitHub Actions, mais aucun dossier `.github` n'est présent dans le dépôt ;
+- le transport MCP est prévu (V1.6), pas livré.
+
+À mettre à jour si le moteur est déployé en production ou livré à un client.
+
 ## 8. Audit SEO / GEO (29/11/2026)
 
 - Contrôle des 38 pages : titres et descriptions uniques et dans les longueurs recommandées, une seule balise H1 par page, URL canonique, langue déclarée, images avec texte alternatif, données structurées valides.
