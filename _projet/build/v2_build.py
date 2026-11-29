@@ -121,6 +121,9 @@ def social_html(lang):
 def footer(lang):
     cols = "".join(f'<div><span class="zc-fl-title">{e(t)}</span>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in links) + "</div>" for t, links in FOOT_LINKS[lang])
     f = re.sub(r'(<div aria-label="Expertises" class="footer-badges">.*?</div>)', lambda m: m.group(1) + social_html(lang), footer_tpl, count=1, flags=re.S)
+    f = f.replace('<div class="footer-meta">© 2026 ZIRCONAI — PARIS, FRANCE</div>',
+                  '<div class="footer-meta">© 2026 ZIRCONAI — PARIS, FRANCE</div><p class="zc-legal-note">' +
+                  ("ZirconAI exerce dans le respect du droit européen, notamment du RGPD." if lang == "fr" else "ZirconAI operates in compliance with European Union law, including the GDPR.") + '</p>', 1)
     f = f.replace("@@LINKS@@", f'<div aria-label="{"Plan du site" if lang == "fr" else "Site map"}" class="zc-footer-links" role="navigation">{cols}</div>')
     if lang == "en":
         f = f.replace("Construisons les entreprises intelligentes de demain.", "One Connected Intelligence. Infinite Possibilities.")
@@ -150,7 +153,7 @@ def page(slug, lang, title, desc, body, crumbs, lds=(), alt=None, active=None, o
         assert n == 1, pat
     if lang == "en":
         h = h.replace('<html lang="fr">', '<html lang="en">').replace('content="fr_FR" property="og:locale"', 'content="en_US" property="og:locale"')
-    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=6"/>\n'
+    extra = '<link rel="stylesheet" href="assets/zc-site.css?v=7"/>\n'
     extra += f'<link rel="alternate" type="application/rss+xml" title="Blog ZirconAI" href="{BLOG_URL}feeds/posts/default?alt=rss"/>\n'
     if alt:
         fr, en = (slug, alt) if lang == "fr" else (alt, slug)
