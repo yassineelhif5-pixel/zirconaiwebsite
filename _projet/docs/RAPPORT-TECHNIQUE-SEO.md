@@ -175,6 +175,14 @@ Cette section complète le rapport du 28 novembre. Quand elles se contredisent, 
 - **llms.txt** : ajout des réalisations, du ROI, de la matrice AI Skills, des connecteurs MCP, du fondateur, des réseaux sociaux et des pages Produits, Méthode, Cybersécurité et Accueil EN. Les règles de citation y sont indiquées : aucun chiffre client en dehors de ceux qui sont publiés.
 - **robots.txt** : ajout de MistralAI-User (Le Chat), DuckAssistBot (DuckDuckGo AI) et Meta-ExternalFetcher (Meta AI).
 
+### Modèle de reporting 3D
+- Section `/ai-business-roi#reporting` (`assets/zc-report3d.js`, canvas sans dépendance) :
+  - trois séries mensuelles : utilisateurs actifs, requêtes IA, heures gagnées ;
+  - courbe de productivité ;
+  - rotation à la souris ou au clavier, lecture chronologique, infobulles et indicateurs ;
+  - import des données du visiteur, traitées dans son navigateur.
+- Valeurs par défaut fictives, signalées par le badge « Données d'exemple » et par une note sous le graphique.
+
 ### Points ouverts
 - **CV (`aboutme.html`)** : visibilité en attente de la décision du fondateur (avec nom, anonymisé ou masqué aux moteurs).
 - **Mentions environnementales** : à n'ajouter qu'avec des faits vérifiables (directive (UE) 2024/825, applicable depuis le 27/09/2026).

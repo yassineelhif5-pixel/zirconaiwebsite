@@ -95,7 +95,7 @@ def build_founder_page(g):
     body += g["faq"](qa, "fr")
     body += cta_band("fr", "Échangez directement avec le fondateur",
                      "Un projet d'IA, d'agents, de migration ou de transformation digitale ? Parlons de vos enjeux.")
-    body = '<link rel="stylesheet" href="assets/zc-success.css?v=3"/>\n' + body
+    body = '<link rel="stylesheet" href="assets/zc-success.css?v=4"/>\n' + body
 
     wp = {"@context": "https://schema.org", "@type": "AboutPage", "url": url, "name": "Le fondateur de ZirconAI", "inLanguage": "fr-FR",
           "about": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}}

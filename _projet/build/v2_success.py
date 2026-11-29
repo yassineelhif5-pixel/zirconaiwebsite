@@ -18,7 +18,7 @@ CLEAN = {
     "ai-business-roi.html": "ai-business-roi",
     "case-studies.html": "case-studies",
 }
-ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=3"/><script defer src="assets/zc-success.js?v=3"></script>\n'
+ASSETS = '<link rel="stylesheet" href="assets/zc-success.css?v=4"/><script defer src="assets/zc-success.js?v=3"></script>\n'
 MAILTO_TEMOIGNAGE = "mailto:ContactAI@zirconai.fr?subject=T%C3%A9moignage%20client%20ZirconAI"
 
 
@@ -341,6 +341,27 @@ Les valeurs proposées par défaut sont un exemple de saisie, pas des résultats
 <noscript><p class="zc-note">Le simulateur nécessite JavaScript. Les formules de calcul sont détaillées plus haut.</p></noscript>'''
     body += section("Simulateur ROI", "Estimez le potentiel économique de votre projet IA", sim, sid="simulateur",
                     intro="Renseignez vos propres valeurs : le calcul applique les formules ci-dessus, directement dans votre navigateur. Aucune donnée n'est envoyée.")
+    rep3d = f"""<div class="zc-r3d" id="zc-r3d">
+<div class="zc-r3d-bar"><span class="zc-badge st-demo">Données d'exemple</span>
+<div class="zc-r3d-legend"><i style="--c:#8fb7ff"></i>Utilisateurs actifs<i style="--c:#E7C468"></i>Requêtes IA<i style="--c:#66e291"></i>Heures gagnées + courbe de productivité</div>
+<div class="zc-r3d-ctl"><button type="button" class="btn" data-act="play">▶ Lecture</button><button type="button" class="btn" data-act="rotate" aria-pressed="true">Rotation auto</button></div></div>
+<div class="zc-r3d-stage"><canvas tabindex="0" role="img" aria-label="Graphique 3D : évolution mensuelle des utilisateurs actifs de l'IA, des requêtes IA et des heures gagnées. Faites glisser ou utilisez les flèches pour pivoter."></canvas><div class="zc-r3d-tip" hidden></div></div>
+<label class="zc-r3d-time">Chronologie <input type="range" min="1" max="12" value="12" aria-label="Nombre de mois affichés"></label>
+<div class="zc-kpis zc-r3d-kpis"><div class="zc-kpi" data-k="month"><span>Période</span><b>—</b><i></i></div><div class="zc-kpi" data-k="users"><span>Utilisateurs actifs</span><b>—</b><i></i></div>
+<div class="zc-kpi" data-k="req"><span>Requêtes IA / mois</span><b>—</b><i></i></div><div class="zc-kpi" data-k="hours"><span>Heures gagnées</span><b>—</b><i></i></div>
+<div class="zc-kpi" data-k="prod"><span>Gain de productivité</span><b>—</b><i></i></div></div>
+<details class="zc-card zc-r3d-data"><summary>Utiliser vos propres données</summary>
+<p>Collez un mois par ligne : <code>mois ; utilisateurs actifs ; requêtes IA ; heures gagnées</code> (2 à 36 mois). Le calcul se fait dans votre navigateur : rien n'est envoyé.</p>
+<textarea rows="8" spellcheck="false" aria-label="Données du rapport">Mois;Utilisateurs actifs;Requêtes IA;Heures gagnées\nJanv.;12;840;36\nFévr.;18;1460;61\nMars;25;2310;98\nAvr.;31;3150;142\nMai;38;4020;191\nJuin;44;4900;236\nJuil.;47;5260;262\nAoût;45;4980;249\nSept.;56;6430;331\nOct.;64;7550;402\nNov.;71;8620;468\nDéc.;78;9710;531</textarea>
+<label class="zc-r3d-hm">Heures travaillées par utilisateur et par mois <input type="number" name="hm" value="151.67" min="1" step="0.01"></label>
+<div class="zc-ctas"><button type="button" class="btn filled" data-act="apply">Mettre à jour le rapport</button><button type="button" class="btn" data-act="sample">Revenir à l'exemple</button></div>
+<p class="zc-r3d-msg" role="status" aria-live="polite"></p></details>
+</div>
+<p class="zc-note zc-warn"><b>Modèle de démonstration.</b> Les valeurs affichées par défaut sont fictives et servent uniquement à illustrer le rapport : ce ne sont pas des résultats clients.
+Gain de productivité = heures gagnées du mois ÷ (utilisateurs actifs × heures travaillées par mois).</p>
+<script defer src="assets/zc-report3d.js?v=4"></script>"""
+    body += section("Reporting IA", "Modèle de reporting 3D : usage de l'IA et productivité", rep3d, sid="reporting", alt=True,
+                    intro="Un rapport interactif pour suivre, mois après mois, l'adoption de l'IA par vos équipes et les heures gagnées. Faites pivoter la vue, lancez la lecture chronologique ou chargez vos propres chiffres.")
     qa = [("Comment calculer le ROI d'un projet d'intelligence artificielle ?",
            "ROI (%) = (gain annuel net ÷ investissement initial) × 100, où le gain annuel net est égal aux économies annuelles plus les revenus supplémentaires attribuables à la solution, moins les coûts annuels supplémentaires (API, tokens, infrastructure, maintenance)."),
           ("Quelle différence entre un gain constaté et un gain estimé ?",
@@ -433,6 +454,6 @@ def skills_matrix_section(g):
     inner = (f'<div class="zc-matrix" id="zc-matrix">{f1}{f2}<p class="zc-mcount" aria-live="polite"></p>{groups}</div>'
              f'<p class="zc-note">Statuts : {legend}. Une compétence n\'est présentée comme livrée chez un client que si la livraison est documentée et sa publication autorisée — '
              f'{cnt["livre"]} compétence(s) concernée(s) à ce jour. Voir aussi <a href="/success-stories">nos réalisations</a> et le <a href="/ai-business-roi">ROI de l\'IA</a>.</p>')
-    return ('<link rel="stylesheet" href="assets/zc-success.css?v=3"/><script defer src="assets/zc-success.js?v=3"></script>' +
+    return ('<link rel="stylesheet" href="assets/zc-success.css?v=4"/><script defer src="assets/zc-success.js?v=3"></script>' +
             section("Compétences livrées", "Nos AI Skills — des compétences IA transformées en solutions opérationnelles", inner, sid="matrice",
                     intro=f"{len(AI_CAPABILITIES)} compétences réparties en cinq domaines, chacune avec son statut réel, son niveau de maturité et ses preuves sur ce site."))
