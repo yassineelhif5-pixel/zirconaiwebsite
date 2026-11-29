@@ -98,7 +98,7 @@ def build_founder_page(g):
     body = '<link rel="stylesheet" href="assets/zc-success.css?v=4"/>\n' + body
 
     wp = {"@context": "https://schema.org", "@type": "AboutPage", "url": url, "name": "Le fondateur de ZirconAI", "inLanguage": "fr-FR",
-          "about": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}}
+          "about": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"}}
     return page("notre-fondateur.html", "fr", "Notre fondateur : parcours et certifications | ZirconAI",
                 f"Le fondateur de ZirconAI : {F['years']} ans d'expérience, certifié Claude, Copilot, Azure et AWS.",
                 body, [("Accueil", "index.html"), ("À propos", "apropos.html"), ("Notre fondateur", "notre-fondateur.html")], [wp, g["faq_ld"](qa)], active="about")

@@ -183,6 +183,12 @@ Cette section complète le rapport du 28 novembre. Quand elles se contredisent, 
   - import des données du visiteur, traitées dans son navigateur.
 - Valeurs par défaut fictives, signalées par le badge « Données d'exemple » et par une note sous le graphique.
 
+### Nom de la société : ZirconAI Technology
+- Organization JSON-LD : `name` et `legalName` « ZirconAI Technology », `alternateName` « ZirconAI » et « ZirconAI Technologie ». WebSite : même nom, avec « ZirconAI » comme nom court.
+- `og:site_name`, pied de page (« © 2026 ZIRCONAI TECHNOLOGY — PARIS, FRANCE »), mention légale, manifeste, `llms.txt`.
+- Titres : accueil FR et EN, et page À propos. Les autres pages gardent le suffixe court « | ZirconAI », pour rester sous 66 caractères. Les moteurs relient les deux formes grâce à `alternateName`.
+- Les noms de produits (ZirconAI Migration, ZirconAI Academy…) sont inchangés.
+
 ### Points ouverts
 - **CV (`aboutme.html`)** : visibilité en attente de la décision du fondateur (avec nom, anonymisé ou masqué aux moteurs).
 - **Mentions environnementales** : à n'ajouter qu'avec des faits vérifiables (directive (UE) 2024/825, applicable depuis le 27/09/2026).

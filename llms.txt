@@ -1,6 +1,6 @@
-# ZirconAI
+# ZirconAI Technology
 
-> ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris (France), au service des organisations en France, en Europe et au Maghreb. Elle couvre tout ce qui entoure l'IA — stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, intégration et migration, sécurité, maîtrise des coûts de l'IA et formation — et édite ses propres produits SaaS intelligents. Slogan : « Intelligence Engineered. Automation Reimagined. » Vision : « One Connected Intelligence. Infinite Possibilities. »
+> ZirconAI Technology (nom court : ZirconAI) est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris (France), au service des organisations en France, en Europe et au Maghreb. Elle couvre tout ce qui entoure l'IA — stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, intégration et migration, sécurité, maîtrise des coûts de l'IA et formation — et édite ses propres produits SaaS intelligents. Slogan : « Intelligence Engineered. Automation Reimagined. » Vision : « One Connected Intelligence. Infinite Possibilities. »
 
 Les produits SaaS ne sont qu'un des volets de ZirconAI, organisée autour de quatre piliers — produits SaaS intelligents ; agents IA propriétaires et intelligence connectée ; conception, optimisation et maintenance d'AI Skills ; transformation IA et migration intelligente.
 

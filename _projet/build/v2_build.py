@@ -35,9 +35,9 @@ footer_tpl = footer_tpl.replace("Cyber Security</span>", "AI Agents</span>", 1).
     '<span class="footer-badge">AI Agents</span>\n<span class="footer-badge">SaaS Solutions</span>\n<span class="footer-badge">Big Data</span>',
     '<span class="footer-badge">Intelligent SaaS</span>\n<span class="footer-badge">AI Skills</span>\n<span class="footer-badge">AI Cost Intelligence</span>')
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#organization", "name": "ZirconAI", "url": BASE,
+ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#organization", "name": "ZirconAI Technology", "legalName": "ZirconAI Technology", "alternateName": ["ZirconAI", "ZirconAI Technologie"], "url": BASE,
        "logo": BASE + "assets/zirconai-logo-2026.webp", "email": MAIL, "slogan": "Intelligence Engineered. Automation Reimagined.",
-       "description": "ZirconAI est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, connecteurs MCP sur mesure, intégration et migration, sécurité et maîtrise des coûts de l'IA, mesure du ROI, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, ZirconAI Migration, Intelligence SaaS Control Tower, DOCYRA AI, ZirconAI Academy).",
+       "description": "ZirconAI Technology (ZirconAI) est une entreprise technologique spécialisée en intelligence artificielle, basée à Paris. Elle couvre tout ce qui entoure l'IA : stratégie et architecture IA, agents IA, AI Skills, IA locale et cloud, automatisation, connecteurs MCP sur mesure, intégration et migration, sécurité et maîtrise des coûts de l'IA, mesure du ROI, formation, ainsi que ses propres produits SaaS intelligents (Smart Tower Project, GrowthAI, ZirconAI Migration, Intelligence SaaS Control Tower, DOCYRA AI, ZirconAI Academy).",
        "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
        "areaServed": ["France", "Europe", "Tunisie", "Maghreb"],
        "knowsAbout": ["Intelligent SaaS", "AI agents", "Multi-agent orchestration", "AI Skills engineering", "AI cost optimization", "Token optimization", "Enterprise AI architecture", "Hybrid AI", "Local AI", "Intelligent IT migration", "Human-AI collaboration", "Model Context Protocol (MCP) connectors", "AI ROI measurement", "Generative Engine Optimization (GEO)"],
@@ -122,9 +122,9 @@ def social_html(lang):
 def footer(lang):
     cols = "".join(f'<div><span class="zc-fl-title">{e(t)}</span>' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in links) + "</div>" for t, links in FOOT_LINKS[lang])
     f = re.sub(r'(<div aria-label="Expertises" class="footer-badges">.*?</div>)', lambda m: m.group(1) + social_html(lang), footer_tpl, count=1, flags=re.S)
-    f = f.replace('<div class="footer-meta">© 2026 ZIRCONAI — PARIS, FRANCE</div>',
-                  '<div class="footer-meta">© 2026 ZIRCONAI — PARIS, FRANCE</div><p class="zc-legal-note">' +
-                  ("ZirconAI exerce dans le respect du droit européen, notamment du RGPD." if lang == "fr" else "ZirconAI operates in compliance with European Union law, including the GDPR.") + '</p>', 1)
+    f = f.replace('<div class="footer-meta">© 2026 ZIRCONAI TECHNOLOGY — PARIS, FRANCE</div>',
+                  '<div class="footer-meta">© 2026 ZIRCONAI TECHNOLOGY — PARIS, FRANCE</div><p class="zc-legal-note">' +
+                  ("ZirconAI Technology exerce dans le respect du droit européen, notamment du RGPD." if lang == "fr" else "ZirconAI Technology operates in compliance with European Union law, including the GDPR.") + '</p>', 1)
     f = f.replace("@@LINKS@@", f'<div aria-label="{"Plan du site" if lang == "fr" else "Site map"}" class="zc-footer-links" role="navigation">{cols}</div>')
     if lang == "en":
         f = f.replace("Construisons les entreprises intelligentes de demain.", "One Connected Intelligence. Infinite Possibilities.")
@@ -438,7 +438,7 @@ body += section("Success stories mondiales", "Comment les grandes organisations 
 body += section("Témoignages clients", "Votre histoire de transformation pourrait être la prochaine",
                 '<p class="zc-intro">Nous publierons ici uniquement des témoignages réels, avec l\'autorisation de nos clients.</p>' + btns([("Démarrer votre transformation IA", "contact.html?interet=AI%20Transformation"), ("Nos réalisations", "/success-stories"), ("Témoignages", "/temoignages")]))
 body += faq(home_faq, "fr") + cta_band("fr")
-web = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "#website", "name": "ZirconAI", "url": BASE, "inLanguage": ["fr-FR", "en"], "publisher": {"@id": BASE + "#organization"}}
+web = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "#website", "name": "ZirconAI Technology", "alternateName": "ZirconAI", "url": BASE, "inLanguage": ["fr-FR", "en"], "publisher": {"@id": BASE + "#organization"}}
 built.append(page("index.html", "fr", "ZirconAI | Expert IA : SaaS intelligents, agents IA & transformation IA",
                   "ZirconAI couvre tout ce qui entoure l'IA : stratégie, architecture, agents IA, AI Skills, IA locale et cloud, migration, sécurité et coûts de l'IA. Essayez gratuitement Smart Tower, notre SaaS de gestion de projet IA.",
                   body, None, [web, faq_ld(home_faq)], alt="en.html"))
@@ -555,7 +555,7 @@ def product_page(key, lang):
     body += faq(qa, lang) + cta_band(lang)
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["name"], "applicationCategory": "BusinessApplication",
            "applicationSubCategory": L(p["cat"], lang), "operatingSystem": "Web", "description": L(p["desc"], lang), "url": {"tower": TOWER, "growth": GROWTH}.get(key, BASE + slug),
-           "publisher": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}, "inLanguage": "fr-FR" if fr else "en",
+           "publisher": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"}, "inLanguage": "fr-FR" if fr else "en",
            "featureList": [L(x, lang) for _, items in p["groups"] for x in items]}
     if key == "tower":
         app["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "url": TOWER, "description": L(("Essai gratuit", "Free trial"), lang)}
@@ -669,7 +669,7 @@ def cost_page(lang):
           (L(("Les chiffres du tableau de bord sont-ils réels ?", "Are the dashboard figures real?"), lang), L(("Non. Ils sont synthétiques et servent de démonstration. Connecté à vos données d'usage, le tableau de bord affiche vos chiffres réels.", "No. They are synthetic demonstration data. Once connected to your usage data, the dashboard shows your real figures."), lang))]
     body += faq(qa, lang) + cta_band(lang)
     slug, alt = ("ai-cost-intelligence.html", "en-ai-cost-intelligence.html") if fr else ("en-ai-cost-intelligence.html", "ai-cost-intelligence.html")
-    svc = {"@context": "https://schema.org", "@type": "Service", "name": "AI Cost Intelligence & Token Optimization", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": "AI Cost Intelligence & Token Optimization", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"},
            "serviceType": ["AI budget management", "Token optimization", "Intelligent model routing", "AI cost forecasting", "Context management", "AI provider performance analysis"], "url": BASE + slug, "areaServed": ["France", "Europe", "Tunisie"]}
     return page(slug, lang, L(("AI Cost Intelligence — Optimisation des coûts IA et des tokens | ZirconAI", "AI Cost Intelligence — AI Cost Optimization & Token Optimization | ZirconAI"), lang),
                 L(("Maîtrisez vos coûts IA : gestion des budgets IA, optimisation des tokens, routage intelligent des modèles, prévision des dépenses, gestion du contexte et analyse des fournisseurs, avec les Skills ZirconAI.",
@@ -691,7 +691,7 @@ for i, (sid, t, items) in enumerate(TRANSFO):
                  for x in CAP_DELIVERIES[sid]], "cols-3"))
     body += section(f"0{i + 1}", t[0], '<ul class="zc-feats">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>" + extra, sid=sid, alt=i % 2 == 1)
 body += cta_band("fr")
-svc = {"@context": "https://schema.org", "@type": "Service", "name": "Transformation IA des entreprises", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
+svc = {"@context": "https://schema.org", "@type": "Service", "name": "Transformation IA des entreprises", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"},
        "serviceType": [t[0] for _, t, _ in TRANSFO], "areaServed": ["France", "Europe", "Tunisie"], "url": BASE + "transformation-ia.html"}
 built.append(page("transformation-ia.html", "fr", "Transformation IA des entreprises — stratégie, architecture, IA locale et hybride | ZirconAI",
                   "Stratégie IA, architecture IA d'entreprise et multi-agent, IA locale et privée, cloud et IA hybride, automatisation intelligente et RAG d'entreprise : ZirconAI transforme votre organisation en entreprise propulsée par l'IA.",
@@ -707,7 +707,7 @@ body += section("Outil", "ZirconAI Migration : suivez vos migrations en temps r�
 body += section("Parcours", "Six étapes, une seule équipe", grid([card(t, items=items, kicker=f"Étape {i + 1}") for i, (t, items) in enumerate(MIGRATION)], "cols-3"),
                 intro="Chaque étape est validée avant la suivante, avec une stratégie de retour arrière et une attention constante à la continuité d'activité.")
 body += cta_band("fr", "Prêt à moderniser votre système d'information ?")
-svc = {"@context": "https://schema.org", "@type": "Service", "name": "Migration intelligente de bout en bout", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
+svc = {"@context": "https://schema.org", "@type": "Service", "name": "Migration intelligente de bout en bout", "provider": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"},
        "serviceType": [t for t, _ in MIGRATION], "url": BASE + "migration-intelligente.html"}
 built.append(page("migration-intelligente.html", "fr", "Migration intelligente — de l'IT traditionnelle à l'organisation IA | ZirconAI",
                   "Migration IT intelligente de bout en bout : découverte, stratégie, migration des données et applications, intégration de l'IA, tests et validation, mise en production et exploitation.",
@@ -741,7 +741,7 @@ for c in CASES:
 <h4>Le schéma d'architecture</h4><p>{e(c["pattern"])}</p>
 <h4>Interprétation ZirconAI</h4><p>{e(c["zircon"])}</p>
 <p class="zc-src"><b>Sources :</b> {srcs}</p></article>''')
-    arts.append({"@context": "https://schema.org", "@type": "Article", "headline": f'{c["company"]} — {c["theme"]} (analyse indépendante)', "author": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
+    arts.append({"@context": "https://schema.org", "@type": "Article", "headline": f'{c["company"]} — {c["theme"]} (analyse indépendante)', "author": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"},
                  "about": c["company"], "inLanguage": "fr-FR", "url": BASE + "etudes-de-cas.html#" + cid, "citation": [u for _, u, _ in c["sources"]], "datePublished": "2026-11-28"})
 body = hero("Success stories mondiales", "Success stories IA mondiales & études de cas d'entreprises",
             "Trois exemples publics montrent comment de grandes organisations adoptent l'intelligence artificielle. Ces entreprises ne sont pas clientes de ZirconAI : nous analysons des informations publiques et distinguons les faits rapportés de notre interprétation architecturale.",
@@ -798,8 +798,8 @@ body = hero("Blog ZirconAI", "Analyses sur l'IA, les données et la cybersécuri
             [("Ouvrir le blog complet", BLOG_URL), ("Flux RSS", BLOG_URL + "feeds/posts/default?alt=rss")], crumbs=[("Accueil", "index.html"), ("Blog", None)])
 body += section("Derniers articles", "Articles récents",
                 f'<article class="zc-card" style="max-width:860px"><span class="zc-kicker"><time datetime="{POST[2]}">{POST[3]}</time> · IA &amp; protection des données</span><h3 style="font-size:24px"><a href="{POST[1]}" rel="noopener" target="_blank">{e(POST[0])}</a></h3><p>{e(POST[4])}</p>{btns([("Lire l’article", POST[1])])}</article>')
-blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog ZirconAI", "url": BASE + "blog.html", "publisher": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"},
-           "blogPost": [{"@type": "BlogPosting", "headline": POST[0], "url": POST[1], "datePublished": POST[2], "description": POST[4], "author": {"@type": "Organization", "name": "ZirconAI"}}]}
+blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog ZirconAI", "url": BASE + "blog.html", "publisher": {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"},
+           "blogPost": [{"@type": "BlogPosting", "headline": POST[0], "url": POST[1], "datePublished": POST[2], "description": POST[4], "author": {"@type": "Organization", "name": "ZirconAI Technology"}}]}
 built.append(page("blog.html", "fr", "Blog ZirconAI — IA, agents, données et cybersécurité",
                   "Le blog de ZirconAI : analyses sur l'intelligence artificielle en entreprise, la protection des données face à l'IA, les agents IA, les AI Skills et la maîtrise des coûts de l'IA.",
                   body, [("Accueil", "index.html"), ("Blog", "blog.html")], [blog_ld]))

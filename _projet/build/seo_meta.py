@@ -4,10 +4,10 @@ Met à jour <title>, meta description, og:title/og:description et twitter:title/
 import re, sys, pathlib, html
 
 META = {
-    "index.html": ("ZirconAI | Expert IA à Paris : SaaS, agents IA & transformation",
-                   "Stratégie, architecture, agents IA, AI Skills, migration et coûts de l'IA : ZirconAI couvre tout l'écosystème IA. Essayez Smart Tower gratuitement."),
-    "en.html": ("ZirconAI | End-to-End AI: SaaS, AI Agents & Transformation",
-                "Strategy, architecture, AI agents, AI Skills, migration and AI costs: ZirconAI covers the whole AI ecosystem. Try Smart Tower for free."),
+    "index.html": ("ZirconAI Technology | Expert IA à Paris : SaaS et agents IA",
+                   "ZirconAI Technology : stratégie, architecture, agents IA, AI Skills, migration et coûts de l'IA. Tout l'écosystème IA. Essayez Smart Tower gratuitement."),
+    "en.html": ("ZirconAI Technology | End-to-End AI: SaaS & AI Agents",
+                "ZirconAI Technology: strategy, architecture, AI agents, AI Skills, migration and AI costs, the whole AI ecosystem. Try Smart Tower for free."),
     "produits.html": ("Produits SaaS IA : Smart Tower, GrowthAI, DOCYRA AI | ZirconAI",
                       "Smart Tower (gestion de projet IA, essai gratuit), GrowthAI (SEO, GEO, prospection), DOCYRA AI et ZirconAI Academy : les SaaS de ZirconAI."),
     "smart-tower.html": ("Smart Tower : logiciel de gestion de projet IA | Essai gratuit",

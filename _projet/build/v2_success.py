@@ -40,7 +40,7 @@ def build_success_pages(g):
     HOME = ("Accueil", "index.html")
     HUB = ("Nos réalisations", "success-stories")
     caps = {c[0]: c for c in AI_CAPABILITIES}
-    org_ref = {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI"}
+    org_ref = {"@id": BASE + "#organization", "@type": "Organization", "name": "ZirconAI Technology"}
 
     def finalize(fname, noindex=False):
         """URL canonique propre, liens absolus depuis la racine (la page peut être servie sous /success-stories/…)."""
