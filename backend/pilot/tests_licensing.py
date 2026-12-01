@@ -26,6 +26,13 @@ class LicensingUnitTests(SimpleTestCase):
         self.assertEqual(resolve("/api/pilot/licensing/subscriptions/").url_name, "pilot-subscriptions")
         self.assertEqual(resolve("/api/client/subscription/").url_name, "client-subscription")
 
+    @patch("authentication.permissions.is_enabled_pilot", return_value=False)
+    def test_non_pilot_cannot_read_license_plans(self, is_pilot):
+        request=APIRequestFactory().get("/api/pilot/licensing/plans/")
+        force_authenticate(request,user=SupabaseUser(id=UUID("11111111-1111-4111-8111-111111111111"),email="client@example.test"))
+        response=PilotLicensePlansView.as_view()(request)
+        self.assertEqual(response.status_code,403)
+
     @patch("authentication.permissions.is_enabled_pilot", return_value=True)
     @patch("pilot.licensing_views.list_plans", return_value=[{"code":"demo","limits":{"trial_days":3,"max_schedulers":3}}])
     def test_pilot_can_read_plans(self, plans, is_pilot):
