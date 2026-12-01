@@ -12,7 +12,7 @@ create table if not exists public.project_time_entries (
  description text not null default '' check (char_length(description)<=2000),
  billable boolean not null default true,
  hourly_rate numeric(10,2) check (hourly_rate is null or hourly_rate>=0),
- cost_amount numeric(14,2) generated always as (round(hours*coalesce(hourly_rate,0),2)) stored,
+ cost_amount numeric(14,2) generated always as (case when hourly_rate is null then null else round(hours*hourly_rate,2) end) stored,
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now(),
  constraint project_time_entries_project_org_fk foreign key(project_id,organization_id)
