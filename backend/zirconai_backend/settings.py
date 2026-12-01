@@ -15,11 +15,24 @@ if not SECRET_KEY and not DEBUG:
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 
+SUPABASE_URL = env("SUPABASE_URL", default="https://unygwjayhkutkuciethp.supabase.co").rstrip("/")
+SUPABASE_JWKS_URL = env(
+    "SUPABASE_JWKS_URL",
+    default=f"{SUPABASE_URL}/auth/v1/.well-known/jwks.json",
+)
+SUPABASE_JWT_ISSUER = env(
+    "SUPABASE_JWT_ISSUER",
+    default=f"{SUPABASE_URL}/auth/v1",
+)
+SUPABASE_JWT_AUDIENCE = env("SUPABASE_JWT_AUDIENCE", default="authenticated")
+
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.staticfiles",
     "rest_framework",
     "health",
+    "authentication",
+    "pilot",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -40,7 +53,9 @@ if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "authentication.supabase.SupabaseJWTAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "UNAUTHENTICATED_USER": None,
 }
