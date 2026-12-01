@@ -50,7 +50,12 @@ class PilotTasksView(APIView):
                 status=request.data.get("status", "todo"),
                 priority=request.data.get("priority", "medium"),
                 assigned_to=request.data.get("assigned_to") or None,
-                due_at=request.data.get("due_at") or None)
+                due_at=request.data.get("due_at") or None,
+                planned_start_at=request.data.get("planned_start_at"),
+                planned_end_at=request.data.get("planned_end_at"),
+                progress_percent=request.data.get("progress_percent", 0),
+                estimated_hours=request.data.get("estimated_hours"),
+                actual_hours=request.data.get("actual_hours"))
             return Response(result, status=201)
         except Exception as exc:
             return _error(exc)
