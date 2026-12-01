@@ -6,5 +6,5 @@
 window.ZIRCONAI_PILOT_CONFIG = {
   apiBaseUrl: "https://api.zirconai.fr/api",
   supabaseUrl: "https://unygwjayhkutkuciethp.supabase.co",
-  supabaseAnonKey: "REMPLACER_PAR_LA_CLE_PUBLISHABLE_OU_ANON_SUPABASE"
+  supabaseAnonKey: "sb_publishable_4FLI99RuE7hmvfjMCcMDxw_Ut2oTn40"
 };
