@@ -490,12 +490,32 @@
       scale.appendChild(ticks);chart.appendChild(scale);
       tasks.forEach(task=>{
         const row=document.createElement("div");row.className="gantt-row";if(criticalTaskIds.has(String(task.id)))row.classList.add("critical");
+        if(task.planned_start_at&&task.planned_end_at){
+          row.draggable=true;row.title="Glissez cette tâche sur le planning pour déplacer sa période.";
+          row.addEventListener("dragstart",event=>{event.dataTransfer.setData("text/plain",String(task.id));event.dataTransfer.effectAllowed="move";row.classList.add("dragging")});
+          row.addEventListener("dragend",()=>row.classList.remove("dragging"));
+        }
         const info=document.createElement("div");info.className="gantt-task-info";
         const title=document.createElement("strong");title.textContent=task.title;info.appendChild(title);
         const project=document.createElement("small");project.textContent=task.project_name||task.project_id;info.appendChild(project);
         const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+Number(task.progress_percent||0)+" %"+(criticalTaskIds.has(String(task.id))?" · CHEMIN CRITIQUE":"")+" · "+(task.planned_start_at?ganttFormatDay(ganttDate(task.planned_start_at)):"?")+" → "+(task.planned_end_at?ganttFormatDay(ganttDate(task.planned_end_at)):"?");info.appendChild(meta);
         row.appendChild(info);
         const track=document.createElement("div");track.className="gantt-track";
+        track.addEventListener("dragover",event=>{event.preventDefault();event.dataTransfer.dropEffect="move"});
+        track.addEventListener("drop",async event=>{
+          event.preventDefault();const draggedId=event.dataTransfer.getData("text/plain");const dragged=tasks.find(item=>String(item.id)===draggedId);
+          if(!dragged||!dragged.planned_start_at||!dragged.planned_end_at)return;
+          const rect=track.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+          const target=new Date(min+span*ratio);target.setHours(0,0,0,0);
+          const oldStart=ganttDate(dragged.planned_start_at),oldEnd=ganttDate(dragged.planned_end_at);
+          const duration=Math.max(1,Math.round((oldEnd-oldStart)/86400000)+1),newStart=new Date(target),newEnd=new Date(target);
+          newEnd.setDate(newEnd.getDate()+duration-1);
+          const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+          try{
+            await api("/pilot/tasks/"+encodeURIComponent(dragged.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({planned_start_at:iso(newStart),planned_end_at:iso(newEnd)})});
+            criticalTaskIds=new Set();$("gantt-critical-message").textContent="Période déplacée. Recalculez le chemin critique pour actualiser les marges.";await loadGantt();
+          }catch(error){ganttMessage(error.message,true)}
+        });
         if(task.planned_start_at&&task.planned_end_at){
           const start=ganttDate(task.planned_start_at).getTime(),end=Math.max(ganttDate(task.planned_end_at).getTime(),start+86400000);
           const left=Math.max(0,Math.min(100,(start-min)/span*100)),right=Math.max(left+1,Math.min(100,(end-min)/span*100));
