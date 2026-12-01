@@ -35,4 +35,6 @@ jobs:
           DJANGO_DEBUG: "true"
         run: python manage.py test authentication pilot health
       - name: Validate Pilot JavaScript syntax
-        run: |\n          node --check ../pilot/pilot.js\n          node --check ../client/client.js
+        run: |
+          node --check ../pilot/pilot.js
+          node --check ../client/client.js
