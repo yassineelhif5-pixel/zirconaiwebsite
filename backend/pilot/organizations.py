@@ -248,3 +248,85 @@ def remove_member(organization_id, membership_id):
                     raise InvalidOrganization("The last organization owner cannot be removed.")
             cursor.execute("DELETE FROM public.organization_memberships WHERE id = %s AND organization_id = %s", [membership_id, str(organization_id)])
     return {"id": membership_id, "removed": True}
+
+
+def invite_member(organization_id, *, email, role, invited_by=None):
+    """Invite a new Supabase Auth user and attach the identity to an organization."""
+    from django.conf import settings
+    from django.core.validators import validate_email
+    from django.core.exceptions import ValidationError
+    from urllib.parse import urlencode
+    from urllib.request import Request, urlopen
+    from urllib.error import HTTPError, URLError
+    import json
+
+    clean_email = (email or "").strip().lower()
+    try:
+        validate_email(clean_email)
+    except ValidationError as exc:
+        raise InvalidOrganization("A valid email address is required.") from exc
+    if len(clean_email) > 254:
+        raise InvalidOrganization("Email address is too long.")
+    if not isinstance(role, str) or role not in ALLOWED_ROLES:
+        raise InvalidOrganization("Unsupported organization role.")
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT status FROM public.organizations WHERE id=%s", [str(organization_id)])
+        organization = cursor.fetchone()
+        if organization is None:
+            raise OrganizationNotFound("Organization not found.")
+        if organization[0] != "active":
+            raise InvalidOrganization("Invitations are only allowed for active organizations.")
+        cursor.execute(
+            """SELECT u.id, m.id FROM auth.users u
+               LEFT JOIN public.organization_memberships m
+                 ON m.user_id=u.id AND m.organization_id=%s
+               WHERE lower(u.email)=lower(%s) LIMIT 1""",
+            [str(organization_id), clean_email],
+        )
+        existing = cursor.fetchone()
+    if existing:
+        if existing[1]:
+            raise OrganizationConflict("This email is already a member of the organization.")
+        member = add_member(organization_id, user_id=existing[0], role=role)
+        return {"invited": False, "email": clean_email, "member": member}
+
+    service_key = getattr(settings, "SUPABASE_SERVICE_ROLE_KEY", "")
+    if not service_key or len(service_key) < 32:
+        raise InvalidOrganization("Email invitations are not configured. Set SUPABASE_SERVICE_ROLE_KEY on the Django server.")
+    base_url = getattr(settings, "SUPABASE_URL", "").rstrip("/")
+    if not base_url.startswith("https://"):
+        raise InvalidOrganization("Supabase Auth URL is not configured securely.")
+    redirect = getattr(settings, "SUPABASE_INVITE_REDIRECT_URL", "")
+    query = "?" + urlencode({"redirect_to": redirect}) if redirect else ""
+    payload = json.dumps({
+        "email": clean_email,
+        "data": {"organization_id": str(organization_id), "organization_role": role},
+    }).encode("utf-8")
+    request = Request(
+        base_url + "/auth/v1/invite" + query,
+        data=payload,
+        headers={
+            "apikey": service_key,
+            "Authorization": "Bearer " + service_key,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        if exc.code in (400, 409, 422):
+            raise OrganizationConflict("Supabase Auth refused this invitation. The email may already have an account; add that account using its existing UUID.") from exc
+        raise OrganizationConflict("Supabase Auth could not send the invitation. Check the Auth email configuration.") from exc
+    except (URLError, TimeoutError, ValueError) as exc:
+        raise OrganizationConflict("Supabase Auth is temporarily unavailable; no membership was created.") from exc
+
+    user_id = result.get("id") if isinstance(result, dict) else None
+    if not user_id:
+        raise OrganizationConflict("Supabase Auth did not return an invited user identity.")
+    try:
+        member = add_member(organization_id, user_id=user_id, role=role)
+    except Exception as exc:
+        raise OrganizationConflict("The invitation was sent, but the membership could not be attached. Reconcile this invited account before retrying.") from exc
+    return {"invited": True, "email": clean_email, "member": member}
