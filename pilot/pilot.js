@@ -324,6 +324,7 @@
       const section = button.dataset.section;
       if (section === "licensing") document.querySelector(".page-heading h1").textContent = "Licences & abonnements";
       if (section === "time-tracking") document.querySelector(".page-heading h1").textContent = "Temps & budgets";
+      if (section === "resources") document.querySelector(".page-heading h1").textContent = "Ressources";
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
@@ -333,6 +334,7 @@
       $("section-operations").hidden = section !== "operations";
       $("section-licensing").hidden = section !== "licensing";
       $("section-time-tracking").hidden = section !== "time-tracking";
+      $("section-resources").hidden = section !== "resources";
       $("gantt-calendar-panel").hidden = section !== "gantt";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
@@ -349,6 +351,7 @@
       if (section === "operations") loadOperations();
       if (section === "licensing") loadLicensing();
       if (section === "time-tracking") loadTimeTracking();
+      if (section === "resources") loadResourceOrganizations();
     });
   });
 
@@ -814,6 +817,56 @@
     try{await api("/pilot/projects/"+encodeURIComponent(projectId)+"/financials/",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({planned_amount:$("project-budget-amount").value,notes:$("project-budget-notes").value})});$("budget-message").textContent="Budget enregistré.";await loadSelectedProjectTime()}
     catch(error){$("budget-message").textContent=error.message;$("budget-message").classList.add("error-state")}finally{button.disabled=false}
   });
+
+  function resourceMessage(message,error=false){const node=$("resource-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadResourceOrganizations(){
+    try{
+      const data=await api("/pilot/organizations/?page_size=100&status=active"),select=$("resource-org"),previous=select.value;
+      select.replaceChildren();const blank=document.createElement("option");blank.value="";blank.textContent="Choisir une organisation…";select.appendChild(blank);
+      (data.items||[]).forEach(org=>{const op=document.createElement("option");op.value=org.id;op.textContent=org.name+" · "+org.slug;select.appendChild(op)});
+      if(previous)select.value=previous;
+      if(!select.value&&select.options.length>1)select.selectedIndex=1;
+      if(select.value)await loadResourceCapacities();
+    }catch(error){resourceMessage(error.message,true)}
+  }
+  async function loadResourceCapacities(){
+    const orgId=$("resource-org").value;if(!orgId)return;
+    try{
+      const data=await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/resources/"),body=$("resource-capacity-rows");body.replaceChildren();
+      (data.items||[]).forEach(member=>{
+        const tr=document.createElement("tr"),identity=document.createElement("td");identity.textContent=member.email||member.user_id;tr.appendChild(identity);
+        const hoursCell=document.createElement("td"),hours=document.createElement("input");hours.type="number";hours.min="0.01";hours.max="24";hours.step="0.25";hours.value=member.daily_capacity_hours;hoursCell.appendChild(hours);tr.appendChild(hoursCell);
+        const fromCell=document.createElement("td"),from=document.createElement("input");from.type="date";from.value=member.effective_from||"";fromCell.appendChild(from);tr.appendChild(fromCell);
+        const toCell=document.createElement("td"),to=document.createElement("input");to.type="date";to.value=member.effective_to||"";toCell.appendChild(to);tr.appendChild(toCell);
+        const notesCell=document.createElement("td"),notes=document.createElement("input");notes.maxLength=500;notes.value=member.notes||"";notes.placeholder="Notes";notesCell.appendChild(notes);tr.appendChild(notesCell);
+        const action=document.createElement("td"),save=document.createElement("button");save.className="refresh-btn";save.textContent="Enregistrer";save.addEventListener("click",async()=>{save.disabled=true;try{await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/resources/"+encodeURIComponent(member.user_id)+"/capacity/",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({daily_capacity_hours:hours.value,effective_from:from.value||null,effective_to:to.value||null,notes:notes.value})});resourceMessage("Capacité mise à jour pour "+(member.email||member.user_id));await loadResourceCapacities()}catch(error){resourceMessage(error.message,true)}finally{save.disabled=false}});action.appendChild(save);tr.appendChild(action);body.appendChild(tr);
+      });
+      if(!(data.items||[]).length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Aucun membre dans cette organisation.";tr.appendChild(td);body.appendChild(tr)}
+      resourceMessage((data.items||[]).length+" membre(s) disponibles. La capacité par défaut est de 8 h/jour.");
+    }catch(error){resourceMessage(error.message,true)}
+  }
+  async function loadResourceWorkload(){
+    const orgId=$("resource-org").value;if(!orgId){resourceMessage("Sélectionnez une organisation.",true);return}
+    const start=$("resource-start").value,end=$("resource-end").value;if(!start||!end){resourceMessage("Renseignez les dates de début et de fin.",true);return}
+    try{
+      const data=await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/resource-load/?start_date="+encodeURIComponent(start)+"&end_date="+encodeURIComponent(end));
+      const body=$("resource-load-rows");body.replaceChildren();let totalOver=0;
+      (data.resources||[]).forEach(resource=>resource.days.forEach(day=>{
+        const tr=document.createElement("tr");
+        [resource.email,new Date(day.date).toLocaleDateString("fr-FR"),Number(day.planned_hours).toFixed(2)+" h",Number(day.capacity_hours).toFixed(2)+" h",day.overloaded?"Surcharge":"OK"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});
+        if(day.overloaded){tr.className="resource-overloaded";totalOver++}body.appendChild(tr);
+      }));
+      if(!body.children.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Aucune charge planifiée sur cette période.";tr.appendChild(td);body.appendChild(tr)}
+      const unplanned=$("resource-unplanned");unplanned.textContent=(data.unplanned_tasks||[]).length+" tâche(s) affectée(s) sans estimation ou dates planifiées."+(totalOver?" "+totalOver+" jour(s) en surcharge.":" Aucune surcharge détectée.");
+      unplanned.classList.toggle("error-state",totalOver>0);
+      resourceMessage((data.resources||[]).length+" ressource(s) analysée(s).");
+    }catch(error){resourceMessage(error.message,true)}
+  }
+  $("resource-org").addEventListener("change",loadResourceCapacities);
+  $("resource-load-btn").addEventListener("click",loadResourceWorkload);
+  $("resource-refresh").addEventListener("click",loadResourceCapacities);
+  const today=new Date(),endDefault=new Date(today);endDefault.setDate(today.getDate()+30);
+  $("resource-start").value=today.toISOString().slice(0,10);$("resource-end").value=endDefault.toISOString().slice(0,10);
 
   async function loadOperations(){
     opsMessage("ops-request-message","Chargement du centre des opérations…");
