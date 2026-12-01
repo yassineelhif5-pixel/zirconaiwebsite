@@ -49,6 +49,18 @@ class ClientProjectCommentsView(APIView):
         except Exception:return Response({"detail":"Comment could not be saved."},status=503)
 
 
+
+class ClientProjectDeliverablesView(APIView):
+    permission_classes=[IsAuthenticated]
+    def post(self,request,project_id):
+        try:
+            item=portal.create_client_deliverable(str(request.user.id),request.data.get("organization_id"),project_id,request.data.get("title"),request.data.get("storage_path"),request.data.get("version","1.0"))
+            return Response(item,status=201)
+        except portal.PortalError as exc:return _fail(exc)
+        except Exception:return Response({"detail":"Deliverable metadata could not be saved."},status=503)
+
+
+
 class ClientDeliverableDecisionView(APIView):
     permission_classes=[IsAuthenticated]
     def post(self,request,deliverable_id):
