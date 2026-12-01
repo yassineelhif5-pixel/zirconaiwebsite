@@ -104,3 +104,17 @@ Champs de création : `organization_id`, `project_id`, `title`, `description`, `
 Règles métier : le projet doit appartenir à l'organisation active ; un jalon doit appartenir au projet ; un responsable doit être membre de l'organisation. Les valeurs de statut et priorité sont contrôlées selon les contraintes du schéma Supabase existant. Les endpoints restent réservés aux comptes Pilot.
 
 Limites actuelles : la console Pilot permet la création, le filtrage et le changement de statut. Le Gantt, les sous-tâches, les commentaires, les pièces jointes, le suivi du temps et le portail utilisateur/client restent à développer. Aucune table ni politique RLS Supabase n'a été modifiée dans cette livraison.
+
+## Operations / service desk endpoints
+
+All endpoints below require an authenticated Supabase user that is enabled in `public.platform_pilots`.
+
+- `GET /api/pilot/operations/summary/` — global counts for open/new service requests, open/critical incidents, enabled monitoring resources and maintenance due in 30 days.
+- `GET /api/pilot/service-requests/` — paginated service requests; optional `search`, `status`, `priority`, `request_type`, and `organization_id` filters.
+- `POST /api/pilot/service-requests/` — create a request with `organization_id`, `title`, optional `description`, `request_type` (`incident`, `service_request`, `change`, `problem`) and `priority` (`low`, `medium`, `high`, `critical`). The API generates a reference and initial status.
+- `PATCH /api/pilot/service-requests/{uuid}/` — update status, priority, assignee, title or description.
+- `GET /api/pilot/incidents/` — paginated incidents; optional `search`, `status`, `severity`, and `organization_id`.
+- `PATCH /api/pilot/incidents/{uuid}/` — update severity and/or status. Resolving/closing stamps `resolved_at`; reopening clears it.
+- `GET /api/pilot/maintenance-plans/` — read-only maintenance plan listing with optional organization/status filters.
+
+The Pilot operations center exposes request creation, request status updates, incident triage and maintenance-plan visibility. Incident creation, alert-rule authoring, monitoring-event ingestion, maintenance-plan editing and customer-facing service desk access are separate future work. No schema migration was applied for this module; it uses the existing Supabase tables.
