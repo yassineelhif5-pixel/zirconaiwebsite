@@ -117,7 +117,16 @@ def add_project_comment(user_id, organization_id, project_id, body):
                        VALUES(%s,%s,%s,%s,'client') RETURNING id,author_id,body,created_at""",
                     [org["id"],detail["project"]["id"],user_id,body])
         row=cur.fetchone()
-    return dict(zip(("id","author_id","body","created_at"),row))
+    result=dict(zip(("id","author_id","body","created_at"),row))
+    try:
+        from .notifications import notify_organization_roles
+        notify_organization_roles(org["id"],{"owner","admin","project_manager","client_admin"},
+            exclude_user_id=user_id,event_type="project_comment",
+            title="Nouveau commentaire sur "+detail["project"]["name"],
+            body=body[:300],resource_type="project",resource_id=detail["project"]["id"])
+    except Exception:
+        pass
+    return result
 
 
 def create_client_request(user_id, organization_id, title, description="", priority="medium"):
@@ -134,7 +143,16 @@ def create_client_request(user_id, organization_id, title, description="", prior
           RETURNING id,reference,title,priority,status,created_at""",
           [org["id"],user_id,reference,title,str(description or "")[:5000] or None,priority])
         row=cur.fetchone()
-    return dict(zip(("id","reference","title","priority","status","created_at"),row))
+    result=dict(zip(("id","reference","title","priority","status","created_at"),row))
+    try:
+        from .notifications import notify_organization_roles
+        notify_organization_roles(org["id"],{"owner","admin","support","client_admin"},
+            exclude_user_id=user_id,event_type="service_request_created",
+            title="Nouvelle demande "+reference,body=title,
+            resource_type="service_request",resource_id=result["id"])
+    except Exception:
+        pass
+    return result
 
 
 
@@ -163,7 +181,16 @@ def create_client_deliverable(user_id, organization_id, project_id, title, stora
                        RETURNING id,title,deliverable_type,status,storage_path,version,created_at""",
                     [org["id"],pid,title,path,version])
         row=cur.fetchone()
-    return dict(zip(("id","title","type","status","storage_path","version","created_at"),row))
+    result=dict(zip(("id","title","type","status","storage_path","version","created_at"),row))
+    try:
+        from .notifications import notify_organization_roles
+        notify_organization_roles(org["id"],{"owner","admin","project_manager","client_admin"},
+            exclude_user_id=user_id,event_type="deliverable_submitted",
+            title="Livrable à examiner : "+title,body="Un nouveau livrable a été soumis pour revue.",
+            resource_type="project",resource_id=pid)
+    except Exception:
+        pass
+    return result
 
 
 
