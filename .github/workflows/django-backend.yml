@@ -34,3 +34,5 @@ jobs:
           DJANGO_SECRET_KEY: ci-only-not-a-production-secret
           DJANGO_DEBUG: "true"
         run: python manage.py test authentication pilot health
+      - name: Validate Pilot JavaScript syntax
+        run: node --check ../pilot/pilot.js
