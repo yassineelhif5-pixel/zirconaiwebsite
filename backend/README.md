@@ -205,3 +205,7 @@ The Gantt workspace can calculate a project critical path using the task duratio
 ### Organization business calendars
 
 Each organization can define an IANA timezone, working weekdays (ISO 1–7) and dated holidays. Pilot APIs and the Gantt calendar panel manage these settings. Critical-path calculations now use the organization's working days and holiday exclusions; organizations without a saved calendar use Monday–Friday and no additional holidays. Calendar reads are RLS-scoped to active organization members and browser clients have SELECT-only grants.
+
+## Resource capacity and workload
+
+The resource planning increment adds per-member daily capacity settings (default 8 hours/day) and an organization-level workload API. Workload is calculated from assigned tasks with planned start/end dates and estimated hours, distributed evenly across the task's working days using the organization's business calendar and holidays. Days exceeding a member's configured capacity are flagged. Assigned tasks missing planned dates or estimates are reported separately. Pilot-only APIs manage capacity and return workload for a maximum 367-calendar-day window; authenticated organization members have SELECT-only RLS access to capacity rows.
