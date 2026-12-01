@@ -322,6 +322,7 @@
   document.querySelectorAll(".nav-item:not(:disabled)").forEach((button) => {
     button.addEventListener("click", () => {
       const section = button.dataset.section;
+      if (section === "licensing") document.querySelector(".page-heading h1").textContent = "Licences & abonnements";
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
