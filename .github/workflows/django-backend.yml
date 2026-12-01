@@ -38,3 +38,4 @@ jobs:
         run: |
           node --check ../pilot/pilot.js
           node --check ../client/client.js
+          node --check ../client/accept-invite.js
