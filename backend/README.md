@@ -118,3 +118,12 @@ All endpoints below require an authenticated Supabase user that is enabled in `p
 - `GET /api/pilot/maintenance-plans/` — read-only maintenance plan listing with optional organization/status filters.
 
 The Pilot operations center exposes request creation, request status updates, incident triage and maintenance-plan visibility. Incident creation, alert-rule authoring, monitoring-event ingestion, maintenance-plan editing and customer-facing service desk access are separate future work. No schema migration was applied for this module; it uses the existing Supabase tables.
+
+
+## Project Planning — jalons
+
+- `GET /api/pilot/milestones/` — liste paginée avec filtres `organization_id`, `project_id`, `status` et `search`.
+- `POST /api/pilot/milestones/` — création d'un jalon lié à un projet.
+- `PATCH /api/pilot/milestones/{milestone_id}/` — mise à jour du nom, de la description, de la date cible ou du statut.
+
+Statuts disponibles : `planned`, `in_progress`, `completed`, `blocked`, `cancelled`. La console affiche le nombre de tâches rattachées au jalon et le nombre de tâches terminées. Les opérations sont réservées aux comptes Pilot. La table Supabase `project_milestones` existante est réutilisée sans migration.
