@@ -1,5 +1,5 @@
 from collections import defaultdict, deque
-from datetime import timedelta
+from datetime import date, timedelta
 from django.db import connection
 from django.utils import timezone
 
@@ -17,11 +17,11 @@ def calculate_critical_path(tasks, dependencies, base_date=None):
         tid=str(task["id"])
         start=task.get("planned_start_at")
         end=task.get("planned_end_at")
-        if isinstance(start,str):start=timezone.datetime.fromisoformat(start).date()
-        if isinstance(end,str):end=timezone.datetime.fromisoformat(end).date()
+        if isinstance(start,str):start=date.fromisoformat(start)
+        if isinstance(end,str):end=date.fromisoformat(end)
         estimate=task.get("estimated_hours")
         if start and end:duration=max(1,(end-start).days+1)
-        elif estimate is not None:duration=max(1,int((float(estimate)+7.999)//8))
+        elif estimate is not None:duration=max(1,(__import__("math").ceil(float(estimate)/8)))
         else:duration=1
         floor=start or (end-timedelta(days=duration-1) if end else base_date)
         nodes[tid]={"id":tid,"title":task["title"],"duration_days":duration,"planned_start":start,"planned_end":end,"base_start":floor}
