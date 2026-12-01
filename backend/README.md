@@ -177,3 +177,5 @@ The SQL migration is versioned under `backend/supabase/migrations/20261201_clien
 ### Current boundaries
 
 The portal currently provides project overview, tasks, milestones, decision log, client-visible comments, deliverable review decisions and service requests. Actual file download/upload, invitation emails, in-app notifications, and end-to-end browser testing against a deployed API remain separate integration steps. Victor's UI/API is implemented, but live model responses remain disabled until the private HIF endpoint and server-side key are configured. Do not deploy the client portal publicly until the Django database role, RLS bypass behavior, tenant isolation, CORS/CSP, and storage policies have been verified in a staging environment.
+
+Security follow-up: the existing task-dependency trigger now has a fixed `search_path` via `20261201_harden_dependency_trigger_search_path.sql`. The Supabase security check no longer reports that function. One project-level warning remains: leaked-password protection is disabled in Supabase Auth; enable it in the Auth password-security settings before opening customer registration.
