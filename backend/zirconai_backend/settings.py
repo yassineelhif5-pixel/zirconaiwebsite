@@ -24,7 +24,7 @@ SUPABASE_JWT_ISSUER = env(
     "SUPABASE_JWT_ISSUER",
     default=f"{SUPABASE_URL}/auth/v1",
 )
-SUPABASE_JWT_AUDIENCE = env("SUPABASE_JWT_AUDIENCE", default="authenticated")
+SUPABASE_JWT_AUDIENCE = env("SUPABASE_JWT_AUDIENCE", default="authenticated")\n\n# Victor uses an OpenAI-compatible router endpoint; credentials stay server-side.\nVICTOR_API_URL = env("VICTOR_API_URL", default="")\nVICTOR_API_KEY = env("VICTOR_API_KEY", default="")\nVICTOR_MODEL = env("VICTOR_MODEL", default="")
 
 # Explicit allow-list only. Do not use wildcard origins with bearer-token APIs.
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
