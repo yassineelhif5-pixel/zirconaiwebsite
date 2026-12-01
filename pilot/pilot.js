@@ -333,6 +333,7 @@
       $("section-operations").hidden = section !== "operations";
       $("section-licensing").hidden = section !== "licensing";
       $("section-time-tracking").hidden = section !== "time-tracking";
+      $("gantt-calendar-panel").hidden = section !== "gantt";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
