@@ -343,7 +343,7 @@
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
       if (section === "tasks") loadTasks();
-      if (section === "gantt") loadGantt();
+      if (section === "gantt") { loadGantt(); loadCalendarOrganizations(); }
       if (section === "milestones") loadMilestones();
       if (section === "operations") loadOperations();
       if (section === "licensing") loadLicensing();
@@ -434,6 +434,38 @@
   function ganttDate(value){const d=new Date(value);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));}
   function ganttFormatDay(value){return value.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});}
   let criticalTaskIds=new Set();
+  function calendarMessage(message,error=false){const node=$("calendar-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadCalendarOrganizations(){
+    const data=await api("/pilot/organizations/?page_size=100&status=active"),select=$("calendar-org"),selected=select.value;
+    select.replaceChildren();const blank=document.createElement("option");blank.value="";blank.textContent="Choisir une organisation…";select.appendChild(blank);
+    (data.items||[]).forEach(org=>{const op=document.createElement("option");op.value=org.id;op.textContent=org.name+" · "+org.slug;select.appendChild(op)});
+    if(selected)select.value=selected;
+    if(select.value)await loadOrganizationCalendar();
+  }
+  async function loadOrganizationCalendar(){
+    const orgId=$("calendar-org").value;if(!orgId)return;
+    try{
+      const data=await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/calendar/"),cal=data.calendar;
+      $("calendar-name").value=cal.name;$("calendar-timezone").value=cal.timezone;
+      document.querySelectorAll(".calendar-workday").forEach(box=>box.checked=(cal.workdays||[]).includes(Number(box.value)));
+      const body=$("calendar-holidays");body.replaceChildren();
+      (data.holidays||[]).forEach(holiday=>{const tr=document.createElement("tr"),day=document.createElement("td"),name=document.createElement("td"),action=document.createElement("td");day.textContent=new Date(holiday.holiday_date).toLocaleDateString("fr-FR");name.textContent=holiday.name;const del=document.createElement("button");del.className="refresh-btn danger-btn";del.textContent="Supprimer";del.addEventListener("click",async()=>{if(!confirm("Supprimer ce jour férié ?"))return;try{await api("/pilot/calendar-holidays/"+encodeURIComponent(holiday.id)+"/",{method:"DELETE"});await loadOrganizationCalendar()}catch(error){calendarMessage(error.message,true)}});action.appendChild(del);tr.append(day,name,action);body.appendChild(tr)});
+      if(!(data.holidays||[]).length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="Aucun jour férié défini.";tr.appendChild(td);body.appendChild(tr)}
+      calendarMessage("Calendrier chargé · "+(data.holidays||[]).length+" jour(s) férié(s).");
+    }catch(error){calendarMessage(error.message,true)}
+  }
+  $("calendar-org").addEventListener("change",loadOrganizationCalendar);
+  $("calendar-save").addEventListener("click",async()=>{
+    const orgId=$("calendar-org").value;if(!orgId){calendarMessage("Sélectionnez une organisation.",true);return}
+    const workdays=Array.from(document.querySelectorAll(".calendar-workday:checked")).map(box=>Number(box.value));
+    try{await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/calendar/",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("calendar-name").value,timezone:$("calendar-timezone").value,workdays})});calendarMessage("Calendrier enregistré. Le calcul du chemin critique utilisera ces paramètres.");}
+    catch(error){calendarMessage(error.message,true)}
+  });
+  $("calendar-holiday-form").addEventListener("submit",async event=>{
+    event.preventDefault();const orgId=$("calendar-org").value;if(!orgId){calendarMessage("Sélectionnez une organisation.",true);return}
+    try{await api("/pilot/organizations/"+encodeURIComponent(orgId)+"/calendar/holidays/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({holiday_date:$("calendar-holiday-date").value,name:$("calendar-holiday-name").value})});$("calendar-holiday-name").value="";await loadOrganizationCalendar();}
+    catch(error){calendarMessage(error.message,true)}
+  });
   async function loadGantt(){
     ganttMessage("Chargement des tâches pour le planning…");
     try{
