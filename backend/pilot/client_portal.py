@@ -154,6 +154,9 @@ def create_client_deliverable(user_id, organization_id, project_id, title, stora
         cur.execute("SELECT 1 FROM public.projects WHERE id=%s AND organization_id=%s",[pid,org["id"]])
         if not cur.fetchone():
             raise PortalError("Project not found.")
+        cur.execute("SELECT 1 FROM storage.objects WHERE bucket_id='client-deliverables' AND name=%s",[path])
+        if not cur.fetchone():
+            raise PortalError("Le fichier n'a pas été trouvé dans le stockage sécurisé.")
         cur.execute("""INSERT INTO public.project_deliverables
                        (organization_id,project_id,title,deliverable_type,status,storage_path,version)
                        VALUES(%s,%s,%s,'document','draft',%s,%s)
