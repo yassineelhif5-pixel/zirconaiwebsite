@@ -93,9 +93,9 @@ def project_detail(user_id, organization_id, project_id):
         cur.execute("""SELECT id,name,description,due_date,status FROM public.project_milestones
                        WHERE project_id=%s ORDER BY due_date NULLS LAST""",[pid])
         milestones=[dict(zip(("id","name","description","due_date","status"),r)) for r in cur.fetchall()]
-        cur.execute("""SELECT id,title,deliverable_type,status,version,storage_path,created_at,approved_at
+        cur.execute("""SELECT id,title,deliverable_type,status,version,created_at,approved_at
                        FROM public.project_deliverables WHERE project_id=%s ORDER BY created_at DESC""",[pid])
-        deliverables=[dict(zip(("id","title","type","status","version","storage_path","created_at","approved_at"),r)) for r in cur.fetchall()]
+        deliverables=[dict(zip(("id","title","type","status","version","created_at","approved_at"),r)) for r in cur.fetchall()]
         cur.execute("""SELECT id,author_id,body,created_at FROM public.project_comments
                        WHERE project_id=%s AND organization_id=%s AND visibility='client'
                        ORDER BY created_at DESC LIMIT 100""",[pid,org["id"]])
@@ -145,10 +145,11 @@ def decide_deliverable(user_id, organization_id, deliverable_id, decision):
     with transaction.atomic():
         with connection.cursor() as cur:
             cur.execute("""UPDATE public.project_deliverables SET status=%s,
-                           approved_by=%s,approved_at=CASE WHEN %s='approved' THEN NOW() ELSE NULL END
-                           WHERE id=%s AND organization_id=%s
+                           approved_by=CASE WHEN %s='approved' THEN %s ELSE NULL END,
+                           approved_at=CASE WHEN %s='approved' THEN NOW() ELSE NULL END
+                           WHERE id=%s AND organization_id=%s AND status='in_review'
                            RETURNING id,title,status,approved_at""",
-                        [decision,user_id,decision,_uuid(deliverable_id,"deliverable_id"),org["id"]])
+                        [decision,decision,user_id,decision,_uuid(deliverable_id,"deliverable_id"),org["id"]])
             row=cur.fetchone()
     if not row: raise PortalError("Deliverable not found.")
     return dict(zip(("id","title","status","approved_at"),row))
