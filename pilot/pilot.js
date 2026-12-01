@@ -323,6 +323,7 @@
     button.addEventListener("click", () => {
       const section = button.dataset.section;
       if (section === "licensing") document.querySelector(".page-heading h1").textContent = "Licences & abonnements";
+      if (section === "time-tracking") document.querySelector(".page-heading h1").textContent = "Temps & budgets";
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
@@ -331,6 +332,7 @@
       $("section-milestones").hidden = section !== "milestones";
       $("section-operations").hidden = section !== "operations";
       $("section-licensing").hidden = section !== "licensing";
+      $("section-time-tracking").hidden = section !== "time-tracking";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
@@ -345,6 +347,7 @@
       if (section === "milestones") loadMilestones();
       if (section === "operations") loadOperations();
       if (section === "licensing") loadLicensing();
+      if (section === "time-tracking") loadTimeTracking();
     });
   });
 
@@ -707,6 +710,63 @@
   $("license-refresh").addEventListener("click",loadLicensing);
   $("license-search-btn").addEventListener("click",loadLicensing);
   $("license-status-filter").addEventListener("change",loadLicensing);
+
+  let timeProjects=[];
+  function timeMessage(message,error=false){const node=$("time-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  function money(value){return value==null?"—":Number(value).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});}
+  async function loadTimeTracking(){
+    timeMessage("Chargement des projets…");
+    try{
+      const data=await api("/pilot/projects/?page_size=100");
+      timeProjects=data.items||[];
+      const select=$("time-project"),previous=select.value;select.replaceChildren();
+      const empty=document.createElement("option");empty.value="";empty.textContent="Sélectionner un projet…";select.appendChild(empty);
+      timeProjects.forEach(project=>{const op=document.createElement("option");op.value=project.id;op.textContent=project.code+" · "+project.name+" ("+project.organization_name+")";select.appendChild(op)});
+      if(previous)select.value=previous;
+      if(select.value)await loadSelectedProjectTime();else timeMessage(timeProjects.length+" projet(s) disponibles. Sélectionnez un projet.");
+    }catch(error){timeMessage(error.message,true)}
+  }
+  async function loadSelectedProjectTime(){
+    const projectId=$("time-project").value;if(!projectId){timeMessage("Sélectionnez un projet.");return}
+    timeMessage("Chargement des temps et du budget…");
+    try{
+      const [entries,financials]=await Promise.all([
+        api("/pilot/projects/"+encodeURIComponent(projectId)+"/time-entries/"),
+        api("/pilot/projects/"+encodeURIComponent(projectId)+"/financials/")
+      ]);
+      const rows=$("time-entry-rows");rows.replaceChildren();
+      (entries.items||[]).forEach(entry=>{
+        const tr=document.createElement("tr");
+        [new Date(entry.entry_date).toLocaleDateString("fr-FR"),entry.email||entry.user_id,entry.task_id||"Projet",Number(entry.hours).toFixed(2),entry.billable?"Oui":"Non",entry.hourly_rate==null?"—":money(entry.hourly_rate),entry.cost_amount==null?"Non chiffré":money(entry.cost_amount)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td)});
+        const action=document.createElement("td"),remove=document.createElement("button");remove.className="refresh-btn danger-btn";remove.textContent="Supprimer";remove.addEventListener("click",async()=>{if(!confirm("Supprimer cette saisie de temps ?"))return;try{await api("/pilot/time-entries/"+encodeURIComponent(entry.id)+"/",{method:"DELETE"});await loadSelectedProjectTime()}catch(error){timeMessage(error.message,true)}});action.appendChild(remove);tr.appendChild(action);rows.appendChild(tr);
+      });
+      if(!(entries.items||[]).length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;td.textContent="Aucune saisie de temps pour ce projet.";tr.appendChild(td);rows.appendChild(tr)}
+      const actual=financials.actuals||{},budget=financials.budget||{};
+      $("time-total-hours").textContent=Number(actual.tracked_hours||0).toLocaleString("fr-FR")+" h";
+      $("time-billable-hours").textContent=Number(actual.billable_hours||0).toLocaleString("fr-FR")+" h";
+      $("time-cost").textContent=actual.cost_complete?money(actual.cost_amount):"Incomplet";
+      $("time-budget-remaining").textContent=financials.budget_remaining==null?"—":money(financials.budget_remaining);
+      $("time-budget-percent").textContent=financials.budget_consumption_percent==null?(budget.planned_amount==null?"Budget non défini":Number(actual.unpriced_hours||0)+" h sans taux"):financials.budget_consumption_percent+" % consommé";
+      $("project-budget-amount").value=budget.planned_amount??"";
+      $("project-budget-notes").value=budget.notes||"";
+      timeMessage((entries.items||[]).length+" saisie(s) · "+Number(actual.unpriced_hours||0)+" h sans taux horaire.");
+    }catch(error){timeMessage(error.message,true)}
+  }
+  $("time-project").addEventListener("change",loadSelectedProjectTime);
+  $("time-refresh").addEventListener("click",loadSelectedProjectTime);
+  $("time-entry-date").value=new Date().toISOString().slice(0,10);
+  $("time-entry-form").addEventListener("submit",async event=>{
+    event.preventDefault();const project=timeProjects.find(p=>p.id===$("time-project").value);if(!project){timeMessage("Sélectionnez un projet.",true);return}
+    const button=$("time-entry-form").querySelector("button");button.disabled=true;
+    try{await api("/pilot/projects/"+encodeURIComponent(project.id)+"/time-entries/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:project.organization_id,user_id:$("time-user-id").value.trim(),task_id:$("time-task-id").value.trim()||null,entry_date:$("time-entry-date").value,hours:$("time-hours").value,description:$("time-description").value,billable:$("time-billable").checked,hourly_rate:$("time-hourly-rate").value||null})});$("time-hours").value="";$("time-description").value="";timeMessage("Temps enregistré.");await loadSelectedProjectTime()}
+    catch(error){timeMessage(error.message,true)}finally{button.disabled=false}
+  });
+  $("project-budget-form").addEventListener("submit",async event=>{
+    event.preventDefault();const projectId=$("time-project").value;if(!projectId){$("budget-message").textContent="Sélectionnez un projet.";return}
+    const button=$("project-budget-form").querySelector("button");button.disabled=true;
+    try{await api("/pilot/projects/"+encodeURIComponent(projectId)+"/financials/",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({planned_amount:$("project-budget-amount").value,notes:$("project-budget-notes").value})});$("budget-message").textContent="Budget enregistré.";await loadSelectedProjectTime()}
+    catch(error){$("budget-message").textContent=error.message;$("budget-message").classList.add("error-state")}finally{button.disabled=false}
+  });
 
   async function loadOperations(){
     opsMessage("ops-request-message","Chargement du centre des opérations…");
