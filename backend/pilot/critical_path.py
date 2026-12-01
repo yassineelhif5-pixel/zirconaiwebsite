@@ -57,7 +57,7 @@ def calculate_critical_path(tasks, dependencies, base_date=None, workdays=None, 
     if not tasks:
         return {"project_finish":None,"critical_task_ids":[],"tasks":[]}
     base_date=base_date or timezone.localdate()
-    workdays=set(workdays or (1,2,3,4,5))
+    workdays=set((1,2,3,4,5) if workdays is None else workdays)
     holidays=set(holidays or ())
     if not workdays or any(day not in range(1,8) for day in workdays):
         raise CriticalPathError("The business calendar must contain ISO weekdays 1 to 7.")
