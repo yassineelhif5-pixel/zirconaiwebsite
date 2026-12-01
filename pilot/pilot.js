@@ -325,6 +325,7 @@
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
       $("section-tasks").hidden = section !== "tasks";
+      $("section-gantt").hidden = section !== "gantt";
       $("section-milestones").hidden = section !== "milestones";
       $("section-operations").hidden = section !== "operations";
       $("overview-heading").hidden = section !== "overview";
@@ -332,11 +333,12 @@
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble")))));
+      document.querySelector(".page-heading h1").textContent = section === "gantt" ? "Planning Gantt" : (section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))))));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
       if (section === "tasks") loadTasks();
+      if (section === "gantt") loadGantt();
       if (section === "milestones") loadMilestones();
       if (section === "operations") loadOperations();
     });
@@ -416,6 +418,50 @@
     catch(error){$("task-error").textContent=error.message;}finally{button.disabled=false;}
   });
 
+
+
+  const ganttStatusLabels={todo:"À faire",in_progress:"En cours",blocked:"Bloquée",done:"Terminée",cancelled:"Annulée"};
+  function ganttMessage(message,error=false){const node=$("gantt-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  function ganttDate(value){const d=new Date(value);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));}
+  function ganttFormatDay(value){return value.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});}
+  async function loadGantt(){
+    ganttMessage("Chargement des tâches pour le planning…");
+    try{
+      const params=new URLSearchParams({page:"1",page_size:"100",search:$("gantt-search").value.trim(),status:$("gantt-status-filter").value});
+      if($("gantt-project-filter").value.trim())params.set("project_id",$("gantt-project-filter").value.trim());
+      const result=await api("/pilot/tasks/?"+params.toString()),tasks=result.items||[],chart=$("gantt-chart");chart.replaceChildren();
+      if(!tasks.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucune tâche ne correspond aux filtres.";chart.appendChild(empty);ganttMessage("0 tâche affichée.");return;}
+      const dated=tasks.filter(t=>t.created_at&&t.due_at);
+      if(!dated.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucune tâche ne possède à la fois une date de création et une échéance. Ajoutez des échéances pour afficher les barres.";chart.appendChild(empty);ganttMessage(tasks.length+" tâche(s), aucune période exploitable.");return;}
+      const min=Math.min(...dated.map(t=>ganttDate(t.created_at).getTime()));
+      let max=Math.max(...dated.map(t=>ganttDate(t.due_at).getTime()));
+      if(max<=min)max=min+86400000;
+      const span=max-min;
+      const scale=document.createElement("div");scale.className="gantt-scale";
+      const label=document.createElement("div");label.className="gantt-scale-label";label.textContent="TÂCHE / PROJET";scale.appendChild(label);
+      const ticks=document.createElement("div");ticks.className="gantt-ticks";
+      for(let i=0;i<6;i++){const tick=document.createElement("span");tick.textContent=ganttFormatDay(new Date(min+span*i/5));ticks.appendChild(tick);}
+      scale.appendChild(ticks);chart.appendChild(scale);
+      tasks.forEach(task=>{
+        const row=document.createElement("div");row.className="gantt-row";
+        const info=document.createElement("div");info.className="gantt-task-info";
+        const title=document.createElement("strong");title.textContent=task.title;info.appendChild(title);
+        const project=document.createElement("small");project.textContent=task.project_name||task.project_id;info.appendChild(project);
+        const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+(task.due_at?("Échéance "+ganttFormatDay(ganttDate(task.due_at))):"Sans échéance");info.appendChild(meta);
+        row.appendChild(info);
+        const track=document.createElement("div");track.className="gantt-track";
+        if(task.created_at&&task.due_at){
+          const start=ganttDate(task.created_at).getTime(),end=Math.max(ganttDate(task.due_at).getTime(),start+86400000);
+          const left=Math.max(0,Math.min(100,(start-min)/span*100)),right=Math.max(left+1,Math.min(100,(end-min)/span*100));
+          const bar=document.createElement("div");bar.className="gantt-bar "+(task.status||"todo");bar.style.left=left+"%";bar.style.width=Math.max(1,right-left)+"%";bar.title=task.title+" · "+ganttFormatDay(new Date(start))+" → "+ganttFormatDay(new Date(end));track.appendChild(bar);
+        }else{const missing=document.createElement("span");missing.className="gantt-unplanned";missing.textContent="Échéance à définir";track.appendChild(missing);}
+        row.appendChild(track);chart.appendChild(row);
+      });
+      ganttMessage(tasks.length+" tâche(s) affichée(s)"+(result.total>tasks.length?" — affichage limité aux 100 premières tâches":"")+".");
+    }catch(error){ganttMessage(error.message,true);}
+  }
+  $("gantt-refresh").addEventListener("click",loadGantt);
+  $("gantt-filter-btn").addEventListener("click",loadGantt);
 
   const milestoneStatusLabels = {planned:"Planifié",in_progress:"En cours",completed:"Terminé",blocked:"Bloqué",cancelled:"Annulé"};
   function milestoneMessage(message,error=false){const node=$("milestone-message");node.textContent=message;node.classList.toggle("error-state",error);}
