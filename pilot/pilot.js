@@ -326,6 +326,8 @@
       $("section-projects").hidden = section !== "projects";
       $("section-tasks").hidden = section !== "tasks";
       $("section-operations").hidden = section !== "operations";
+      $("overview-heading").hidden = section !== "overview";
+      $("status-banner").hidden = section !== "overview";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
