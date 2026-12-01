@@ -325,13 +325,16 @@
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
       $("section-tasks").hidden = section !== "tasks";
+      $("section-operations").hidden = section !== "operations";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : "Vue d'ensemble")));
+      document.querySelector(".lower-grid").hidden = section !== "overview";
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
       if (section === "tasks") loadTasks();
+      if (section === "operations") loadOperations();
     });
   });
 
@@ -494,6 +497,91 @@
     const payload={organization_id:$("crm-o-org").value.trim(),name:$("crm-o-name").value.trim(),contact_id:$("crm-o-contact").value.trim()||null,stage:$("crm-o-stage").value,amount:$("crm-o-amount").value||null,expected_close_date:$("crm-o-date").value||null};
     try{await api("/pilot/crm/opportunities/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("crm-opportunity-dialog").close();$("crm-opportunity-form").reset();await loadCRMSummary();$("crm-opportunities-tab").click();crmMessage("crm-opportunity-message","Opportunité créée.");}
     catch(error){$("crm-opportunity-error").textContent=error.message;}finally{button.disabled=false;}
+  });
+
+
+  const requestStatuses = ["new","assigned","in_progress","waiting","resolved","closed"];
+  const incidentStatuses = ["open","investigating","mitigating","resolved","closed"];
+  const statusLabels = {new:"Nouveau",assigned:"Affecté",in_progress:"En cours",waiting:"En attente",resolved:"Résolu",closed:"Clos",open:"Ouvert",investigating:"Investigation",mitigating:"Mitigation"};
+  function opsMessage(id,message,error=false){const node=$(id);node.textContent=message;node.classList.toggle("error-state",error);}
+  function addCell(row,value,cls=""){const td=document.createElement("td");td.textContent=value==null?"—":String(value);if(cls)td.className=cls;row.appendChild(td);return td;}
+  function addStatusSelect(row,values,current,onChange){const td=document.createElement("td"),select=document.createElement("select");select.className="ops-status-select";values.forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=statusLabels[value]||value;option.selected=value===current;select.appendChild(option);});select.addEventListener("change",()=>onChange(select.value,select));td.appendChild(select);row.appendChild(td);}
+  async function loadOperationsSummary(){
+    const data=await api("/pilot/operations/summary/");
+    for(const [key,id] of Object.entries({open_requests:"ops-open-requests",new_requests:"ops-new-requests",open_incidents:"ops-open-incidents",critical_incidents:"ops-critical-incidents",monitored_resources:"ops-monitored-resources",maintenance_due:"ops-maintenance-due"}))$(id).textContent=Number(data[key]||0).toLocaleString("fr-FR");
+  }
+  async function loadServiceRequests(){
+    opsMessage("ops-request-message","Chargement des demandes…");
+    const q=new URLSearchParams({search:$("ops-request-search").value.trim(),status:$("ops-request-status").value,priority:$("ops-request-priority").value});
+    try{
+      const data=await api("/pilot/service-requests/?"+q.toString()),body=$("ops-request-rows");body.replaceChildren();
+      (data.items||[]).forEach(item=>{
+        const row=document.createElement("tr");addCell(row,item.reference,"org-slug");addCell(row,item.organization_name);addCell(row,item.title,"org-name-cell");addCell(row,item.request_type);addCell(row,item.priority);
+        addStatusSelect(row,requestStatuses,item.status,async value=>{try{await api("/pilot/service-requests/"+item.id+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:value})});opsMessage("ops-request-message","Statut de la demande mis à jour.");await loadOperationsSummary();}catch(error){opsMessage("ops-request-message",error.message,true);await loadServiceRequests();}});
+        addCell(row,item.created_at?new Date(item.created_at).toLocaleDateString("fr-FR"):"—");body.appendChild(row);
+      });
+      if(!data.items||!data.items.length){const row=document.createElement("tr");addCell(row,"Aucune demande trouvée.","empty-cell");row.firstChild.colSpan=7;body.appendChild(row);}
+      opsMessage("ops-request-message",(data.total||0)+" demande(s) trouvée(s).");
+    }catch(error){opsMessage("ops-request-message",error.message,true);}
+  }
+  async function loadIncidents(){
+    opsMessage("ops-incident-message","Chargement des incidents…");
+    const q=new URLSearchParams({search:$("ops-incident-search").value.trim(),status:$("ops-incident-status").value,severity:$("ops-incident-severity").value});
+    try{
+      const data=await api("/pilot/incidents/?"+q.toString()),body=$("ops-incident-rows");body.replaceChildren();
+      (data.items||[]).forEach(item=>{
+        const row=document.createElement("tr");addCell(row,item.title,"org-name-cell");addCell(row,item.organization_name);addCell(row,item.severity);
+        addStatusSelect(row,incidentStatuses,item.status,async value=>{try{await api("/pilot/incidents/"+item.id+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:value})});opsMessage("ops-incident-message","Incident mis à jour.");await loadOperationsSummary();}catch(error){opsMessage("ops-incident-message",error.message,true);await loadIncidents();}});
+        addCell(row,item.detected_at?new Date(item.detected_at).toLocaleString("fr-FR"):"—");body.appendChild(row);
+      });
+      if(!data.items||!data.items.length){const row=document.createElement("tr");addCell(row,"Aucun incident trouvé.","empty-cell");row.firstChild.colSpan=5;body.appendChild(row);}
+      opsMessage("ops-incident-message",(data.total||0)+" incident(s) trouvé(s).");
+    }catch(error){opsMessage("ops-incident-message",error.message,true);}
+  }
+  async function loadMaintenancePlans(){
+    opsMessage("ops-maintenance-message","Chargement des plans de maintenance…");
+    try{
+      const q=new URLSearchParams({status:$("ops-maintenance-status").value});
+      const data=await api("/pilot/maintenance-plans/?"+q.toString()),body=$("ops-maintenance-rows");body.replaceChildren();
+      (data.items||[]).forEach(item=>{const row=document.createElement("tr");addCell(row,item.title,"org-name-cell");addCell(row,item.organization_name);addCell(row,item.maintenance_type);addCell(row,item.cadence);addCell(row,item.next_due_at?new Date(item.next_due_at).toLocaleDateString("fr-FR"):"Non planifiée");addCell(row,item.status);body.appendChild(row);});
+      if(!data.items||!data.items.length){const row=document.createElement("tr");addCell(row,"Aucun plan de maintenance.","empty-cell");row.firstChild.colSpan=6;body.appendChild(row);}
+      opsMessage("ops-maintenance-message",(data.total||0)+" plan(s) de maintenance.");
+    }catch(error){opsMessage("ops-maintenance-message",error.message,true);}
+  }
+  async function loadOperations(){
+    opsMessage("ops-request-message","Chargement du centre des opérations…");
+    try{await loadOperationsSummary();await loadServiceRequests();}
+    catch(error){opsMessage("ops-request-message",error.message,true);}
+  }
+  async function populateOperationOrganizations(){
+    const select=$("ops-request-org");if(select.options.length>1)return;
+    const data=await api("/pilot/organizations/?page_size=100");
+    (data.items||[]).forEach(org=>{const option=document.createElement("option");option.value=org.id;option.textContent=org.name+" · "+org.slug;select.appendChild(option);});
+  }
+  document.querySelectorAll(".ops-tab").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".ops-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
+    const tab=button.dataset.opsTab;
+    $("ops-requests-panel").hidden=tab!=="requests";$("ops-incidents-panel").hidden=tab!=="incidents";$("ops-maintenance-panel").hidden=tab!=="maintenance";
+    if(tab==="requests")loadServiceRequests();if(tab==="incidents")loadIncidents();if(tab==="maintenance")loadMaintenancePlans();
+  }));
+  $("ops-refresh").addEventListener("click",()=>{loadOperationsSummary().catch(()=>{});const active=document.querySelector(".ops-tab.active")?.dataset.opsTab;if(active==="incidents")loadIncidents();else if(active==="maintenance")loadMaintenancePlans();else loadServiceRequests();});
+  $("ops-request-search-btn").addEventListener("click",loadServiceRequests);
+  $("ops-incident-search-btn").addEventListener("click",loadIncidents);
+  $("ops-maintenance-search-btn").addEventListener("click",loadMaintenancePlans);
+  $("ops-request-close").addEventListener("click",()=>$("ops-request-dialog").close());
+  $("ops-request-cancel").addEventListener("click",()=>$("ops-request-dialog").close());
+  $("operation-new-request").addEventListener("click",async()=>{
+    $("ops-request-error").textContent="";
+    try{await populateOperationOrganizations();$("ops-request-dialog").showModal();}
+    catch(error){opsMessage("ops-request-message",error.message,true);}
+  });
+  $("ops-request-form").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("ops-request-form").querySelector('button[type="submit"]');button.disabled=true;$("ops-request-error").textContent="";
+    const payload={organization_id:$("ops-request-org").value,title:$("ops-request-title").value.trim(),request_type:$("ops-request-type").value,priority:$("ops-request-priority-form").value,description:$("ops-request-description").value.trim()};
+    if(session?.user?.id)payload.requester_id=session.user.id;
+    try{const created=await api("/pilot/service-requests/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("ops-request-dialog").close();$("ops-request-form").reset();await loadOperationsSummary();await loadServiceRequests();opsMessage("ops-request-message","Demande "+created.reference+" créée.");}
+    catch(error){$("ops-request-error").textContent=error.message;}
+    finally{button.disabled=false;}
   });
 
   async function init() {
