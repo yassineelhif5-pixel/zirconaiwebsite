@@ -136,3 +136,17 @@ La console Pilot propose une vue chronologique à partir de `GET /api/pilot/task
 **Limite de données importante :** le schéma Supabase actuel de `project_tasks` ne contient pas de champ `start_at` ou `end_at`, uniquement `created_at` et `due_at`. Dans cette première vue, `created_at` sert uniquement de repère visuel provisoire et ne doit pas être interprété comme un début planifié. Les tâches sans échéance sont signalées sans barre. La vue est limitée aux 100 premières tâches retournées.
 
 Pour un Gantt de production, prévoir une évolution de schéma validée : dates planifiées de début/fin, durée, dépendances entre tâches, jalons, calendrier ouvré, avancement en pourcentage et règles RLS/permissions tenant. Aucun changement de schéma n'est appliqué par cette livraison.
+
+
+## Project Execution — planification avancée
+
+La migration Supabase `project_execution_planning_and_dependencies` ajoute aux tâches les champs `planned_start_at`, `planned_end_at`, `progress_percent`, `estimated_hours` et `actual_hours`, avec contraintes de cohérence et bornes.
+
+La table `project_task_dependencies` gère les liens entre tâches d'un même projet : `FS`, `SS`, `FF`, `SF`, décalage en jours, unicité des liens et contrôle anti-cycle par trigger PostgreSQL. RLS est activé avec une politique SELECT limitée aux membres de l'organisation ; seul SELECT est accordé au rôle `authenticated`. Les écritures restent via l'API Pilot côté serveur.
+
+L'API tâches accepte et renvoie les champs de planification. Endpoints dépendances :
+- `GET /api/pilot/task-dependencies/?project_id={uuid}`
+- `POST /api/pilot/task-dependencies/` avec `project_id`, `predecessor_task_id`, `successor_task_id`, `dependency_type` et `lag_days`
+- `DELETE /api/pilot/task-dependencies/{uuid}/`
+
+La vue Gantt s'appuie maintenant sur les dates planifiées et affiche l'avancement. Les règles calendaires (jours ouvrés, jours fériés), le recalcul automatique des dates selon les dépendances et l'édition par glisser-déposer restent à venir.
