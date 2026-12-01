@@ -292,11 +292,101 @@
     button.addEventListener("click", () => {
       const section = button.dataset.section;
       $("section-organizations").hidden = section !== "organizations";
-      document.querySelector(".metrics-grid").hidden = section === "organizations";
-      document.querySelector(".lower-grid").hidden = section === "organizations";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : "Vue d'ensemble";
+      $("section-crm").hidden = section !== "crm";
+      document.querySelector(".metrics-grid").hidden = section !== "overview";
+      document.querySelector(".lower-grid").hidden = section !== "overview";
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : "Vue d'ensemble");
       if (section === "organizations") loadOrganizations();
+      if (section === "crm") loadCRMSummary();
     });
+  });
+
+
+  function crmMessage(id, message, error = false) {
+    const node = $(id);
+    node.textContent = message;
+    node.classList.toggle("error-state", error);
+  }
+
+  async function loadCRMSummary() {
+    try {
+      const data = await api("/pilot/crm/summary/");
+      $("crm-total-contacts").textContent = Number(data.contacts_total || 0).toLocaleString("fr-FR");
+      $("crm-total-opportunities").textContent = Number(data.opportunities_total || 0).toLocaleString("fr-FR");
+      $("crm-pipeline-amount").textContent = Number(data.pipeline_amount || 0).toLocaleString("fr-FR", {style:"currency",currency:"EUR",maximumFractionDigits:0});
+      await loadCRMContacts();
+    } catch (error) {
+      crmMessage("crm-contact-message", error.message, true);
+    }
+  }
+
+  async function loadCRMContacts() {
+    crmMessage("crm-contact-message", "Chargement des contacts…");
+    const params = new URLSearchParams({search:$("crm-contact-search").value.trim(),status:$("crm-contact-status").value});
+    if ($("crm-contact-org").value.trim()) params.set("organization_id", $("crm-contact-org").value.trim());
+    try {
+      const result = await api("/pilot/crm/contacts/?" + params.toString());
+      const body = $("crm-contact-rows"); body.replaceChildren();
+      (result.items || []).forEach((item) => {
+        const tr = document.createElement("tr");
+        const cells = [
+          [((item.first_name || "") + " " + (item.last_name || "")).trim() || "—"],
+          [item.company_name || "—"], [item.email || "—"], [item.organization_id || "—"], [item.lifecycle_status || "—"]
+        ];
+        cells.forEach(([value]) => { const td=document.createElement("td"); td.textContent=value; tr.appendChild(td); });
+        body.appendChild(tr);
+      });
+      if (!result.items || !result.items.length) {
+        const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Aucun contact trouvé.";tr.appendChild(td);body.appendChild(tr);
+      }
+      crmMessage("crm-contact-message", (result.total || 0) + " contact(s) trouvé(s).");
+    } catch(error) { crmMessage("crm-contact-message",error.message,true); }
+  }
+
+  async function loadCRMOpportunities() {
+    crmMessage("crm-opportunity-message","Chargement des opportunités…");
+    const params=new URLSearchParams({search:$("crm-opportunity-search").value.trim(),stage:$("crm-opportunity-stage").value});
+    if($("crm-opportunity-org").value.trim()) params.set("organization_id",$("crm-opportunity-org").value.trim());
+    try {
+      const result=await api("/pilot/crm/opportunities/?"+params.toString());
+      const body=$("crm-opportunity-rows");body.replaceChildren();
+      (result.items||[]).forEach((item)=>{
+        const tr=document.createElement("tr");
+        const values=[item.name,item.contact_name||"—",item.stage,(item.amount===null||item.amount===undefined)?"—":Number(item.amount).toLocaleString("fr-FR",{style:"currency",currency:item.currency||"EUR"}),item.expected_close_date||"—"];
+        values.forEach((value)=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});
+        body.appendChild(tr);
+      });
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Aucune opportunité trouvée.";tr.appendChild(td);body.appendChild(tr);}
+      crmMessage("crm-opportunity-message",(result.total||0)+" opportunité(s) trouvée(s).");
+    }catch(error){crmMessage("crm-opportunity-message",error.message,true);}
+  }
+
+  $("crm-contacts-tab").addEventListener("click",()=>{
+    $("crm-contacts-panel").hidden=false;$("crm-opportunities-panel").hidden=true;
+    $("crm-contacts-tab").classList.add("active");$("crm-opportunities-tab").classList.remove("active");loadCRMContacts();
+  });
+  $("crm-opportunities-tab").addEventListener("click",()=>{
+    $("crm-contacts-panel").hidden=true;$("crm-opportunities-panel").hidden=false;
+    $("crm-opportunities-tab").classList.add("active");$("crm-contacts-tab").classList.remove("active");loadCRMOpportunities();
+  });
+  $("crm-contact-search-btn").addEventListener("click",loadCRMContacts);
+  $("crm-opportunity-search-btn").addEventListener("click",loadCRMOpportunities);
+  $("crm-new-contact").addEventListener("click",()=>{$("crm-contact-error").textContent="";$("crm-contact-dialog").showModal();});
+  $("crm-new-opportunity").addEventListener("click",()=>{$("crm-opportunity-error").textContent="";$("crm-opportunity-dialog").showModal();});
+  document.querySelectorAll("[data-close]").forEach((button)=>button.addEventListener("click",()=>$(button.dataset.close).close()));
+
+  $("crm-contact-form").addEventListener("submit",async(event)=>{
+    event.preventDefault();const button=$("crm-contact-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={organization_id:$("crm-c-org").value.trim(),first_name:$("crm-c-first").value.trim(),last_name:$("crm-c-last").value.trim(),company_name:$("crm-c-company").value.trim(),email:$("crm-c-email").value.trim(),phone:$("crm-c-phone").value.trim(),lifecycle_status:$("crm-c-status").value,source:$("crm-c-source").value.trim()};
+    Object.keys(payload).forEach((key)=>{if(payload[key]==="")delete payload[key];});
+    try{await api("/pilot/crm/contacts/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("crm-contact-dialog").close();$("crm-contact-form").reset();await loadCRMSummary();crmMessage("crm-contact-message","Contact créé.");}
+    catch(error){$("crm-contact-error").textContent=error.message;}finally{button.disabled=false;}
+  });
+  $("crm-opportunity-form").addEventListener("submit",async(event)=>{
+    event.preventDefault();const button=$("crm-opportunity-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={organization_id:$("crm-o-org").value.trim(),name:$("crm-o-name").value.trim(),contact_id:$("crm-o-contact").value.trim()||null,stage:$("crm-o-stage").value,amount:$("crm-o-amount").value||null,expected_close_date:$("crm-o-date").value||null};
+    try{await api("/pilot/crm/opportunities/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("crm-opportunity-dialog").close();$("crm-opportunity-form").reset();await loadCRMSummary();$("crm-opportunities-tab").click();crmMessage("crm-opportunity-message","Opportunité créée.");}
+    catch(error){$("crm-opportunity-error").textContent=error.message;}finally{button.disabled=false;}
   });
 
   async function init() {
