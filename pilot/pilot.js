@@ -324,12 +324,14 @@
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
+      $("section-tasks").hidden = section !== "tasks";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : "Vue d'ensemble"));
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : "Vue d'ensemble")));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
+      if (section === "tasks") loadTasks();
     });
   });
 
@@ -364,6 +366,47 @@
     const payload={organization_id:$("project-org-id").value.trim(),code:$("project-code").value.trim(),name:$("project-name").value.trim(),description:$("project-description").value.trim()||null,lifecycle_stage:$("project-lifecycle").value,status:$("project-create-status").value};
     try{await api("/pilot/projects/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("project-dialog").close();$("project-form").reset();await loadProjects();projectMessage("Projet créé avec succès.");}
     catch(error){$("project-error").textContent=error.message;}finally{button.disabled=false;}
+  });
+
+
+  const taskStatusLabels = {todo:"À faire",in_progress:"En cours",blocked:"Bloquée",done:"Terminée",cancelled:"Annulée"};
+  const taskPriorityLabels = {low:"Basse",medium:"Moyenne",high:"Haute",critical:"Critique"};
+  function taskMessage(message,error=false){const node=$("task-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadTasks(){
+    taskMessage("Chargement des tâches…");
+    try{
+      const summary=await api("/pilot/tasks/summary/");
+      $("task-total").textContent=Number(summary.tasks_total||0).toLocaleString("fr-FR");
+      $("task-todo").textContent=Number((summary.tasks_by_status||{}).todo||0).toLocaleString("fr-FR");
+      $("task-progress").textContent=Number((summary.tasks_by_status||{}).in_progress||0).toLocaleString("fr-FR");
+      $("task-overdue").textContent=Number(summary.tasks_overdue||0).toLocaleString("fr-FR");
+      const params=new URLSearchParams({search:$("task-search").value.trim(),status:$("task-status-filter").value,priority:$("task-priority-filter").value});
+      if($("task-project-filter").value.trim())params.set("project_id",$("task-project-filter").value.trim());
+      const result=await api("/pilot/tasks/?"+params.toString());
+      const body=$("task-rows");body.replaceChildren();
+      (result.items||[]).forEach(task=>{
+        const tr=document.createElement("tr");
+        const title=document.createElement("td");title.textContent=task.title;tr.appendChild(title);
+        const project=document.createElement("td");project.textContent=task.project_name||task.project_id;tr.appendChild(project);
+        const priority=document.createElement("td");priority.textContent=taskPriorityLabels[task.priority]||task.priority;tr.appendChild(priority);
+        const assignee=document.createElement("td");assignee.textContent=task.assignee_email||task.assigned_to||"Non affectée";tr.appendChild(assignee);
+        const due=document.createElement("td");due.textContent=task.due_at?new Date(task.due_at).toLocaleString("fr-FR"):"—";tr.appendChild(due);
+        const status=document.createElement("td"),select=document.createElement("select");select.className="member-role-select";
+        Object.entries(taskStatusLabels).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=task.status===value;select.appendChild(option);});
+        select.addEventListener("change",async()=>{try{await api("/pilot/tasks/"+encodeURIComponent(task.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:select.value})});taskMessage("Statut de la tâche mis à jour.");await loadTasks();}catch(error){taskMessage(error.message,true);}});
+        status.appendChild(select);tr.appendChild(status);body.appendChild(tr);
+      });
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Aucune tâche trouvée.";tr.appendChild(td);body.appendChild(tr);}
+      taskMessage((result.total||0)+" tâche(s) trouvée(s).");
+    }catch(error){taskMessage(error.message,true);}
+  }
+  $("task-search-btn").addEventListener("click",loadTasks);
+  $("task-new-btn").addEventListener("click",()=>{$("task-error").textContent="";$("task-dialog").showModal();});
+  $("task-form").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("task-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,priority:$("task-priority").value,status:$("task-status").value};
+    try{await api("/pilot/tasks/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("task-dialog").close();$("task-form").reset();await loadTasks();taskMessage("Tâche créée.");}
+    catch(error){$("task-error").textContent=error.message;}finally{button.disabled=false;}
   });
 
   function crmMessage(id, message, error = false) {
