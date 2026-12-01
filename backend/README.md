@@ -88,3 +88,19 @@ All project portfolio routes require a valid Supabase access token and an enable
 Project codes are unique within each organization. Projects can only be created for active organizations. The Pilot UI includes portfolio KPIs, text and status/phase/organization filters, project listing and a creation dialog.
 
 The existing `projects` schema currently contains portfolio-level fields only. Detailed task planning, milestones, time tracking, budgets, assignments and tenant-member access require separate schema design and RLS policies before implementation.
+
+
+## Project Execution — tâches
+
+Les endpoints Pilot suivants permettent de suivre les tâches des projets existants :
+
+- `GET /api/pilot/tasks/summary/` — total, répartition par statut et tâches en retard.
+- `GET /api/pilot/tasks/` — liste paginée avec filtres `organization_id`, `project_id`, `status`, `priority`, `assigned_to` et `search`.
+- `POST /api/pilot/tasks/` — création d'une tâche.
+- `PATCH /api/pilot/tasks/{task_id}/` — mise à jour des champs autorisés, dont le statut.
+
+Champs de création : `organization_id`, `project_id`, `title`, `description`, `milestone_id`, `status`, `priority`, `assigned_to`, `due_at`.
+
+Règles métier : le projet doit appartenir à l'organisation active ; un jalon doit appartenir au projet ; un responsable doit être membre de l'organisation. Les valeurs de statut et priorité sont contrôlées selon les contraintes du schéma Supabase existant. Les endpoints restent réservés aux comptes Pilot.
+
+Limites actuelles : la console Pilot permet la création, le filtrage et le changement de statut. Le Gantt, les sous-tâches, les commentaires, les pièces jointes, le suivi du temps et le portail utilisateur/client restent à développer. Aucune table ni politique RLS Supabase n'a été modifiée dans cette livraison.
