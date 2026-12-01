@@ -52,6 +52,7 @@
         <button class="nav-item" data-section="gantt"><span class="nav-icon">▤</span> Planning Gantt</button>
         <button class="nav-item" data-section="milestones"><span class="nav-icon">◇</span> Jalons</button>
         <button class="nav-item" data-section="operations"><span class="nav-icon">⌘</span> Opérations</button>
+        <button class="nav-item" data-section="licensing"><span class="nav-icon">◈</span> Licences & abonnements</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="system-state"><span class="pulse"></span><div><b>Console sécurisée</b><small>API protégée · Supabase Auth</small></div></div>
@@ -227,7 +228,15 @@
             <p class="session-note">Les droits administrateur sont vérifiés par le backend à chaque requête protégée.</p>
           </article>
         </section>
-        <section id="section-operations" class="organizations-section" hidden>
+        <section id="section-licensing" class="organizations-section" hidden>
+<div class="org-heading"><div><p class="eyebrow">SAAS GOVERNANCE · 07</p><h2>Licences & abonnements</h2><p class="muted">Attribuez les offres, gérez les périodes d'essai et suivez les abonnements des organisations.</p></div></div>
+<div id="license-plans" class="license-plans"></div>
+<div class="panel-card license-assignment"><div><p class="eyebrow">NEW SUBSCRIPTION</p><h3>Attribuer une offre</h3></div><div class="org-toolbar"><select id="license-org"><option value="">Choisir une organisation…</option></select><select id="license-plan"><option value="">Choisir une offre…</option></select><button id="license-assign-btn" class="primary-btn compact">Attribuer l'offre</button></div><p id="license-message" class="status-banner" role="status"></p></div>
+<div class="org-heading"><div><p class="eyebrow">SUBSCRIPTION REGISTER</p><h2>Abonnements des organisations</h2></div><button id="license-refresh" class="refresh-btn">Actualiser ↻</button></div>
+<div class="org-toolbar"><input id="license-search" type="search" placeholder="Rechercher une organisation ou une offre…"><select id="license-status-filter"><option value="">Tous les statuts</option><option value="trialing">Essai</option><option value="active">Actif</option><option value="past_due">En retard</option><option value="canceled">Annulé</option><option value="expired">Expiré</option></select><button id="license-search-btn" class="refresh-btn">Filtrer</button></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>OFFRE</th><th>STATUT</th><th>FIN D'ESSAI</th><th>FIN DE PÉRIODE</th><th>FACTURATION</th><th>ACTION</th></tr></thead><tbody id="license-rows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div>
+</section>
+<section id="section-operations" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">SERVICE OPERATIONS · 06</p><h2>Centre des opérations</h2><p class="muted">Demandes de service, incidents et maintenance de la plateforme.</p></div><button id="operation-new-request" class="primary-btn compact">＋ Nouvelle demande</button></div>
           <div class="metrics-grid operations-metrics">
             <article class="metric-card"><div class="metric-top">DEMANDES OUVERTES</div><strong id="ops-open-requests">—</strong><small>À traiter ou en cours</small></article>
