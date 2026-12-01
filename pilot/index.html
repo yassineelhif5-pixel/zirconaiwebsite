@@ -53,6 +53,7 @@
         <button class="nav-item" data-section="milestones"><span class="nav-icon">◇</span> Jalons</button>
         <button class="nav-item" data-section="operations"><span class="nav-icon">⌘</span> Opérations</button>
         <button class="nav-item" data-section="licensing"><span class="nav-icon">◈</span> Licences & abonnements</button>
+        <button class="nav-item" data-section="time-tracking"><span class="nav-icon">◷</span> Temps & budgets</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="system-state"><span class="pulse"></span><div><b>Console sécurisée</b><small>API protégée · Supabase Auth</small></div></div>
@@ -235,6 +236,33 @@
 <div class="org-heading"><div><p class="eyebrow">SUBSCRIPTION REGISTER</p><h2>Abonnements des organisations</h2></div><button id="license-refresh" class="refresh-btn">Actualiser ↻</button></div>
 <div class="org-toolbar"><input id="license-search" type="search" placeholder="Rechercher une organisation ou une offre…"><select id="license-status-filter"><option value="">Tous les statuts</option><option value="trialing">Essai</option><option value="active">Actif</option><option value="past_due">En retard</option><option value="canceled">Annulé</option><option value="expired">Expiré</option></select><button id="license-search-btn" class="refresh-btn">Filtrer</button></div>
 <div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>OFFRE</th><th>STATUT</th><th>FIN D'ESSAI</th><th>FIN DE PÉRIODE</th><th>FACTURATION</th><th>ACTION</th></tr></thead><tbody id="license-rows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div>
+</section>
+<section id="section-time-tracking" class="organizations-section" hidden>
+<div class="org-heading"><div><p class="eyebrow">PROJECT CONTROL · 08</p><h2>Temps & budgets</h2><p class="muted">Saisissez les temps passés, suivez les coûts réels et contrôlez les budgets projets.</p></div></div>
+<div class="panel-card time-selector"><label for="time-project">Projet</label><select id="time-project"><option value="">Chargement des projets…</option></select><p id="time-message" class="status-banner" role="status"></p></div>
+<div class="metrics-grid time-metrics">
+<article class="metric-card"><div class="metric-top">TEMPS SAISI</div><strong id="time-total-hours">—</strong><small>Heures suivies</small></article>
+<article class="metric-card"><div class="metric-top">HEURES FACTURABLES</div><strong id="time-billable-hours">—</strong><small>Temps billable</small></article>
+<article class="metric-card"><div class="metric-top">COÛT RÉEL</div><strong id="time-cost">—</strong><small>Tarifs renseignés uniquement</small></article>
+<article class="metric-card"><div class="metric-top">BUDGET RESTANT</div><strong id="time-budget-remaining">—</strong><small id="time-budget-percent">Budget non défini</small></article>
+</div>
+<div class="time-grid">
+<div class="panel-card"><p class="eyebrow">TIME ENTRY</p><h3>Ajouter un temps passé</h3>
+<form id="time-entry-form">
+<label for="time-user-id">UUID du membre de l'organisation</label><input id="time-user-id" required placeholder="UUID Supabase Auth du collaborateur">
+<label for="time-task-id">UUID de la tâche (facultatif)</label><input id="time-task-id" placeholder="Associer à une tâche">
+<label for="time-entry-date">Date</label><input id="time-entry-date" type="date" required>
+<label for="time-hours">Durée (heures)</label><input id="time-hours" type="number" min="0.01" max="24" step="0.01" required>
+<label for="time-hourly-rate">Taux horaire en EUR (facultatif)</label><input id="time-hourly-rate" type="number" min="0" step="0.01" placeholder="Laisser vide si inconnu">
+<label for="time-description">Description</label><textarea id="time-description" rows="3" maxlength="2000" placeholder="Travaux réalisés"></textarea>
+<label class="time-checkbox"><input id="time-billable" type="checkbox" checked> Temps facturable</label>
+<button class="primary-btn compact" type="submit">Enregistrer le temps</button>
+</form></div>
+<div class="panel-card"><p class="eyebrow">PROJECT BUDGET</p><h3>Budget prévisionnel</h3>
+<form id="project-budget-form"><label for="project-budget-amount">Budget (EUR)</label><input id="project-budget-amount" type="number" min="0" step="0.01" required><label for="project-budget-notes">Notes</label><textarea id="project-budget-notes" rows="4" maxlength="2000"></textarea><button class="primary-btn compact" type="submit">Enregistrer le budget</button></form>
+<p id="budget-message" class="status-banner" role="status"></p></div></div>
+<div class="org-heading"><div><p class="eyebrow">EFFORT REGISTER</p><h2>Historique des temps</h2></div><button id="time-refresh" class="refresh-btn">Actualiser ↻</button></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>DATE</th><th>COLLABORATEUR</th><th>TÂCHE</th><th>HEURES</th><th>FACTURABLE</th><th>TAUX</th><th>COÛT</th><th></th></tr></thead><tbody id="time-entry-rows"><tr><td colspan="8">Sélectionnez un projet.</td></tr></tbody></table></div>
 </section>
 <section id="section-operations" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">SERVICE OPERATIONS · 06</p><h2>Centre des opérations</h2><p class="muted">Demandes de service, incidents et maintenance de la plateforme.</p></div><button id="operation-new-request" class="primary-btn compact">＋ Nouvelle demande</button></div>
