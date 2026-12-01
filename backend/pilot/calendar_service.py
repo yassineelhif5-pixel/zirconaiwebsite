@@ -31,12 +31,17 @@ def _calendar_exists(org_id):
 
 def get_calendar(organization_id):
     oid=_org_uuid(organization_id)
-    calendar_id=_calendar_exists(oid)
     with connection.cursor() as cur:
-        cur.execute("SELECT id,organization_id,name,timezone,workdays,created_at,updated_at FROM public.organization_work_calendars WHERE id=%s",[calendar_id])
+        cur.execute("SELECT status FROM public.organizations WHERE id=%s",[oid])
+        org=cur.fetchone()
+        if not org:raise CalendarError("Organization not found.")
+        if org[0]!="active":raise CalendarError("Calendar settings require an active organization.")
+        cur.execute("SELECT id,organization_id,name,timezone,workdays,created_at,updated_at FROM public.organization_work_calendars WHERE organization_id=%s",[oid])
         row=cur.fetchone()
+        if not row:
+            return {"calendar":{"id":None,"organization_id":oid,"name":"Calendrier standard","timezone":"Europe/Paris","workdays":[1,2,3,4,5],"created_at":None,"updated_at":None},"holidays":[]}
         cur.execute("""SELECT id,holiday_date,name FROM public.organization_calendar_holidays
-                       WHERE calendar_id=%s ORDER BY holiday_date""",[calendar_id])
+                       WHERE calendar_id=%s ORDER BY holiday_date""",[row[0]])
         holidays=cur.fetchall()
     return {"calendar":dict(zip(("id","organization_id","name","timezone","workdays","created_at","updated_at"),row)),
             "holidays":[dict(zip(("id","holiday_date","name"),item)) for item in holidays]}
