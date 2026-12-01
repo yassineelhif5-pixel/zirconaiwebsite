@@ -433,6 +433,7 @@
   function ganttMessage(message,error=false){const node=$("gantt-message");node.textContent=message;node.classList.toggle("error-state",error);}
   function ganttDate(value){const d=new Date(value);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));}
   function ganttFormatDay(value){return value.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});}
+  let criticalTaskIds=new Set();
   async function loadGantt(){
     ganttMessage("Chargement des tâches pour le planning…");
     try{
@@ -452,11 +453,11 @@
       for(let i=0;i<6;i++){const tick=document.createElement("span");tick.textContent=ganttFormatDay(new Date(min+span*i/5));ticks.appendChild(tick);}
       scale.appendChild(ticks);chart.appendChild(scale);
       tasks.forEach(task=>{
-        const row=document.createElement("div");row.className="gantt-row";
+        const row=document.createElement("div");row.className="gantt-row";if(criticalTaskIds.has(String(task.id)))row.classList.add("critical");
         const info=document.createElement("div");info.className="gantt-task-info";
         const title=document.createElement("strong");title.textContent=task.title;info.appendChild(title);
         const project=document.createElement("small");project.textContent=task.project_name||task.project_id;info.appendChild(project);
-        const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+Number(task.progress_percent||0)+" % · "+(task.planned_start_at?ganttFormatDay(ganttDate(task.planned_start_at)):"?")+" → "+(task.planned_end_at?ganttFormatDay(ganttDate(task.planned_end_at)):"?");info.appendChild(meta);
+        const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+Number(task.progress_percent||0)+" %"+(criticalTaskIds.has(String(task.id))?" · CHEMIN CRITIQUE":"")+" · "+(task.planned_start_at?ganttFormatDay(ganttDate(task.planned_start_at)):"?")+" → "+(task.planned_end_at?ganttFormatDay(ganttDate(task.planned_end_at)):"?");info.appendChild(meta);
         row.appendChild(info);
         const track=document.createElement("div");track.className="gantt-track";
         if(task.planned_start_at&&task.planned_end_at){
@@ -471,6 +472,19 @@
       ganttMessage(tasks.length+" tâche(s) affichée(s)"+(result.total>tasks.length?" — affichage limité aux 100 premières tâches":"")+".");
     }catch(error){ganttMessage(error.message,true);}
   }
+  async function calculateCriticalPath(){
+    const projectId=$("gantt-project-filter").value.trim();
+    if(!projectId){$("gantt-critical-message").textContent="Saisissez l'UUID du projet dans le filtre Gantt avant de calculer son chemin critique.";return}
+    const button=$("gantt-critical-btn");button.disabled=true;$("gantt-critical-message").textContent="Calcul du chemin critique…";
+    try{
+      const result=await api("/pilot/projects/"+encodeURIComponent(projectId)+"/critical-path/");
+      criticalTaskIds=new Set(result.critical_task_ids||[]);
+      $("gantt-critical-message").textContent=(result.critical_task_ids||[]).length+" tâche(s) critique(s) · Fin prévisionnelle calculée : "+(result.project_finish||"—")+". Le calcul utilise les durées calendaires et les liens FS/SS/FF/SF.";
+      await loadGantt();
+    }catch(error){criticalTaskIds=new Set();$("gantt-critical-message").textContent=error.message;$("gantt-critical-message").classList.add("error-state")}
+    finally{button.disabled=false}
+  }
+  $("gantt-critical-btn").addEventListener("click",calculateCriticalPath);
   $("gantt-refresh").addEventListener("click",loadGantt);
   $("gantt-filter-btn").addEventListener("click",loadGantt);
   async function loadDependencies(){
