@@ -93,9 +93,9 @@ def project_detail(user_id, organization_id, project_id):
         cur.execute("""SELECT id,name,description,due_date,status FROM public.project_milestones
                        WHERE project_id=%s ORDER BY due_date NULLS LAST""",[pid])
         milestones=[dict(zip(("id","name","description","due_date","status"),r)) for r in cur.fetchall()]
-        cur.execute("""SELECT id,title,deliverable_type,status,version,created_at,approved_at
+        cur.execute("""SELECT id,title,deliverable_type,status,version,storage_path,created_at,approved_at
                        FROM public.project_deliverables WHERE project_id=%s ORDER BY created_at DESC""",[pid])
-        deliverables=[dict(zip(("id","title","type","status","version","created_at","approved_at"),r)) for r in cur.fetchall()]
+        deliverables=[dict(zip(("id","title","type","status","version","storage_path","created_at","approved_at"),r)) for r in cur.fetchall()]
         cur.execute("""SELECT id,author_id,body,created_at FROM public.project_comments
                        WHERE project_id=%s AND organization_id=%s AND visibility='client'
                        ORDER BY created_at DESC LIMIT 100""",[pid,org["id"]])
@@ -135,6 +135,33 @@ def create_client_request(user_id, organization_id, title, description="", prior
           [org["id"],user_id,reference,title,str(description or "")[:5000] or None,priority])
         row=cur.fetchone()
     return dict(zip(("id","reference","title","priority","status","created_at"),row))
+
+
+
+def create_client_deliverable(user_id, organization_id, project_id, title, storage_path, version="1.0"):
+    org=_membership(user_id,_uuid(organization_id,"organization_id"))
+    pid=_uuid(project_id,"project_id")
+    title=" ".join(str(title or "").split())
+    if not title or len(title)>200:
+        raise PortalError("Le titre du livrable doit contenir de 1 à 200 caractères.")
+    path=str(storage_path or "")
+    parts=path.split("/")
+    import re
+    if len(parts)!=3 or parts[0]!=str(org["id"]) or parts[1]!=pid or not re.fullmatch(r"[A-Za-z0-9._-]{1,180}",parts[2]) or ".." in parts[2]:
+        raise PortalError("Le chemin du fichier ne correspond pas à cette organisation et à ce projet.")
+    version=" ".join(str(version or "1.0").split())[:40]
+    with connection.cursor() as cur:
+        cur.execute("SELECT 1 FROM public.projects WHERE id=%s AND organization_id=%s",[pid,org["id"]])
+        if not cur.fetchone():
+            raise PortalError("Project not found.")
+        cur.execute("""INSERT INTO public.project_deliverables
+                       (organization_id,project_id,title,deliverable_type,status,storage_path,version)
+                       VALUES(%s,%s,%s,'document','in_review',%s,%s)
+                       RETURNING id,title,deliverable_type,status,storage_path,version,created_at""",
+                    [org["id"],pid,title,path,version])
+        row=cur.fetchone()
+    return dict(zip(("id","title","type","status","storage_path","version","created_at"),row))
+
 
 
 def decide_deliverable(user_id, organization_id, deliverable_id, decision):
