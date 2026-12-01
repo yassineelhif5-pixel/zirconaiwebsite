@@ -52,3 +52,9 @@
 .operations-metrics .metric-card strong{font-size:32px}
 @media(max-width:900px){.ops-panel .org-toolbar{grid-template-columns:1fr 1fr}.operations-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ops-tabs{gap:4px}.ops-tab{padding:8px}.ops-tabs #ops-refresh{margin-left:0}.ops-panel .org-toolbar{grid-template-columns:1fr}.operations-metrics{grid-template-columns:1fr 1fr}}
+
+
+.milestone-table{min-width:780px}
+.milestone-table td{vertical-align:middle}
+#milestone-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text);resize:vertical;font:inherit}
+#milestone-form textarea:focus{outline:none;border-color:var(--gold)}
