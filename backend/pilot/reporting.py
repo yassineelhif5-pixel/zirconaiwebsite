@@ -40,7 +40,7 @@ def organization_reports(search=""):
                     COALESCE(SUM(estimated_hours),0) estimated_hours,
                     COALESCE(SUM(actual_hours),0) task_actual_hours
              FROM public.project_tasks GROUP BY organization_id),
-          time AS (
+          time_totals AS (
              SELECT organization_id,COALESCE(SUM(hours),0) tracked_hours,
                     COALESCE(SUM(cost_amount),0) tracked_cost,
                     COUNT(*) FILTER(WHERE hourly_rate IS NULL)::int unpriced_entries
@@ -62,7 +62,7 @@ def organization_reports(search=""):
           FROM public.organizations o
           LEFT JOIN projects p ON p.organization_id=o.id
           LEFT JOIN tasks t ON t.organization_id=o.id
-          LEFT JOIN time tm ON tm.organization_id=o.id
+          LEFT JOIN time_totals tm ON tm.organization_id=o.id
           LEFT JOIN budgets b ON b.organization_id=o.id
           LEFT JOIN deliverables d ON d.organization_id=o.id
           LEFT JOIN requests r ON r.organization_id=o.id
@@ -85,7 +85,7 @@ def project_reports(organization_id=None,search=""):
                     COALESCE(SUM(estimated_hours),0) estimated_hours,
                     COALESCE(SUM(actual_hours),0) actual_hours
              FROM public.project_tasks GROUP BY project_id),
-          time AS (
+          time_totals AS (
              SELECT project_id,COALESCE(SUM(hours),0) tracked_hours,
                     COALESCE(SUM(cost_amount),0) tracked_cost,
                     COUNT(*) FILTER(WHERE hourly_rate IS NULL)::int unpriced_entries
@@ -101,7 +101,7 @@ def project_reports(organization_id=None,search=""):
                  b.planned_amount,COALESCE(d.in_review,0)
           FROM public.projects p JOIN public.organizations o ON o.id=p.organization_id
           LEFT JOIN tasks t ON t.project_id=p.id
-          LEFT JOIN time tm ON tm.project_id=p.id
+          LEFT JOIN time_totals tm ON tm.project_id=p.id
           LEFT JOIN budgets b ON b.project_id=p.id
           LEFT JOIN deliverables d ON d.project_id=p.id
           WHERE (%s::uuid IS NULL OR p.organization_id=%s::uuid)
