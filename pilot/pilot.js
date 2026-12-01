@@ -411,7 +411,7 @@
   $("task-new-btn").addEventListener("click",()=>{$("task-error").textContent="";$("task-dialog").showModal();});
   $("task-form").addEventListener("submit",async event=>{
     event.preventDefault();const button=$("task-form").querySelector('button[type="submit"]');button.disabled=true;
-    const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,priority:$("task-priority").value,status:$("task-status").value};
+    const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,milestone_id:$("task-milestone-id").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,priority:$("task-priority").value,status:$("task-status").value};
     try{await api("/pilot/tasks/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("task-dialog").close();$("task-form").reset();await loadTasks();taskMessage("Tâche créée.");}
     catch(error){$("task-error").textContent=error.message;}finally{button.disabled=false;}
   });
