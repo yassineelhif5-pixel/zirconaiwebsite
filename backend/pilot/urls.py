@@ -2,19 +2,19 @@ from django.urls import path
 
 from .views import CurrentUserView, PilotOverviewView
 from .organization_views import (
-    PilotOrganizationsView,
-    PilotOrganizationDetailView,
-    PilotOrganizationMembersView,
-    PilotOrganizationMemberDetailView,
+    PilotOrganizationsView, PilotOrganizationDetailView,
+    PilotOrganizationMembersView, PilotOrganizationMemberDetailView,
 )
 from .project_views import PilotProjectsSummaryView, PilotProjectsView, PilotProjectDetailView
 from .task_views import PilotTasksSummaryView, PilotTasksView, PilotTaskDetailView
 from .crm_views import (
-    PilotCRMSummaryView,
-    PilotCRMContactsView,
-    PilotCRMContactDetailView,
-    PilotCRMOpportunitiesView,
-    PilotCRMOpportunityDetailView,
+    PilotCRMSummaryView, PilotCRMContactsView, PilotCRMContactDetailView,
+    PilotCRMOpportunitiesView, PilotCRMOpportunityDetailView,
+)
+from .operations_views import (
+    PilotOperationsSummaryView, PilotServiceRequestsView,
+    PilotServiceRequestDetailView, PilotIncidentsView,
+    PilotIncidentDetailView, PilotMaintenancePlansView,
 )
 
 urlpatterns = [
@@ -35,4 +35,10 @@ urlpatterns = [
     path("pilot/crm/contacts/<uuid:contact_id>/", PilotCRMContactDetailView.as_view(), name="pilot-crm-contact-detail"),
     path("pilot/crm/opportunities/", PilotCRMOpportunitiesView.as_view(), name="pilot-crm-opportunities"),
     path("pilot/crm/opportunities/<uuid:opportunity_id>/", PilotCRMOpportunityDetailView.as_view(), name="pilot-crm-opportunity-detail"),
+    path("pilot/operations/summary/", PilotOperationsSummaryView.as_view(), name="pilot-operations-summary"),
+    path("pilot/service-requests/", PilotServiceRequestsView.as_view(), name="pilot-service-requests"),
+    path("pilot/service-requests/<uuid:request_id>/", PilotServiceRequestDetailView.as_view(), name="pilot-service-request-detail"),
+    path("pilot/incidents/", PilotIncidentsView.as_view(), name="pilot-incidents"),
+    path("pilot/incidents/<uuid:incident_id>/", PilotIncidentDetailView.as_view(), name="pilot-incident-detail"),
+    path("pilot/maintenance-plans/", PilotMaintenancePlansView.as_view(), name="pilot-maintenance-plans"),
 ]
