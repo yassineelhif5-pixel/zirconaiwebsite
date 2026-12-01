@@ -46,7 +46,7 @@
       <nav class="side-nav" aria-label="Navigation principale">
         <button class="nav-item active" data-section="overview"><span class="nav-icon">◫</span> Vue d'ensemble</button>
         <button class="nav-item" data-section="organizations"><span class="nav-icon">◎</span> Organisations</button>
-        <button class="nav-item" data-section="crm" disabled><span class="nav-icon">⌁</span> CRM <small>À venir</small></button>
+        <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
         <button class="nav-item" data-section="projects" disabled><span class="nav-icon">▦</span> Projets <small>À venir</small></button>
         <button class="nav-item" data-section="operations" disabled><span class="nav-icon">⌘</span> Opérations <small>À venir</small></button>
       </nav>
@@ -88,6 +88,47 @@
         </section>
         <dialog id="org-dialog" class="org-dialog"><form id="org-form" method="dialog"><div class="panel-head"><div><p class="eyebrow">NEW TENANT</p><h2>Créer une organisation</h2></div><button id="org-close" class="dialog-close" type="button" aria-label="Fermer">×</button></div><label for="org-name">Nom de l'organisation</label><input id="org-name" name="name" maxlength="160" required placeholder="Ex. Acme Corporation"><label for="org-slug">Identifiant URL (facultatif)</label><input id="org-slug" name="slug" maxlength="80" placeholder="acme-corporation"><label for="org-owner">UUID du propriétaire existant (facultatif)</label><input id="org-owner" name="owner_user_id" placeholder="UUID Supabase Auth"><p class="muted dialog-hint">Le propriétaire doit déjà posséder un compte Supabase Auth. L'invitation par e-mail sera ajoutée dans une prochaine version.</p><p id="org-form-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer l'organisation ↗</button></form></dialog>
 
+
+
+        <section id="section-crm" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP · 03</p><h2>CRM commercial</h2><p class="muted">Contacts, prospects et opportunités par organisation.</p></div></div>
+          <div class="crm-summary-grid">
+            <article class="metric-card"><div class="metric-top">CONTACTS</div><strong id="crm-total-contacts">—</strong><small>Contacts centralisés</small></article>
+            <article class="metric-card"><div class="metric-top">OPPORTUNITÉS</div><strong id="crm-total-opportunities">—</strong><small>Affaires suivies</small></article>
+            <article class="metric-card"><div class="metric-top">PIPELINE</div><strong id="crm-pipeline-amount">—</strong><small>Montant total · EUR</small></article>
+          </div>
+          <div class="crm-tabs"><button id="crm-contacts-tab" class="refresh-btn active">Contacts</button><button id="crm-opportunities-tab" class="refresh-btn">Opportunités</button></div>
+          <section id="crm-contacts-panel">
+            <div class="org-heading"><div><h2>Contacts</h2><p class="muted">Filtrez par organisation ou recherchez un contact.</p></div><button id="crm-new-contact" class="primary-btn compact">+ Ajouter un contact</button></div>
+            <div class="org-toolbar"><input id="crm-contact-search" type="search" placeholder="Nom, société ou e-mail"><input id="crm-contact-org" placeholder="UUID organisation"><select id="crm-contact-status"><option value="">Tous les statuts</option><option value="lead">Lead</option><option value="prospect">Prospect</option><option value="customer">Client</option><option value="inactive">Inactif</option></select><button id="crm-contact-search-btn" class="refresh-btn">Rechercher</button></div>
+            <div id="crm-contact-message" class="status-banner" role="status">Chargement…</div>
+            <div class="table-wrap"><table class="org-table"><thead><tr><th>CONTACT</th><th>SOCIÉTÉ</th><th>E-MAIL</th><th>ORGANISATION</th><th>STATUT</th></tr></thead><tbody id="crm-contact-rows"></tbody></table></div>
+          </section>
+          <section id="crm-opportunities-panel" hidden>
+            <div class="org-heading"><div><h2>Opportunités</h2><p class="muted">Suivez les affaires dans le pipeline commercial.</p></div><button id="crm-new-opportunity" class="primary-btn compact">+ Nouvelle opportunité</button></div>
+            <div class="org-toolbar"><input id="crm-opportunity-search" type="search" placeholder="Nom de l'opportunité"><input id="crm-opportunity-org" placeholder="UUID organisation"><select id="crm-opportunity-stage"><option value="">Toutes les étapes</option><option value="qualification">Qualification</option><option value="discovery">Découverte</option><option value="proposal">Proposition</option><option value="negotiation">Négociation</option><option value="won">Gagnée</option><option value="lost">Perdue</option></select><button id="crm-opportunity-search-btn" class="refresh-btn">Rechercher</button></div>
+            <div id="crm-opportunity-message" class="status-banner" role="status">Chargement…</div>
+            <div class="table-wrap"><table class="org-table"><thead><tr><th>OPPORTUNITÉ</th><th>CONTACT</th><th>ÉTAPE</th><th>MONTANT</th><th>CLÔTURE PRÉVUE</th></tr></thead><tbody id="crm-opportunity-rows"></tbody></table></div>
+          </section>
+        </section>
+        <dialog id="crm-contact-dialog" class="org-dialog"><form id="crm-contact-form"><div class="panel-head"><div><p class="eyebrow">CRM · CONTACT</p><h2>Nouveau contact</h2></div><button type="button" class="dialog-close" data-close="crm-contact-dialog">×</button></div>
+          <label for="crm-c-org">UUID organisation *</label><input id="crm-c-org" required placeholder="UUID de l'organisation">
+          <label for="crm-c-first">Prénom</label><input id="crm-c-first">
+          <label for="crm-c-last">Nom</label><input id="crm-c-last">
+          <label for="crm-c-company">Société</label><input id="crm-c-company">
+          <label for="crm-c-email">E-mail</label><input id="crm-c-email" type="email">
+          <label for="crm-c-phone">Téléphone</label><input id="crm-c-phone">
+          <label for="crm-c-status">Statut</label><select id="crm-c-status"><option value="lead">Lead</option><option value="prospect">Prospect</option><option value="customer">Client</option><option value="inactive">Inactif</option></select>
+          <label for="crm-c-source">Source</label><input id="crm-c-source" placeholder="Site web, recommandation…">
+          <p id="crm-contact-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Enregistrer le contact</button></form></dialog>
+        <dialog id="crm-opportunity-dialog" class="org-dialog"><form id="crm-opportunity-form"><div class="panel-head"><div><p class="eyebrow">CRM · DEAL</p><h2>Nouvelle opportunité</h2></div><button type="button" class="dialog-close" data-close="crm-opportunity-dialog">×</button></div>
+          <label for="crm-o-org">UUID organisation *</label><input id="crm-o-org" required placeholder="UUID de l'organisation">
+          <label for="crm-o-name">Nom de l'opportunité *</label><input id="crm-o-name" required maxlength="200">
+          <label for="crm-o-contact">UUID contact (facultatif)</label><input id="crm-o-contact" placeholder="UUID du contact lié">
+          <label for="crm-o-stage">Étape</label><select id="crm-o-stage"><option value="qualification">Qualification</option><option value="discovery">Découverte</option><option value="proposal">Proposition</option><option value="negotiation">Négociation</option><option value="won">Gagnée</option><option value="lost">Perdue</option></select>
+          <label for="crm-o-amount">Montant estimé (€)</label><input id="crm-o-amount" type="number" min="0" step="0.01">
+          <label for="crm-o-date">Date de clôture prévue</label><input id="crm-o-date" type="date">
+          <p id="crm-opportunity-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Enregistrer l'opportunité</button></form></dialog>
 
         <section class="lower-grid">
           <article class="panel-card">
