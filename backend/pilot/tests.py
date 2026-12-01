@@ -107,3 +107,42 @@ class PilotOrganizationAPITests(SimpleTestCase):
         force_authenticate(request, user=self.user)
         response = PilotOrganizationDetailView.as_view()(request, organization_id=org_id)
         self.assertEqual(response.status_code, 400)
+
+
+class PilotOrganizationMemberDetailAPITests(SimpleTestCase):
+    def setUp(self):
+        self.factory = APIRequestFactory()
+        self.user = SupabaseUser(
+            id=UUID("11111111-1111-4111-8111-111111111111"),
+            email="pilot@example.test",
+        )
+        self.org_id = UUID("22222222-2222-4222-8222-222222222222")
+        self.member_id = UUID("33333333-3333-4333-8333-333333333333")
+
+    @patch("pilot.organization_views.update_member", return_value={"id": str(UUID("33333333-3333-4333-8333-333333333333")), "user_id": str(UUID("44444444-4444-4444-8444-444444444444")), "role": "tech_lead"})
+    @patch("authentication.permissions.is_enabled_pilot", return_value=True)
+    def test_pilot_can_change_member_role(self, is_pilot, update):
+        request = self.factory.patch(
+            f"/api/pilot/organizations/{self.org_id}/members/{self.member_id}/",
+            {"role": "tech_lead"}, format="json"
+        )
+        force_authenticate(request, user=self.user)
+        response = PilotOrganizationMemberDetailView.as_view()(request, organization_id=self.org_id, membership_id=self.member_id)
+        self.assertEqual(response.status_code, 200)
+        update.assert_called_once_with(self.org_id, self.member_id, role="tech_lead")
+
+    @patch("pilot.organization_views.remove_member", return_value={"id": str(UUID("33333333-3333-4333-8333-333333333333")), "removed": True})
+    @patch("authentication.permissions.is_enabled_pilot", return_value=True)
+    def test_pilot_can_remove_member(self, is_pilot, remove):
+        request = self.factory.delete(f"/api/pilot/organizations/{self.org_id}/members/{self.member_id}/")
+        force_authenticate(request, user=self.user)
+        response = PilotOrganizationMemberDetailView.as_view()(request, organization_id=self.org_id, membership_id=self.member_id)
+        self.assertEqual(response.status_code, 200)
+        remove.assert_called_once_with(self.org_id, self.member_id)
+
+    @patch("authentication.permissions.is_enabled_pilot", return_value=False)
+    def test_non_pilot_cannot_remove_member(self, is_pilot):
+        request = self.factory.delete(f"/api/pilot/organizations/{self.org_id}/members/{self.member_id}/")
+        force_authenticate(request, user=self.user)
+        response = PilotOrganizationMemberDetailView.as_view()(request, organization_id=self.org_id, membership_id=self.member_id)
+        self.assertEqual(response.status_code, 403)
