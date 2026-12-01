@@ -55,6 +55,7 @@
         <button class="nav-item" data-section="licensing"><span class="nav-icon">◈</span> Licences & abonnements</button>
         <button class="nav-item" data-section="time-tracking"><span class="nav-icon">◷</span> Temps & budgets</button>
         <button class="nav-item" data-section="resources"><span class="nav-icon">♙</span> Ressources</button>
+        <button class="nav-item" data-section="reports"><span class="nav-icon">▤</span> Reporting</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="system-state"><span class="pulse"></span><div><b>Console sécurisée</b><small>API protégée · Supabase Auth</small></div></div>
@@ -280,6 +281,27 @@
 <p id="budget-message" class="status-banner" role="status"></p></div></div>
 <div class="org-heading"><div><p class="eyebrow">EFFORT REGISTER</p><h2>Historique des temps</h2></div><button id="time-refresh" class="refresh-btn">Actualiser ↻</button></div>
 <div class="table-wrap"><table class="org-table"><thead><tr><th>DATE</th><th>COLLABORATEUR</th><th>TÂCHE</th><th>HEURES</th><th>FACTURABLE</th><th>TAUX</th><th>COÛT</th><th></th></tr></thead><tbody id="time-entry-rows"><tr><td colspan="8">Sélectionnez un projet.</td></tr></tbody></table></div>
+</section>
+<section id="section-reports" class="organizations-section" hidden>
+<div class="org-heading"><div><p class="eyebrow">EXECUTIVE INTELLIGENCE · 10</p><h2>Reporting & performance</h2><p class="muted">Vue consolidée des organisations, projets, efforts, coûts et demandes de support.</p></div><button id="reports-refresh" class="refresh-btn">Actualiser ↻</button></div>
+<div class="metrics-grid reports-metrics">
+<article class="metric-card"><div class="metric-top">ORGANISATIONS ACTIVES</div><strong id="report-orgs">—</strong></article>
+<article class="metric-card"><div class="metric-top">PROJETS</div><strong id="report-projects">—</strong></article>
+<article class="metric-card"><div class="metric-top">TÂCHES</div><strong id="report-tasks">—</strong></article>
+<article class="metric-card"><div class="metric-top">TÂCHES EN RETARD</div><strong id="report-overdue">—</strong></article>
+<article class="metric-card"><div class="metric-top">DEMANDES OUVERTES</div><strong id="report-requests">—</strong></article>
+<article class="metric-card"><div class="metric-top">LIVRABLES EN REVUE</div><strong id="report-deliverables">—</strong></article>
+<article class="metric-card"><div class="metric-top">HEURES SUIVIES</div><strong id="report-hours">—</strong></article>
+<article class="metric-card"><div class="metric-top">COÛTS SAISIS</div><strong id="report-cost">—</strong></article>
+<article class="metric-card"><div class="metric-top">SAISIES SANS TAUX</div><strong id="report-unpriced">—</strong></article>
+</div>
+<div class="org-heading"><div><p class="eyebrow">TENANT PERFORMANCE</p><h2>Performance par organisation</h2></div><button id="export-org-report" class="refresh-btn">Exporter CSV ↓</button></div>
+<div class="org-toolbar"><input id="report-org-search" type="search" placeholder="Rechercher une organisation…"><button id="report-org-filter" class="refresh-btn">Filtrer</button></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>PROJETS</th><th>TÂCHES</th><th>TERMINÉES</th><th>EN RETARD</th><th>HEURES</th><th>COÛTS</th><th>BUDGET</th><th>LIVRABLES</th><th>SUPPORT</th></tr></thead><tbody id="report-org-rows"><tr><td colspan="10">Chargement…</td></tr></tbody></table></div>
+<div class="org-heading"><div><p class="eyebrow">PROJECT PERFORMANCE</p><h2>Performance par projet</h2></div><button id="export-project-report" class="refresh-btn">Exporter CSV ↓</button></div>
+<div class="org-toolbar"><select id="report-project-org"><option value="">Toutes les organisations</option></select><input id="report-project-search" type="search" placeholder="Rechercher un projet…"><button id="report-project-filter" class="refresh-btn">Filtrer</button></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>PROJET</th><th>STATUT</th><th>TÂCHES</th><th>TERMINÉES</th><th>EN RETARD</th><th>ESTIMÉ (H)</th><th>RÉEL (H)</th><th>COÛTS</th><th>BUDGET</th><th>LIVRABLES</th></tr></thead><tbody id="report-project-rows"><tr><td colspan="11">Chargement…</td></tr></tbody></table></div>
+<p id="report-message" class="status-banner" role="status"></p>
 </section>
 <section id="section-operations" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">SERVICE OPERATIONS · 06</p><h2>Centre des opérations</h2><p class="muted">Demandes de service, incidents et maintenance de la plateforme.</p></div><button id="operation-new-request" class="primary-btn compact">＋ Nouvelle demande</button></div>
