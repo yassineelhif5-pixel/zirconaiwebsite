@@ -70,11 +70,11 @@ def create_task_dependency(*, project_id, predecessor_task_id, successor_task_id
                  dependency_type, lag_days],
             )
             row = cursor.fetchone()
-    except IntegrityError as exc:
-        message = str(exc).lower()
-        if "cycle" in message or "self" in message:
-            raise CRMValidationError("This dependency would create a cycle or a self-reference.") from exc
-        raise CRMConflict("This dependency already exists or violates a project constraint.") from exc
+        except IntegrityError as exc:
+            message = str(exc).lower()
+            if "cycle" in message or "self" in message:
+                raise CRMValidationError("This dependency would create a cycle or a self-reference.") from exc
+            raise CRMConflict("This dependency already exists or violates a project constraint.") from exc
     fields = ("id", "organization_id", "project_id", "predecessor_task_id",
               "successor_task_id", "dependency_type", "lag_days", "created_at")
     return dict(zip(fields, row))
