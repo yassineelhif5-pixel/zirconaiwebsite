@@ -6,7 +6,8 @@ from .organization_views import (
     PilotOrganizationDetailView,
     PilotOrganizationMembersView,
 )
-from .project_views import PilotProjectsSummaryView, PilotProjectsView, PilotProjectDetailView\nfrom .crm_views import (
+from .project_views import PilotProjectsSummaryView, PilotProjectsView, PilotProjectDetailView
+from .crm_views import (
     PilotCRMSummaryView,
     PilotCRMContactsView,
     PilotCRMContactDetailView,
