@@ -108,13 +108,14 @@ def project_detail(user_id, organization_id, project_id):
 
 
 def add_project_comment(user_id, organization_id, project_id, body):
-    detail=project_detail(user_id,organization_id,project_id)
+    org=_membership(user_id,_uuid(organization_id,"organization_id"))
+    detail=project_detail(user_id,org["id"],project_id)
     body=" ".join(str(body or "").split())
     if not body or len(body)>5000: raise PortalError("Comment must contain 1 to 5000 characters.")
     with connection.cursor() as cur:
         cur.execute("""INSERT INTO public.project_comments(organization_id,project_id,author_id,body,visibility)
                        VALUES(%s,%s,%s,%s,'client') RETURNING id,author_id,body,created_at""",
-                    [detail["project"]["id"],detail["project"]["id"],user_id,body])
+                    [org["id"],detail["project"]["id"],user_id,body])
         row=cur.fetchone()
     return dict(zip(("id","author_id","body","created_at"),row))
 
@@ -225,7 +226,7 @@ def send_victor_message(user_id, organization_id, message, conversation_id=None,
     with transaction.atomic():
         with connection.cursor() as cur:
             cur.execute("""INSERT INTO public.victor_messages(conversation_id,role,content,provider,model,tokens_input,tokens_output)
-                           VALUES(%s,'assistant',%s,'smartai','%s',%s,%s) RETURNING id,created_at""",
+                           VALUES(%s,'assistant',%s,'smartai',%s,%s,%s) RETURNING id,created_at""",
                         [cid,answer,getattr(settings,"VICTOR_MODEL",""),usage.get("prompt_tokens"),usage.get("completion_tokens")])
             row=cur.fetchone()
             cur.execute("UPDATE public.victor_conversations SET updated_at=NOW() WHERE id=%s",[cid])
