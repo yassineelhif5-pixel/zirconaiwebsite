@@ -45,7 +45,7 @@
       <div class="workspace-label">ESPACE ADMINISTRATEUR</div>
       <nav class="side-nav" aria-label="Navigation principale">
         <button class="nav-item active" data-section="overview"><span class="nav-icon">◫</span> Vue d'ensemble</button>
-        <button class="nav-item" data-section="organizations" disabled><span class="nav-icon">◎</span> Organisations <small>À venir</small></button>
+        <button class="nav-item" data-section="organizations"><span class="nav-icon">◎</span> Organisations</button>
         <button class="nav-item" data-section="crm" disabled><span class="nav-icon">⌁</span> CRM <small>À venir</small></button>
         <button class="nav-item" data-section="projects" disabled><span class="nav-icon">▦</span> Projets <small>À venir</small></button>
         <button class="nav-item" data-section="operations" disabled><span class="nav-icon">⌘</span> Opérations <small>À venir</small></button>
@@ -78,6 +78,15 @@
           <article class="metric-card"><div class="metric-top"><span>EXÉCUTIONS IA</span><span class="metric-symbol">✳</span></div><strong id="metric-ai_agent_runs">—</strong><small>Exécutions d'agents</small><div class="metric-foot">Intelligence artificielle</div></article>
           <article class="metric-card"><div class="metric-top"><span>APPROBATIONS EN ATTENTE</span><span class="metric-symbol">◷</span></div><strong id="metric-pending_approvals">—</strong><small>Approbations à traiter</small><div class="metric-foot">Gouvernance & validation</div></article>
         </section>
+
+        <section id="section-organizations" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">TENANT MANAGEMENT · 02</p><h2>Organisations</h2><p class="muted">Gérez les espaces clients, leurs statuts et leurs membres.</p></div><button id="new-org-btn" class="primary-btn compact">+ Nouvelle organisation</button></div>
+          <div class="org-toolbar"><input id="org-search" type="search" placeholder="Rechercher par nom ou slug…" aria-label="Rechercher une organisation"><select id="org-status" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option value="active">Actives</option><option value="suspended">Suspendues</option><option value="archived">Archivées</option></select><button id="org-search-btn" class="refresh-btn">Rechercher</button></div>
+          <div id="org-message" class="status-banner" role="status" aria-live="polite">Chargement des organisations…</div>
+          <div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>SLUG</th><th>MEMBRES</th><th>STATUT</th><th>CRÉÉE LE</th><th></th></tr></thead><tbody id="org-rows"><tr><td colspan="6">Aucune donnée chargée.</td></tr></tbody></table></div>
+          <div class="org-pagination"><span id="org-count">0 organisation</span><div><button id="org-prev" class="refresh-btn">← Précédent</button><button id="org-next" class="refresh-btn">Suivant →</button></div></div>
+        </section>
+        <dialog id="org-dialog" class="org-dialog"><form id="org-form" method="dialog"><div class="panel-head"><div><p class="eyebrow">NEW TENANT</p><h2>Créer une organisation</h2></div><button id="org-close" class="dialog-close" type="button" aria-label="Fermer">×</button></div><label for="org-name">Nom de l'organisation</label><input id="org-name" name="name" maxlength="160" required placeholder="Ex. Acme Corporation"><label for="org-slug">Identifiant URL (facultatif)</label><input id="org-slug" name="slug" maxlength="80" placeholder="acme-corporation"><label for="org-owner">UUID du propriétaire existant (facultatif)</label><input id="org-owner" name="owner_user_id" placeholder="UUID Supabase Auth"><p class="muted dialog-hint">Le propriétaire doit déjà posséder un compte Supabase Auth. L'invitation par e-mail sera ajoutée dans une prochaine version.</p><p id="org-form-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer l'organisation ↗</button></form></dialog>
         <section class="lower-grid">
           <article class="panel-card">
             <div class="panel-head"><div><p class="eyebrow">PLATFORM HEALTH</p><h2>État de la plateforme</h2></div><span class="live-pill"><i></i> LIVE</span></div>
