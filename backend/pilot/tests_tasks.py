@@ -6,12 +6,28 @@ from rest_framework.test import APIRequestFactory, force_authenticate
 
 from authentication.supabase import SupabaseUser
 from pilot.task_views import PilotTasksView, PilotTasksSummaryView, PilotTaskDetailView
+from pilot.tasks import _planning_values, CRMValidationError
 
 
 class PilotTasksApiTests(SimpleTestCase):
     def setUp(self):
         self.factory = APIRequestFactory()
         self.user = SupabaseUser(id=UUID("11111111-1111-4111-8111-111111111111"), email="pilot@example.test")
+
+
+    def test_planning_values_accept_valid_range_and_hours(self):
+        values = _planning_values("2026-12-01", "2026-12-10", 35, "12.5", "4")
+        self.assertEqual(values[0:3], ("2026-12-01", "2026-12-10", 35))
+        self.assertEqual(str(values[3]), "12.5")
+        self.assertEqual(str(values[4]), "4")
+
+    def test_planning_values_reject_end_before_start(self):
+        with self.assertRaises(CRMValidationError):
+            _planning_values("2026-12-10", "2026-12-01", 0, None, None)
+
+    def test_planning_values_reject_progress_over_100(self):
+        with self.assertRaises(CRMValidationError):
+            _planning_values(None, None, 101, None, None)
 
     @patch("authentication.permissions.is_enabled_pilot", return_value=False)
     def test_non_pilot_cannot_list_tasks(self, _pilot):
