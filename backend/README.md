@@ -201,3 +201,7 @@ The project execution increment adds `project_time_entries` and `project_budgets
 ### Critical path
 
 The Gantt workspace can calculate a project critical path using the task durations (planned calendar dates, or estimated hours converted at 8 hours per calendar day when dates are absent) and FS, SS, FF and SF dependencies with lag days. The calculation performs a topological forward pass and backward pass, returns early/late dates and total float, and highlights zero-float tasks in the Gantt view. Cycles or cross-project dependency references are rejected. The current algorithm uses calendar days, not working-day calendars or holidays.
+
+### Organization business calendars
+
+Each organization can define an IANA timezone, working weekdays (ISO 1–7) and dated holidays. Pilot APIs and the Gantt calendar panel manage these settings. Critical-path calculations now use the organization's working days and holiday exclusions; organizations without a saved calendar use Monday–Friday and no additional holidays. Calendar reads are RLS-scoped to active organization members and browser clients have SELECT-only grants.
