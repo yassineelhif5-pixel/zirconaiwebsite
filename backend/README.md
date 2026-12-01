@@ -146,3 +146,34 @@ L'API tâches accepte et renvoie les champs de planification. Endpoints dépenda
 - `DELETE /api/pilot/task-dependencies/{uuid}/`
 
 La vue Gantt s'appuie maintenant sur les dates planifiées et affiche l'avancement. Les règles calendaires (jours ouvrés, jours fériés), le recalcul automatique des dates selon les dépendances et l'édition par glisser-déposer restent à venir.
+
+## Client Portal & Victor AI
+
+The customer interface is available at `/client/`. It reuses the public Supabase Auth configuration from `pilot/config.js`; no service-role key or database credential is sent to the browser.
+
+Customer API routes (Supabase JWT required):
+- `GET /api/client/organizations/` — active organizations for the signed-in user.
+- `GET /api/client/overview/?organization_id={uuid}` — tenant-scoped KPIs.
+- `GET /api/client/projects/?organization_id={uuid}` and `GET /api/client/projects/{uuid}/?organization_id={uuid}` — projects, tasks, milestones, client-visible comments, decisions and deliverable metadata.
+- `POST /api/client/projects/{uuid}/comments/` — add a client-visible project comment.
+- `POST /api/client/deliverables/{uuid}/decision/` — approve or reject an `in_review` deliverable. Only `owner`, `admin`, `client_admin` and `project_manager` memberships can decide.
+- `GET|POST /api/client/service-requests/` — list the signed-in user's requests or create a request in the active tenant.
+- `GET /api/victor/conversations/?organization_id={uuid}`, `GET /api/victor/conversations/{uuid}/?organization_id={uuid}`, `POST /api/victor/chat/` — user-owned conversation history and chat.
+
+Every data operation checks the signed-in user's active organization membership server-side. Project IDs, organization IDs and conversation IDs are validated together; client requests cannot select another tenant. Internal project comments are excluded from client responses. Deliverable storage paths are not returned to the browser; signed file downloads still require the organization's storage-bucket policy and download flow.
+
+### Victor / HIF connection
+
+Victor calls the existing [SmartAIModelsRouters HIF gateway](https://github.com/yassineelhif5-pixel/SmartAIModelsRouters) REST endpoint `POST /v1/run`. Configure these server-only environment variables on the Django API:
+- `VICTOR_HIF_URL=https://<private-hif-host>/v1/run`
+- `VICTOR_HIF_API_KEY=<HIF_GATEWAY_API_KEY>`
+
+Each Victor turn sends the authorized project context and a bounded conversation transcript; the HIF gateway key is never exposed to the client. The HIF repository documents a **single-tenant private-pilot security model**, so keep it network-restricted and private. Do not expose it directly to customers or treat it as a production multi-tenant control plane. Configure a dedicated/private gateway and validate its deployment, TLS, rate limits, budgets and data-processing terms before enabling Victor for external customers. If these variables are absent, Victor reports that its AI provider is not configured rather than returning a fabricated answer.
+
+### Database migration
+
+The SQL migration is versioned under `backend/supabase/migrations/20261201_client_portal_victor.sql`. It creates client-visible comments and Victor conversation/message storage, enables RLS, and grants authenticated browser clients SELECT only. Writes are performed by the Django API after membership and ownership checks. The migration and an additional privilege-tightening migration have been applied to the configured Supabase project.
+
+### Current boundaries
+
+The portal currently provides project overview, tasks, milestones, decision log, client-visible comments, deliverable review decisions and service requests. Actual file download/upload, invitation emails, in-app notifications, and end-to-end browser testing against a deployed API remain separate integration steps. Victor's UI/API is implemented, but live model responses remain disabled until the private HIF endpoint and server-side key are configured. Do not deploy the client portal publicly until the Django database role, RLS bypass behavior, tenant isolation, CORS/CSP, and storage policies have been verified in a staging environment.
