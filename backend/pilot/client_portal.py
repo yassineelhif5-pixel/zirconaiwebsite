@@ -210,7 +210,7 @@ def send_victor_message(user_id, organization_id, message, conversation_id=None,
     message=" ".join(str(message or "").split())
     if not message or len(message)>12000: raise PortalError("Le message doit contenir 1 à 12000 caractères.")
     pid=_uuid(project_id,"project_id") if project_id else None
-    context={"organization":{"id":org["id"],"name":org["name"]}}
+    context={"organization":{"id":org["id"],"name":org["name"]},"portfolio":list_client_projects(user_id,org["id"])[:50]}
     if pid:
         detail=project_detail(user_id,org["id"],pid)
         context["project"]={**detail,"tasks":detail["tasks"][:100],"milestones":detail["milestones"][:50],"deliverables":detail["deliverables"][:50],"comments":detail["comments"][:30]}
