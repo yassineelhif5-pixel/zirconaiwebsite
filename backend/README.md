@@ -215,3 +215,7 @@ Gantt scheduling: tasks with planned dates can now be moved by dragging their ro
 ## Pilot reporting
 
 The reporting module provides cross-tenant platform KPIs, organization-level summaries and project-level delivery/financial summaries. It includes active organizations, projects, tasks, overdue work, open service requests, deliverables awaiting review, tracked time, priced time-entry costs, unpriced time entries, budget amounts and project progress. Pilot-only endpoints are exposed under `/api/pilot/reports/`; the Pilot Console provides searchable tables and CSV exports. Tracked cost represents time-entry cost data, not invoices or recognized revenue.
+
+### In-app client notifications
+
+The `user_notifications` table stores organization-scoped notifications for project comments, new service requests and submitted deliverables. Notifications are created for relevant organization roles, excluding the actor, and can be listed or marked read by the authenticated recipient. RLS exposes only each user's own notifications; browser clients have SELECT-only table grants and state changes go through the client API. The customer portal includes an activity center and unread count. Email delivery and push notifications are not part of this module.
