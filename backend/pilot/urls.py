@@ -13,7 +13,7 @@ from .crm_views import (
     PilotCRMSummaryView, PilotCRMContactsView, PilotCRMContactDetailView,
     PilotCRMOpportunitiesView, PilotCRMOpportunityDetailView,
 )
-from .operations_views import (
+from .client_portal_urls import urlpatterns as client_portal_urlpatterns\nfrom .operations_views import (
     PilotOperationsSummaryView, PilotServiceRequestsView,
     PilotServiceRequestDetailView, PilotIncidentsView,
     PilotIncidentDetailView, PilotMaintenancePlansView,
