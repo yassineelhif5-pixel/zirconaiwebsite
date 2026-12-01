@@ -75,3 +75,16 @@ All CRM routes require a valid Supabase access token and an enabled `platform_pi
 - `PATCH /api/pilot/crm/opportunities/{uuid}/`: update opportunity fields.
 
 Contacts and opportunities are validated against the selected organization. Linked contacts must belong to the same organization; owners must already exist in Supabase Auth. The service uses parameterized SQL and does not expose database credentials to the browser. The Pilot UI provides contact and opportunity listing, filtering, creation and CRM summary cards. Tenant-member CRM access and invitations are not part of this Pilot-only increment.
+
+## Pilot Project Portfolio API
+
+All project portfolio routes require a valid Supabase access token and an enabled `platform_pilots` record. The implementation uses the existing `public.projects` and `public.organizations` tables; it does not create or alter database tables.
+
+- `GET /api/pilot/projects/summary/`: total projects, counts by status and lifecycle phase, and number of organizations with projects.
+- `GET /api/pilot/projects/?page=1&page_size=25&search=&status=&lifecycle_stage=&organization_id=`: paginated project list with optional filters.
+- `POST /api/pilot/projects/`: create a project. Required: `organization_id`, `code`, `name`. Optional: description, lifecycle_stage (`discovery`, `planning`, `execution`, `closure`) and status (`active`, `on_hold`, `completed`, `cancelled`). The creator is taken from the verified JWT identity.
+- `PATCH /api/pilot/projects/{uuid}/`: update project code, name, description, lifecycle phase or status.
+
+Project codes are unique within each organization. Projects can only be created for active organizations. The Pilot UI includes portfolio KPIs, text and status/phase/organization filters, project listing and a creation dialog.
+
+The existing `projects` schema currently contains portfolio-level fields only. Detailed task planning, milestones, time tracking, budgets, assignments and tenant-member access require separate schema design and RLS policies before implementation.
