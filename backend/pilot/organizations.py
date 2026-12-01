@@ -116,10 +116,12 @@ def update_organization(organization_id, *, name=None, status=None):
     if name is None and status is None:
         raise InvalidOrganization("Provide at least one field to update.")
     if name is not None:
+        if not isinstance(name, str):
+            raise InvalidOrganization("Organization name must be a string.")
         name = " ".join(name.split())
         if not name or len(name) > 160:
             raise InvalidOrganization("Organization name must contain 1 to 160 characters.")
-    if status is not None and status not in ALLOWED_STATUSES:
+    if status is not None and (not isinstance(status, str) or status not in ALLOWED_STATUSES):
         raise InvalidOrganization("Unsupported organization status.")
 
     updates = []
@@ -174,7 +176,7 @@ def add_member(organization_id, *, user_id, role):
         user_id = str(UUID(str(user_id)))
     except (ValueError, TypeError, AttributeError):
         raise InvalidOrganization("user_id must be a valid UUID.")
-    if role not in ALLOWED_ROLES:
+    if not isinstance(role, str) or role not in ALLOWED_ROLES:
         raise InvalidOrganization("Unsupported organization role.")
     if not _organization_exists(organization_id):
         raise OrganizationNotFound("Organization not found.")
