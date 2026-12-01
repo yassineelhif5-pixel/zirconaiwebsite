@@ -58,3 +58,24 @@
 .milestone-table td{vertical-align:middle}
 #milestone-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text);resize:vertical;font:inherit}
 #milestone-form textarea:focus{outline:none;border-color:var(--gold)}
+
+
+/* Project Gantt */
+.gantt-disclaimer{margin:12px 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(201,166,72,.07);color:#c3c4b8;font-size:11px;line-height:1.6}
+.gantt-legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;color:var(--muted);font-size:10px}
+.gantt-legend span{display:flex;align-items:center;gap:6px}
+.gantt-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.gantt-dot.todo{background:#7c94a1}.gantt-dot.in_progress{background:#d6ad53}.gantt-dot.blocked{background:#d77d70}.gantt-dot.done{background:#71b99b}.gantt-dot.cancelled{background:#777}
+.gantt-chart{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:rgba(14,33,43,.65);padding:10px}
+.gantt-scale,.gantt-row{display:grid;grid-template-columns:minmax(190px,260px) minmax(420px,1fr);gap:14px;align-items:center;min-width:650px}
+.gantt-scale{padding:10px 12px;border-bottom:1px solid var(--line);color:#8f9e96;font:9px "JetBrains Mono",monospace;letter-spacing:.06em}
+.gantt-ticks{display:flex;justify-content:space-between}
+.gantt-row{padding:11px 12px;border-bottom:1px solid rgba(237,230,214,.06)}
+.gantt-row:last-child{border-bottom:0}
+.gantt-task-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gantt-task-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:11px}
+.gantt-task-info small{color:var(--muted);font-size:9px}
+.gantt-track{height:24px;position:relative;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) calc(20% - 1px),rgba(255,255,255,.09) calc(20% - 1px),rgba(255,255,255,.09) 20%)}
+.gantt-bar{position:absolute;top:5px;height:14px;min-width:5px;border-radius:5px;box-shadow:0 2px 8px #0004}
+.gantt-bar.todo{background:#7c94a1}.gantt-bar.in_progress{background:#d6ad53}.gantt-bar.blocked{background:#d77d70}.gantt-bar.done{background:#71b99b}.gantt-bar.cancelled{background:#777}
+.gantt-unplanned{position:absolute;top:4px;left:8px;color:var(--muted);font-size:9px;font-style:italic}
