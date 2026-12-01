@@ -1,3 +1,6 @@
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
 from django.db import IntegrityError, connection, transaction
 
 from .crm import CRMConflict, CRMNotFound, CRMValidationError, _clean_text, _uuid
@@ -42,6 +45,41 @@ def _validate_milestone(project_id, milestone_id):
         )
         if cursor.fetchone() is None:
             raise CRMValidationError("The milestone must belong to this project.")
+
+
+def _date_value(value, field):
+    if value in (None, ""):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat() if isinstance(value, str) else value.isoformat()
+    except (ValueError, TypeError, AttributeError):
+        raise CRMValidationError(f"{field} must use YYYY-MM-DD format.")
+
+
+def _hours_value(value, field):
+    if value in (None, ""):
+        return None
+    try:
+        number = Decimal(str(value))
+    except (InvalidOperation, ValueError, TypeError):
+        raise CRMValidationError(f"{field} must be a valid number.")
+    if not number.is_finite() or number < 0 or number > Decimal("999999.99"):
+        raise CRMValidationError(f"{field} must be between 0 and 999999.99.")
+    return number
+
+
+def _planning_values(start, end, progress, estimated, actual):
+    start = _date_value(start, "planned_start_at")
+    end = _date_value(end, "planned_end_at")
+    if start and end and end < start:
+        raise CRMValidationError("planned_end_at cannot be earlier than planned_start_at.")
+    try:
+        progress = int(progress)
+    except (ValueError, TypeError):
+        raise CRMValidationError("progress_percent must be an integer between 0 and 100.")
+    if progress < 0 or progress > 100:
+        raise CRMValidationError("progress_percent must be between 0 and 100.")
+    return start, end, progress, _hours_value(estimated, "estimated_hours"), _hours_value(actual, "actual_hours")
 
 
 def task_summary(*, organization_id=None, project_id=None):
@@ -102,12 +140,15 @@ def list_tasks(*, organization_id=None, project_id=None, status="", priority="",
     where_sql = " WHERE " + " AND ".join(clauses) if clauses else ""
     fields = ("id", "organization_id", "project_id", "project_name", "milestone_id", "title",
               "description", "status", "priority", "assigned_to", "assignee_email", "due_at",
-              "created_at", "updated_at")
+              "created_at", "updated_at", "planned_start_at", "planned_end_at",
+              "progress_percent", "estimated_hours", "actual_hours")
     with connection.cursor() as cursor:
         cursor.execute(
             f"""SELECT t.id, t.organization_id, t.project_id, p.name, t.milestone_id,
                        t.title, t.description, t.status, t.priority, t.assigned_to,
-                       u.email, t.due_at, t.created_at, t.updated_at
+                       u.email, t.due_at, t.created_at, t.updated_at,
+                       t.planned_start_at, t.planned_end_at, t.progress_percent,
+                       t.estimated_hours, t.actual_hours
                 FROM public.project_tasks t
                 JOIN public.projects p ON p.id = t.project_id
                 LEFT JOIN auth.users u ON u.id = t.assigned_to
@@ -129,7 +170,9 @@ def list_tasks(*, organization_id=None, project_id=None, status="", priority="",
 
 
 def create_task(*, organization_id, project_id, title, description=None, milestone_id=None,
-                status="todo", priority="medium", assigned_to=None, due_at=None):
+                status="todo", priority="medium", assigned_to=None, due_at=None,
+                planned_start_at=None, planned_end_at=None, progress_percent=0,
+                estimated_hours=None, actual_hours=None):
     organization_id = _uuid(organization_id, "organization_id")
     project_id = _uuid(project_id, "project_id")
     _validate_project(project_id, organization_id)
@@ -143,29 +186,36 @@ def create_task(*, organization_id, project_id, title, description=None, milesto
     assigned_to = _uuid(assigned_to, "assigned_to") if assigned_to else None
     _validate_milestone(project_id, milestone_id)
     _validate_assignee(organization_id, assigned_to)
+    planned_start_at, planned_end_at, progress_percent, estimated_hours, actual_hours = _planning_values(
+        planned_start_at, planned_end_at, progress_percent, estimated_hours, actual_hours)
     try:
         with connection.cursor() as cursor:
             cursor.execute(
                 """INSERT INTO public.project_tasks
                    (organization_id, project_id, milestone_id, title, description,
-                    status, priority, assigned_to, due_at)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    status, priority, assigned_to, due_at, planned_start_at, planned_end_at,
+                    progress_percent, estimated_hours, actual_hours)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                    RETURNING id, organization_id, project_id, milestone_id, title,
                              description, status, priority, assigned_to, due_at,
-                             created_at, updated_at""",
+                             created_at, updated_at, planned_start_at, planned_end_at,
+                             progress_percent, estimated_hours, actual_hours""",
                 [organization_id, project_id, milestone_id, title, description,
-                 status, priority, assigned_to, due_at or None],
+                 status, priority, assigned_to, due_at or None, planned_start_at, planned_end_at,
+                 progress_percent, estimated_hours, actual_hours],
             )
             row = cursor.fetchone()
     except IntegrityError as exc:
         raise CRMConflict("The task could not be created because a related record conflicts.") from exc
     return dict(zip(("id","organization_id","project_id","milestone_id","title","description",
-                     "status","priority","assigned_to","due_at","created_at","updated_at"), row))
+                     "status","priority","assigned_to","due_at","created_at","updated_at",
+                     "planned_start_at","planned_end_at","progress_percent","estimated_hours","actual_hours"), row))
 
 
 def update_task(task_id, **changes):
     task_id = _uuid(task_id, "task_id")
-    allowed = {"title", "description", "milestone_id", "status", "priority", "assigned_to", "due_at"}
+    allowed = {"title", "description", "milestone_id", "status", "priority", "assigned_to", "due_at",
+               "planned_start_at", "planned_end_at", "progress_percent", "estimated_hours", "actual_hours"}
     if not changes or set(changes) - allowed:
         raise CRMValidationError("No supported task fields were provided.")
     with transaction.atomic():
@@ -197,6 +247,22 @@ def update_task(task_id, **changes):
                 value = _uuid(changes["assigned_to"], "assigned_to") if changes["assigned_to"] else None
                 _validate_assignee(organization_id, value)
                 updates.append("assigned_to = %s"); params.append(value)
+            planning_keys = {"planned_start_at", "planned_end_at", "progress_percent", "estimated_hours", "actual_hours"}
+            if planning_keys.intersection(changes):
+                cursor.execute(
+                    "SELECT planned_start_at, planned_end_at, progress_percent, estimated_hours, actual_hours FROM public.project_tasks WHERE id = %s",
+                    [task_id],
+                )
+                existing_planning = cursor.fetchone()
+                values = dict(zip(("planned_start_at","planned_end_at","progress_percent","estimated_hours","actual_hours"), existing_planning))
+                values.update({key: value for key, value in changes.items() if key in planning_keys})
+                start, end, progress, estimated, actual = _planning_values(
+                    values["planned_start_at"], values["planned_end_at"], values["progress_percent"],
+                    values["estimated_hours"], values["actual_hours"])
+                for column, value in (("planned_start_at",start),("planned_end_at",end),
+                                      ("progress_percent",progress),("estimated_hours",estimated),("actual_hours",actual)):
+                    if column in changes:
+                        updates.append(f"{column} = %s"); params.append(value)
             if "due_at" in changes:
                 updates.append("due_at = %s"); params.append(changes["due_at"] or None)
             updates.append("updated_at = NOW()")
@@ -205,9 +271,11 @@ def update_task(task_id, **changes):
                 f"""UPDATE public.project_tasks SET {', '.join(updates)}
                     WHERE id = %s
                     RETURNING id, organization_id, project_id, milestone_id, title, description,
-                              status, priority, assigned_to, due_at, created_at, updated_at""",
+                              status, priority, assigned_to, due_at, created_at, updated_at,
+                              planned_start_at, planned_end_at, progress_percent, estimated_hours, actual_hours""",
                 params,
             )
             row = cursor.fetchone()
     return dict(zip(("id","organization_id","project_id","milestone_id","title","description",
-                     "status","priority","assigned_to","due_at","created_at","updated_at"), row))
+                     "status","priority","assigned_to","due_at","created_at","updated_at",
+                     "planned_start_at","planned_end_at","progress_percent","estimated_hours","actual_hours"), row))
