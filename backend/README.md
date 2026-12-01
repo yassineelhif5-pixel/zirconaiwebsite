@@ -129,13 +129,9 @@ The Pilot operations center exposes request creation, request status updates, in
 Statuts disponibles : `planned`, `in_progress`, `completed`, `blocked`, `cancelled`. La console affiche le nombre de tâches rattachées au jalon et le nombre de tâches terminées. Les opérations sont réservées aux comptes Pilot. La table Supabase `project_milestones` existante est réutilisée sans migration.
 
 
-## Project Execution — planning Gantt (vue initiale)
+## Project Execution — planning Gantt
 
-La console Pilot propose une vue chronologique à partir de `GET /api/pilot/tasks/?page=1&page_size=100`. Elle affiche les tâches, le projet associé, le statut et les échéances. Les couleurs distinguent les statuts. Le filtre accepte un texte, un projet et un statut.
-
-**Limite de données importante :** le schéma Supabase actuel de `project_tasks` ne contient pas de champ `start_at` ou `end_at`, uniquement `created_at` et `due_at`. Dans cette première vue, `created_at` sert uniquement de repère visuel provisoire et ne doit pas être interprété comme un début planifié. Les tâches sans échéance sont signalées sans barre. La vue est limitée aux 100 premières tâches retournées.
-
-Pour un Gantt de production, prévoir une évolution de schéma validée : dates planifiées de début/fin, durée, dépendances entre tâches, jalons, calendrier ouvré, avancement en pourcentage et règles RLS/permissions tenant. Aucun changement de schéma n'est appliqué par cette livraison.
+La première vue chronologique fondée sur `created_at` était provisoire et a été remplacée par la planification avancée décrite dans la section suivante. Le Gantt utilise désormais `planned_start_at` et `planned_end_at`, avec visualisation du pourcentage d'avancement. Les champs sont définis par la migration Supabase `project_execution_planning_and_dependencies`.
 
 
 ## Project Execution — planification avancée
