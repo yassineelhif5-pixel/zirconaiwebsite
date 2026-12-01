@@ -38,3 +38,17 @@
 .task-table{min-width:850px}
 .task-table td{vertical-align:middle}
 @media(max-width:680px){.task-form-grid{grid-template-columns:1fr}}
+
+/* Operations center */
+.ops-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ops-tab{padding:9px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:11px}
+.ops-tab.active{border-color:rgba(201,166,72,.35);background:rgba(201,166,72,.1);color:var(--gold2)}
+.ops-tabs #ops-refresh{margin-left:auto}
+.ops-panel .org-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 170px 170px auto;gap:9px;margin:14px 0}
+.ops-panel .org-toolbar input,.ops-panel .org-toolbar select,.org-dialog select,.org-dialog textarea{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text);font:11px "Space Grotesk",sans-serif}
+.ops-status-select{max-width:145px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#0a1c25;color:var(--text);font-size:10px}
+.operations-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 12px}
+.operations-metrics .metric-card{min-height:120px}
+.operations-metrics .metric-card strong{font-size:32px}
+@media(max-width:900px){.ops-panel .org-toolbar{grid-template-columns:1fr 1fr}.operations-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ops-tabs{gap:4px}.ops-tab{padding:8px}.ops-tabs #ops-refresh{margin-left:0}.ops-panel .org-toolbar{grid-template-columns:1fr}.operations-metrics{grid-template-columns:1fr 1fr}}
