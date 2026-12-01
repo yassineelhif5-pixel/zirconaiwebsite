@@ -12,7 +12,8 @@ class ReportingValidationTests(SimpleTestCase):
 
     def test_optional_organization_filter(self):
         self.assertIsNone(_org_id(None))
-        self.assertEqual(_org_id(str(uuid4())),str(uuid4()) if False else _org_id(str(uuid4())))
+        value=str(uuid4())
+        self.assertEqual(_org_id(value),value)
 
     def test_invalid_organization_filter_is_rejected(self):
         with self.assertRaises(ReportingError):
