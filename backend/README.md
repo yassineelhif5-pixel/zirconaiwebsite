@@ -160,7 +160,7 @@ Customer API routes (Supabase JWT required):
 - `GET|POST /api/client/service-requests/` — list the signed-in user's requests or create a request in the active tenant.
 - `GET /api/victor/conversations/?organization_id={uuid}`, `GET /api/victor/conversations/{uuid}/?organization_id={uuid}`, `POST /api/victor/chat/` — user-owned conversation history and chat.
 
-Every data operation checks the signed-in user's active organization membership server-side. Project IDs, organization IDs and conversation IDs are validated together; client requests cannot select another tenant. Internal project comments are excluded from client responses. Deliverable storage paths are not returned to the browser; signed file downloads still require the organization's storage-bucket policy and download flow.
+Every data operation checks the signed-in user's active organization membership server-side. Project IDs, organization IDs and conversation IDs are validated together; client requests cannot select another tenant. Internal project comments are excluded from client responses. The object key is returned only as a storage identifier, never as a public URL. Downloads use the authenticated Storage endpoint and the private bucket's organization/project RLS policies; no public object URL is created.
 
 ### Victor / HIF connection
 
