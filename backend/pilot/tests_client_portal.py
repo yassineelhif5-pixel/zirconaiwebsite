@@ -22,6 +22,7 @@ class ClientPortalUnitTests(SimpleTestCase):
     def test_client_routes_are_registered(self):
         self.assertEqual(resolve("/api/client/organizations/").url_name, "client-organizations")
         self.assertEqual(resolve("/api/victor/chat/").url_name, "victor-chat")
+        self.assertEqual(resolve("/api/client/projects/"+str(uuid4())+"/deliverables/").url_name, "client-project-deliverables")
 
     @patch("pilot.client_portal.user_organizations", return_value=[{"id": str(uuid4()), "name": "Tenant"}])
     def test_organizations_endpoint_returns_memberships(self, organizations):
