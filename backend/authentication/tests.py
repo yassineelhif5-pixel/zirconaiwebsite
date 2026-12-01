@@ -15,6 +15,7 @@ from authentication.supabase import SupabaseJWTAuthentication
 )
 class SupabaseJWTAuthenticationTests(SimpleTestCase):
     def setUp(self):
+        SupabaseJWTAuthentication._jwks_client = None
         self.factory = APIRequestFactory()
         self.auth = SupabaseJWTAuthentication()
 
