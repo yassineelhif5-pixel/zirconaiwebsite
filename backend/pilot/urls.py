@@ -14,6 +14,7 @@ from .crm_views import (
     PilotCRMOpportunitiesView, PilotCRMOpportunityDetailView,
 )
 from .client_portal_urls import urlpatterns as client_portal_urlpatterns
+from .licensing_urls import urlpatterns as licensing_urlpatterns
 from .operations_views import (
     PilotOperationsSummaryView, PilotServiceRequestsView,
     PilotServiceRequestDetailView, PilotIncidentsView,
@@ -51,4 +52,4 @@ urlpatterns = [
     path("pilot/maintenance-plans/", PilotMaintenancePlansView.as_view(), name="pilot-maintenance-plans"),
 ]
 
-urlpatterns += client_portal_urlpatterns
+urlpatterns += client_portal_urlpatterns + licensing_urlpatterns
