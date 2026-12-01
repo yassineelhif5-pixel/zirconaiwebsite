@@ -6,7 +6,7 @@ from rest_framework.test import APIRequestFactory, force_authenticate
 
 from authentication.supabase import SupabaseUser
 from pilot.views import PilotOverviewView
-from pilot.organization_views import PilotOrganizationsView, PilotOrganizationDetailView, PilotOrganizationMembersView
+from pilot.organization_views import PilotOrganizationsView, PilotOrganizationDetailView, PilotOrganizationMembersView, PilotOrganizationMemberDetailView
 
 
 class PilotOverviewAuthorizationTests(SimpleTestCase):
