@@ -47,7 +47,7 @@
         <button class="nav-item active" data-section="overview"><span class="nav-icon">◫</span> Vue d'ensemble</button>
         <button class="nav-item" data-section="organizations"><span class="nav-icon">◎</span> Organisations</button>
         <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
-        <button class="nav-item" data-section="projects" disabled><span class="nav-icon">▦</span> Projets <small>À venir</small></button>
+        <button class="nav-item" data-section="projects"><span class="nav-icon">▦</span> Projets</button>
         <button class="nav-item" data-section="operations" disabled><span class="nav-icon">⌘</span> Opérations <small>À venir</small></button>
       </nav>
       <div class="sidebar-bottom">
@@ -90,7 +90,27 @@
 
 
 
-        <section id="section-crm" class="organizations-section" hidden>
+
+        <section id="section-projects" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">PROJECT PORTFOLIO · 04</p><h2>Portefeuille projets</h2><p class="muted">Suivez les projets de toutes les organisations clientes.</p></div><button id="project-new-btn" class="primary-btn compact">+ Nouveau projet</button></div>
+          <div class="crm-summary-grid">
+            <article class="metric-card"><div class="metric-top">PROJETS</div><strong id="project-total">—</strong><small>Projets enregistrés</small></article>
+            <article class="metric-card"><div class="metric-top">EN COURS</div><strong id="project-active">—</strong><small>Projets actifs</small></article>
+            <article class="metric-card"><div class="metric-top">ORGANISATIONS</div><strong id="project-org-count">—</strong><small>Avec au moins un projet</small></article>
+          </div>
+          <div class="org-toolbar"><input id="project-search" type="search" placeholder="Nom, code ou description"><input id="project-org" placeholder="UUID organisation"><select id="project-status"><option value="">Tous les statuts</option><option value="active">Actif</option><option value="on_hold">En pause</option><option value="completed">Terminé</option><option value="cancelled">Annulé</option></select><select id="project-stage"><option value="">Toutes les phases</option><option value="discovery">Découverte</option><option value="planning">Planification</option><option value="execution">Exécution</option><option value="closure">Clôture</option></select><button id="project-search-btn" class="refresh-btn">Rechercher</button></div>
+          <div id="project-message" class="status-banner" role="status">Chargement des projets…</div>
+          <div class="table-wrap"><table class="org-table"><thead><tr><th>CODE</th><th>PROJET</th><th>ORGANISATION</th><th>PHASE</th><th>STATUT</th><th>CRÉÉ LE</th></tr></thead><tbody id="project-rows"></tbody></table></div>
+        </section>
+        <dialog id="project-dialog" class="org-dialog"><form id="project-form"><div class="panel-head"><div><p class="eyebrow">PROJECT PORTFOLIO · NOUVEAU</p><h2>Créer un projet</h2></div><button type="button" class="dialog-close" data-close="project-dialog">×</button></div>
+          <label for="project-org-id">UUID organisation *</label><input id="project-org-id" required placeholder="UUID de l'organisation">
+          <label for="project-code">Code projet *</label><input id="project-code" required maxlength="60" placeholder="ZAI-001">
+          <label for="project-name">Nom du projet *</label><input id="project-name" required maxlength="200">
+          <label for="project-description">Description</label><textarea id="project-description" rows="3" maxlength="5000"></textarea>
+          <label for="project-lifecycle">Phase</label><select id="project-lifecycle"><option value="discovery">Découverte</option><option value="planning">Planification</option><option value="execution">Exécution</option><option value="closure">Clôture</option></select>
+          <label for="project-create-status">Statut</label><select id="project-create-status"><option value="active">Actif</option><option value="on_hold">En pause</option><option value="completed">Terminé</option><option value="cancelled">Annulé</option></select>
+          <p id="project-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer le projet</button></form></dialog>
+\n        <section id="section-crm" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP · 03</p><h2>CRM commercial</h2><p class="muted">Contacts, prospects et opportunités par organisation.</p></div></div>
           <div class="crm-summary-grid">
             <article class="metric-card"><div class="metric-top">CONTACTS</div><strong id="crm-total-contacts">—</strong><small>Contacts centralisés</small></article>
