@@ -159,7 +159,7 @@ def create_client_deliverable(user_id, organization_id, project_id, title, stora
             raise PortalError("Le fichier n'a pas été trouvé dans le stockage sécurisé.")
         cur.execute("""INSERT INTO public.project_deliverables
                        (organization_id,project_id,title,deliverable_type,status,storage_path,version)
-                       VALUES(%s,%s,%s,'document','draft',%s,%s)
+                       VALUES(%s,%s,%s,'document','in_review',%s,%s)
                        RETURNING id,title,deliverable_type,status,storage_path,version,created_at""",
                     [org["id"],pid,title,path,version])
         row=cur.fetchone()
