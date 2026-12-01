@@ -51,3 +51,13 @@ Authorization: Bearer <supabase_access_token>
 The JWT verifier uses the project's public JWKS and validates signature, allowed asymmetric algorithm, issuer, audience, expiry and subject. Tokens with a non-`authenticated` role or anonymous-session claim are rejected. Pilot authorization is looked up server-side from `platform_pilots`; browser-supplied role/tenant claims are not trusted.
 
 The Pilot overview is currently an API endpoint, not yet a production admin UI. The UI and user-management actions are the next delivery stage.
+
+## Pilot Console (frontend)
+
+The static administration interface is in `/pilot/` and is served independently from Django. Configure `pilot/config.js` with the public Supabase URL, the project's publishable/anon key, and the HTTPS API base URL. Never put database credentials, Django secrets, Supabase secret keys or service-role keys in browser assets.
+
+The browser authenticates through Supabase Auth and sends its short-lived access token to Django. Django validates the token and checks the Pilot registry in PostgreSQL before returning global metrics.
+
+Because the browser and API may use different hostnames, set `CORS_ALLOWED_ORIGINS` to the exact HTTPS portal origins. Wildcard origins are intentionally not supported. Also set `DJANGO_ALLOWED_HOSTS` to the API hostnames. The default example uses `https://zirconai.fr` and `https://www.zirconai.fr`; adjust these to the actual portal hostname before deployment.
+
+The browser keeps tokens in tab-scoped `sessionStorage`, not persistent local storage. This is not equivalent to an HttpOnly-cookie BFF architecture; deploy only with HTTPS, strict CSP, no untrusted scripts, and routine dependency/security updates. A future hardening phase should move refresh tokens to a server-managed HttpOnly Secure SameSite cookie if the hosting architecture supports it.
