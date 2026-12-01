@@ -128,3 +128,14 @@
 .calendar-holiday-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;margin:16px 0}
 .calendar-holiday-form input{width:100%}
 @media(max-width:650px){.calendar-fields,.calendar-holiday-form{grid-template-columns:1fr}}
+
+.resource-controls,.resource-controls .resource-period{background:rgba(14,33,43,.75);border:1px solid var(--line);border-radius:11px;padding:17px;margin:12px 0}
+.resource-controls label{display:block;color:var(--muted);font-size:11px;margin:8px 0}
+.resource-controls select,.resource-period input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text)}
+.resource-controls>select{width:100%;max-width:520px}
+.resource-period{display:flex;align-items:end;gap:12px;padding:0!important;border:0!important;margin:12px 0!important}
+.resource-period label{flex:1}
+.resource-period input{width:100%}
+.resource-overloaded td{color:#f1a18c!important;background:rgba(166,77,70,.08)}
+#resource-capacity-rows input{min-width:110px;width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:#091821;color:var(--text)}
+@media(max-width:650px){.resource-period{align-items:stretch;flex-direction:column}}
