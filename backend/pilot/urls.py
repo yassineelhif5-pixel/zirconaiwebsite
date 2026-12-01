@@ -3,7 +3,7 @@ from django.urls import path
 from .views import CurrentUserView, PilotOverviewView
 from .organization_views import (
     PilotOrganizationsView, PilotOrganizationDetailView,
-    PilotOrganizationMembersView, PilotOrganizationMemberDetailView,
+    PilotOrganizationMembersView, PilotOrganizationMemberDetailView, PilotOrganizationInviteView,
 )
 from .project_views import PilotProjectsSummaryView, PilotProjectsView, PilotProjectDetailView
 from .task_views import PilotTasksSummaryView, PilotTasksView, PilotTaskDetailView
@@ -26,6 +26,7 @@ urlpatterns = [
     path("pilot/organizations/", PilotOrganizationsView.as_view(), name="pilot-organizations"),
     path("pilot/organizations/<uuid:organization_id>/", PilotOrganizationDetailView.as_view(), name="pilot-organization-detail"),
     path("pilot/organizations/<uuid:organization_id>/members/", PilotOrganizationMembersView.as_view(), name="pilot-organization-members"),
+    path("pilot/organizations/<uuid:organization_id>/invitations/", PilotOrganizationInviteView.as_view(), name="pilot-organization-invitations"),
     path("pilot/organizations/<uuid:organization_id>/members/<uuid:membership_id>/", PilotOrganizationMemberDetailView.as_view(), name="pilot-organization-member-detail"),
     path("pilot/projects/summary/", PilotProjectsSummaryView.as_view(), name="pilot-projects-summary"),
     path("pilot/projects/", PilotProjectsView.as_view(), name="pilot-projects"),
