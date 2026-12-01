@@ -13,7 +13,8 @@ from .crm_views import (
     PilotCRMSummaryView, PilotCRMContactsView, PilotCRMContactDetailView,
     PilotCRMOpportunitiesView, PilotCRMOpportunityDetailView,
 )
-from .client_portal_urls import urlpatterns as client_portal_urlpatterns\nfrom .operations_views import (
+from .client_portal_urls import urlpatterns as client_portal_urlpatterns
+from .operations_views import (
     PilotOperationsSummaryView, PilotServiceRequestsView,
     PilotServiceRequestDetailView, PilotIncidentsView,
     PilotIncidentDetailView, PilotMaintenancePlansView,
@@ -48,3 +49,5 @@ urlpatterns = [
     path("pilot/incidents/<uuid:incident_id>/", PilotIncidentDetailView.as_view(), name="pilot-incident-detail"),
     path("pilot/maintenance-plans/", PilotMaintenancePlansView.as_view(), name="pilot-maintenance-plans"),
 ]
+
+urlpatterns += client_portal_urlpatterns
