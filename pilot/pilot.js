@@ -175,6 +175,33 @@
   });
 
 
+  let activeMembersOrganization = null;
+  const organizationRoles = {owner:"Propriétaire",admin:"Administrateur",project_manager:"Chef de projet",tech_lead:"Tech Lead",developer:"Développeur",support:"Support",client_admin:"Administrateur client",client_user:"Utilisateur client",observer:"Observateur"};
+  function membersMessage(message,error=false){const node=$("members-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadOrganizationMembers(){
+    if(!activeMembersOrganization)return;
+    membersMessage("Chargement des membres…");
+    try{
+      const result=await api("/pilot/organizations/"+encodeURIComponent(activeMembersOrganization.id)+"/members/");
+      const body=$("member-rows");body.replaceChildren();
+      (result.items||[]).forEach(member=>{
+        const tr=document.createElement("tr"),identity=document.createElement("td");
+        identity.textContent=member.email||member.user_id;tr.appendChild(identity);
+        const roleCell=document.createElement("td"),select=document.createElement("select");select.className="member-role-select";
+        Object.entries(organizationRoles).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=member.role===value;select.appendChild(option);});
+        select.addEventListener("change",async()=>{try{await api("/pilot/organizations/"+encodeURIComponent(activeMembersOrganization.id)+"/members/"+encodeURIComponent(member.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:select.value})});membersMessage("Rôle mis à jour.");await loadOrganizationMembers();}catch(error){membersMessage(error.message,true);await loadOrganizationMembers();}});
+        roleCell.appendChild(select);tr.appendChild(roleCell);
+        const date=document.createElement("td");date.textContent=member.created_at?new Date(member.created_at).toLocaleDateString("fr-FR"):"—";tr.appendChild(date);
+        const action=document.createElement("td"),remove=document.createElement("button");remove.className="refresh-btn danger-btn";remove.textContent="Retirer";
+        remove.addEventListener("click",async()=>{if(!window.confirm("Retirer cet utilisateur de l'organisation ?"))return;try{await api("/pilot/organizations/"+encodeURIComponent(activeMembersOrganization.id)+"/members/"+encodeURIComponent(member.id)+"/",{method:"DELETE"});membersMessage("Membre retiré.");await loadOrganizationMembers();await loadOrganizations();}catch(error){membersMessage(error.message,true);}});
+        action.appendChild(remove);tr.appendChild(action);body.appendChild(tr);
+      });
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="Aucun membre dans cette organisation.";tr.appendChild(td);body.appendChild(tr);}
+      membersMessage((result.total||0)+" membre(s).");
+    }catch(error){membersMessage(error.message,true);}
+  }
+  $("members-close").addEventListener("click",()=>$("members-dialog").close());
+  $("member-add-btn").addEventListener("click",async()=>{const userId=$("member-user-id").value.trim(),role=$("member-role").value;if(!userId){membersMessage("Saisissez l'UUID de l'utilisateur.",true);return;}$("member-add-btn").disabled=true;try{await api("/pilot/organizations/"+encodeURIComponent(activeMembersOrganization.id)+"/members/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:userId,role})});$("member-user-id").value="";await loadOrganizationMembers();await loadOrganizations();}catch(error){membersMessage(error.message,true);}finally{$("member-add-btn").disabled=false;}});
   let organizationPage = 1;
   const organizationPageSize = 25;
   let organizationTotal = 0;
@@ -231,6 +258,9 @@
           } catch (error) { setOrganizationMessage(error.message, true); }
         });
         action.appendChild(button);
+        const membersButton=document.createElement("button");membersButton.className="refresh-btn";membersButton.textContent="Membres";
+        membersButton.addEventListener("click",()=>{activeMembersOrganization=org;$("members-title").textContent="Membres · "+org.name;$("member-user-id").value="";$("members-dialog").showModal();loadOrganizationMembers();});
+        action.appendChild(membersButton);
         tr.appendChild(action);
         body.appendChild(tr);
       });
