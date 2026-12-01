@@ -14,3 +14,10 @@
 #section-crm .org-toolbar input{flex:1}
 #section-crm .org-toolbar select{min-width:145px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text)}
 @media(max-width:650px){.crm-summary-grid{grid-template-columns:1fr}.crm-tabs{flex-wrap:wrap}}
+
+/* Project portfolio */
+#section-projects .org-toolbar input{flex:1;min-width:130px}
+#section-projects .org-toolbar select{min-width:130px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text)}
+#project-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text);resize:vertical;font:inherit}
+#project-form textarea:focus{outline:none;border-color:var(--gold)}
+@media(max-width:900px){#section-projects .org-toolbar{flex-wrap:wrap}}
