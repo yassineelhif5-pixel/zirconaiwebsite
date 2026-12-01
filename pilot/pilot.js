@@ -174,6 +174,131 @@
     });
   });
 
+
+  let organizationPage = 1;
+  const organizationPageSize = 25;
+  let organizationTotal = 0;
+
+  function setOrganizationMessage(message, error = false) {
+    const node = $("org-message");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.toggle("error-state", error);
+  }
+
+  async function loadOrganizations() {
+    setOrganizationMessage("Chargement des organisations…");
+    const params = new URLSearchParams({
+      page: String(organizationPage),
+      page_size: String(organizationPageSize),
+      search: $("org-search").value.trim(),
+      status: $("org-status").value
+    });
+    try {
+      const result = await api("/pilot/organizations/?" + params.toString());
+      organizationTotal = result.total || 0;
+      const body = $("org-rows");
+      body.replaceChildren();
+      (result.items || []).forEach((org) => {
+        const tr = document.createElement("tr");
+        const values = [org.name, org.slug, String(org.member_count), org.status, new Date(org.created_at).toLocaleDateString("fr-FR")];
+        values.forEach((value, index) => {
+          const td = document.createElement("td");
+          td.textContent = value == null ? "—" : value;
+          if (index === 0) td.className = "org-name-cell";
+          if (index === 3) {
+            const badge = document.createElement("span");
+            badge.className = "org-status org-status-" + String(org.status);
+            badge.textContent = String(org.status);
+            td.replaceChildren(badge);
+          }
+          tr.appendChild(td);
+        });
+        const action = document.createElement("td");
+        const button = document.createElement("button");
+        button.className = "refresh-btn";
+        button.textContent = "Suspendre";
+        button.disabled = org.status !== "active";
+        button.addEventListener("click", async () => {
+          if (!window.confirm("Suspendre l'organisation « " + org.name + " » ?")) return;
+          try {
+            await api("/pilot/organizations/" + encodeURIComponent(org.id) + "/", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "suspended" })
+            });
+            await loadOrganizations();
+          } catch (error) { setOrganizationMessage(error.message, true); }
+        });
+        action.appendChild(button);
+        tr.appendChild(action);
+        body.appendChild(tr);
+      });
+      if (!result.items || result.items.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.textContent = "Aucune organisation trouvée.";
+        tr.appendChild(td);
+        body.appendChild(tr);
+      }
+      $("org-count").textContent = organizationTotal.toLocaleString("fr-FR") + " organisation(s)";
+      $("org-prev").disabled = organizationPage <= 1;
+      $("org-next").disabled = organizationPage * organizationPageSize >= organizationTotal;
+      setOrganizationMessage("Données chargées depuis la base de données.");
+    } catch (error) {
+      setOrganizationMessage(error.message, true);
+    }
+  }
+
+  $("new-org-btn").addEventListener("click", () => {
+    $("org-form-error").textContent = "";
+    $("org-dialog").showModal();
+  });
+  $("org-close").addEventListener("click", () => $("org-dialog").close());
+  $("org-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = $("org-form").querySelector('button[type="submit"]');
+    submit.disabled = true;
+    $("org-form-error").textContent = "";
+    const payload = {
+      name: $("org-name").value.trim(),
+      slug: $("org-slug").value.trim(),
+      owner_user_id: $("org-owner").value.trim() || null
+    };
+    try {
+      await api("/pilot/organizations/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      $("org-dialog").close();
+      $("org-form").reset();
+      organizationPage = 1;
+      await loadOrganizations();
+      setOrganizationMessage("Organisation créée avec succès.");
+    } catch (error) {
+      $("org-form-error").textContent = error.message;
+    } finally { submit.disabled = false; }
+  });
+  $("org-search-btn").addEventListener("click", () => { organizationPage = 1; loadOrganizations(); });
+  $("org-status").addEventListener("change", () => { organizationPage = 1; loadOrganizations(); });
+  $("org-search").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { organizationPage = 1; loadOrganizations(); }
+  });
+  $("org-prev").addEventListener("click", () => { organizationPage = Math.max(1, organizationPage - 1); loadOrganizations(); });
+  $("org-next").addEventListener("click", () => { organizationPage += 1; loadOrganizations(); });
+  document.querySelectorAll(".nav-item:not(:disabled)").forEach((button) => {
+    button.addEventListener("click", () => {
+      const section = button.dataset.section;
+      $("section-organizations").hidden = section !== "organizations";
+      document.querySelector(".metrics-grid").hidden = section === "organizations";
+      document.querySelector(".lower-grid").hidden = section === "organizations";
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : "Vue d'ensemble";
+      if (section === "organizations") loadOrganizations();
+    });
+  });
+
   async function init() {
     if (!configReady()) {
       showLogin("Le portail est installé. Ajoutez la clé publique Supabase dans pilot/config.js pour activer la connexion.");
