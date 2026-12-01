@@ -399,13 +399,15 @@
         const project=document.createElement("td");project.textContent=task.project_name||task.project_id;tr.appendChild(project);
         const priority=document.createElement("td");priority.textContent=taskPriorityLabels[task.priority]||task.priority;tr.appendChild(priority);
         const assignee=document.createElement("td");assignee.textContent=task.assignee_email||task.assigned_to||"Non affectée";tr.appendChild(assignee);
+        const dates=document.createElement("td");dates.textContent=task.planned_start_at&&task.planned_end_at?new Date(task.planned_start_at+"T00:00:00").toLocaleDateString("fr-FR")+" → "+new Date(task.planned_end_at+"T00:00:00").toLocaleDateString("fr-FR"):"À planifier";tr.appendChild(dates);
+        const progressCell=document.createElement("td"),progress=document.createElement("input");progress.type="number";progress.min="0";progress.max="100";progress.step="1";progress.value=Number(task.progress_percent||0);progress.className="task-progress-input";progress.setAttribute("aria-label","Avancement de "+task.title);progress.addEventListener("change",async()=>{try{await api("/pilot/tasks/"+encodeURIComponent(task.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({progress_percent:Number(progress.value)})});taskMessage("Avancement mis à jour.");}catch(error){progress.value=Number(task.progress_percent||0);taskMessage(error.message,true);}});progressCell.appendChild(progress);progressCell.append(" %");tr.appendChild(progressCell);
         const due=document.createElement("td");due.textContent=task.due_at?new Date(task.due_at).toLocaleString("fr-FR"):"—";tr.appendChild(due);
         const status=document.createElement("td"),select=document.createElement("select");select.className="member-role-select";
         Object.entries(taskStatusLabels).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=task.status===value;select.appendChild(option);});
         select.addEventListener("change",async()=>{try{await api("/pilot/tasks/"+encodeURIComponent(task.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:select.value})});taskMessage("Statut de la tâche mis à jour.");await loadTasks();}catch(error){taskMessage(error.message,true);}});
         status.appendChild(select);tr.appendChild(status);body.appendChild(tr);
       });
-      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Aucune tâche trouvée.";tr.appendChild(td);body.appendChild(tr);}
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;td.textContent="Aucune tâche trouvée.";tr.appendChild(td);body.appendChild(tr);}
       taskMessage((result.total||0)+" tâche(s) trouvée(s).");
     }catch(error){taskMessage(error.message,true);}
   }
