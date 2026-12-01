@@ -325,6 +325,7 @@
       if (section === "licensing") document.querySelector(".page-heading h1").textContent = "Licences & abonnements";
       if (section === "time-tracking") document.querySelector(".page-heading h1").textContent = "Temps & budgets";
       if (section === "resources") document.querySelector(".page-heading h1").textContent = "Ressources";
+      if (section === "reports") document.querySelector(".page-heading h1").textContent = "Reporting & performance";
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
@@ -335,6 +336,7 @@
       $("section-licensing").hidden = section !== "licensing";
       $("section-time-tracking").hidden = section !== "time-tracking";
       $("section-resources").hidden = section !== "resources";
+      $("section-reports").hidden = section !== "reports";
       $("gantt-calendar-panel").hidden = section !== "gantt";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
@@ -352,6 +354,7 @@
       if (section === "licensing") loadLicensing();
       if (section === "time-tracking") loadTimeTracking();
       if (section === "resources") loadResourceOrganizations();
+      if (section === "reports") loadReports();
     });
   });
 
@@ -887,6 +890,62 @@
   $("resource-refresh").addEventListener("click",loadResourceCapacities);
   const today=new Date(),endDefault=new Date(today);endDefault.setDate(today.getDate()+30);
   $("resource-start").value=today.toISOString().slice(0,10);$("resource-end").value=endDefault.toISOString().slice(0,10);
+
+  let organizationReportRows=[],projectReportRows=[];
+  function reportMessage(message,error=false){const node=$("report-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  function reportNumber(value){return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})}
+  function reportMoney(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2})}
+  function downloadCsv(filename,rows){
+    if(!rows.length){reportMessage("Aucune donnée à exporter.",true);return}
+    const headers=Object.keys(rows[0]),quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+    const csv=[headers.map(quote).join(";"),...rows.map(row=>headers.map(key=>quote(row[key])).join(";"))].join("\r\n");
+    const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  async function loadReports(){
+    reportMessage("Chargement des indicateurs…");
+    try{
+      const [overview,organizations]=await Promise.all([
+        api("/pilot/reports/overview/"),
+        api("/pilot/reports/organizations/?search="+encodeURIComponent($("report-org-search").value.trim()))
+      ]);
+      const m=overview.metrics||{};
+      [["report-orgs","active_organizations"],["report-projects","projects"],["report-tasks","tasks"],["report-overdue","overdue_tasks"],["report-requests","open_service_requests"],["report-deliverables","deliverables_in_review"],["report-hours","tracked_hours"],["report-cost","tracked_cost"],["report-unpriced","unpriced_time_entries"]].forEach(([id,key])=>$(id).textContent=key==="tracked_cost"?reportMoney(m[key]):reportNumber(m[key]));
+      organizationReportRows=organizations.items||[];
+      const orgBody=$("report-org-rows");orgBody.replaceChildren();
+      organizationReportRows.forEach(row=>{
+        const tr=document.createElement("tr");
+        [row.organization_name+" · "+row.slug,row.projects,row.tasks,row.completed_tasks,row.overdue_tasks,reportNumber(row.tracked_hours),reportMoney(row.tracked_cost),reportMoney(row.planned_budget),row.deliverables_in_review,row.open_requests].forEach(value=>{const td=document.createElement("td");td.textContent=value??"—";tr.appendChild(td)});
+        orgBody.appendChild(tr);
+      });
+      if(!organizationReportRows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=10;td.textContent="Aucune organisation trouvée.";tr.appendChild(td);orgBody.appendChild(tr)}
+      const orgSelect=$("report-project-org"),previous=orgSelect.value;orgSelect.replaceChildren();const all=document.createElement("option");all.value="";all.textContent="Toutes les organisations";orgSelect.appendChild(all);
+      organizationReportRows.forEach(org=>{const op=document.createElement("option");op.value=org.organization_id;op.textContent=org.organization_name;orgSelect.appendChild(op)});
+      if(previous)orgSelect.value=previous;
+      await loadProjectReports();
+      reportMessage("Indicateurs consolidés actualisés. Les coûts sont les montants renseignés sur les temps saisis, pas des factures émises.");
+    }catch(error){reportMessage(error.message,true)}
+  }
+  async function loadProjectReports(){
+    const params=new URLSearchParams({search:$("report-project-search").value.trim()});
+    if($("report-project-org").value)params.set("organization_id",$("report-project-org").value);
+    try{
+      const data=await api("/pilot/reports/projects/?"+params.toString());projectReportRows=data.items||[];
+      const body=$("report-project-rows");body.replaceChildren();
+      projectReportRows.forEach(row=>{
+        const tr=document.createElement("tr");
+        [row.organization_name,row.code+" · "+row.project_name,row.status,row.tasks,row.completed_tasks,row.overdue_tasks,reportNumber(row.estimated_hours),reportNumber(row.tracked_hours),row.unpriced_entries? "Partiel":reportMoney(row.tracked_cost),row.planned_budget==null?"—":reportMoney(row.planned_budget),row.deliverables_in_review].forEach(value=>{const td=document.createElement("td");td.textContent=value??"—";tr.appendChild(td)});
+        body.appendChild(tr);
+      });
+      if(!projectReportRows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=11;td.textContent="Aucun projet trouvé.";tr.appendChild(td);body.appendChild(tr)}
+    }catch(error){reportMessage(error.message,true)}
+  }
+  $("reports-refresh").addEventListener("click",loadReports);
+  $("report-org-filter").addEventListener("click",loadReports);
+  $("report-project-filter").addEventListener("click",loadProjectReports);
+  $("report-project-org").addEventListener("change",loadProjectReports);
+  $("export-org-report").addEventListener("click",()=>downloadCsv("zirconai-organisations.csv",organizationReportRows));
+  $("export-project-report").addEventListener("click",()=>downloadCsv("zirconai-projets.csv",projectReportRows));
 
   async function loadOperations(){
     opsMessage("ops-request-message","Chargement du centre des opérations…");
