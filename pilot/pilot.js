@@ -293,14 +293,48 @@
       const section = button.dataset.section;
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
+      $("section-projects").hidden = section !== "projects";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : "Vue d'ensemble");
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : "Vue d'ensemble"));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
+      if (section === "projects") loadProjects();
     });
   });
 
+
+
+  function projectMessage(message,error=false){const node=$("project-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadProjects(){
+    projectMessage("Chargement du portefeuille projets…");
+    try{
+      const summary=await api("/pilot/projects/summary/");
+      $("project-total").textContent=Number(summary.projects_total||0).toLocaleString("fr-FR");
+      $("project-active").textContent=Number((summary.projects_by_status||{}).active||0).toLocaleString("fr-FR");
+      $("project-org-count").textContent=Number(summary.organizations_with_projects||0).toLocaleString("fr-FR");
+      const params=new URLSearchParams({search:$("project-search").value.trim(),status:$("project-status").value,lifecycle_stage:$("project-stage").value});
+      if($("project-org").value.trim())params.set("organization_id",$("project-org").value.trim());
+      const result=await api("/pilot/projects/?"+params.toString());
+      const body=$("project-rows");body.replaceChildren();
+      (result.items||[]).forEach((project)=>{
+        const tr=document.createElement("tr");
+        const values=[project.code,project.name,project.organization_name,project.lifecycle_stage,project.status,new Date(project.created_at).toLocaleDateString("fr-FR")];
+        values.forEach((value)=>{const td=document.createElement("td");td.textContent=value||"—";tr.appendChild(td);});
+        body.appendChild(tr);
+      });
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Aucun projet trouvé.";tr.appendChild(td);body.appendChild(tr);}
+      projectMessage((result.total||0)+" projet(s) trouvé(s).");
+    }catch(error){projectMessage(error.message,true);}
+  }
+  $("project-search-btn").addEventListener("click",loadProjects);
+  $("project-new-btn").addEventListener("click",()=>{$("project-error").textContent="";$("project-dialog").showModal();});
+  $("project-form").addEventListener("submit",async(event)=>{
+    event.preventDefault();const button=$("project-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={organization_id:$("project-org-id").value.trim(),code:$("project-code").value.trim(),name:$("project-name").value.trim(),description:$("project-description").value.trim()||null,lifecycle_stage:$("project-lifecycle").value,status:$("project-create-status").value};
+    try{await api("/pilot/projects/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("project-dialog").close();$("project-form").reset();await loadProjects();projectMessage("Projet créé avec succès.");}
+    catch(error){$("project-error").textContent=error.message;}finally{button.disabled=false;}
+  });
 
   function crmMessage(id, message, error = false) {
     const node = $(id);
