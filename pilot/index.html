@@ -54,6 +54,7 @@
         <button class="nav-item" data-section="operations"><span class="nav-icon">⌘</span> Opérations</button>
         <button class="nav-item" data-section="licensing"><span class="nav-icon">◈</span> Licences & abonnements</button>
         <button class="nav-item" data-section="time-tracking"><span class="nav-icon">◷</span> Temps & budgets</button>
+        <button class="nav-item" data-section="resources"><span class="nav-icon">♙</span> Ressources</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="system-state"><span class="pulse"></span><div><b>Console sécurisée</b><small>API protégée · Supabase Auth</small></div></div>
@@ -242,6 +243,16 @@
 <div class="org-heading"><div><p class="eyebrow">SUBSCRIPTION REGISTER</p><h2>Abonnements des organisations</h2></div><button id="license-refresh" class="refresh-btn">Actualiser ↻</button></div>
 <div class="org-toolbar"><input id="license-search" type="search" placeholder="Rechercher une organisation ou une offre…"><select id="license-status-filter"><option value="">Tous les statuts</option><option value="trialing">Essai</option><option value="active">Actif</option><option value="past_due">En retard</option><option value="canceled">Annulé</option><option value="expired">Expiré</option></select><button id="license-search-btn" class="refresh-btn">Filtrer</button></div>
 <div class="table-wrap"><table class="org-table"><thead><tr><th>ORGANISATION</th><th>OFFRE</th><th>STATUT</th><th>FIN D'ESSAI</th><th>FIN DE PÉRIODE</th><th>FACTURATION</th><th>ACTION</th></tr></thead><tbody id="license-rows"><tr><td colspan="7">Chargement…</td></tr></tbody></table></div>
+</section>
+<section id="section-resources" class="organizations-section" hidden>
+<div class="org-heading"><div><p class="eyebrow">RESOURCE MANAGEMENT · 09</p><h2>Capacité & charge des ressources</h2><p class="muted">Configurez la capacité journalière des membres et détectez les surcharges à partir des tâches planifiées.</p></div></div>
+<div class="panel-card resource-controls"><label for="resource-org">Organisation</label><select id="resource-org"><option value="">Choisir une organisation…</option></select>
+<div class="resource-period"><label>Du<input id="resource-start" type="date"></label><label>Au<input id="resource-end" type="date"></label><button id="resource-load-btn" class="primary-btn compact">Analyser la charge</button></div><p id="resource-message" class="status-banner" role="status"></p></div>
+<div class="org-heading"><div><p class="eyebrow">TEAM CAPACITY</p><h2>Capacité journalière des membres</h2></div><button id="resource-refresh" class="refresh-btn">Actualiser ↻</button></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>MEMBRE</th><th>CAPACITÉ (H/JOUR)</th><th>À PARTIR DU</th><th>JUSQU'AU</th><th>NOTES</th><th></th></tr></thead><tbody id="resource-capacity-rows"><tr><td colspan="6">Sélectionnez une organisation.</td></tr></tbody></table></div>
+<div class="org-heading"><div><p class="eyebrow">WORKLOAD ANALYSIS</p><h2>Charge planifiée</h2></div></div>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>RESSOURCE</th><th>JOUR</th><th>HEURES PLANIFIÉES</th><th>CAPACITÉ</th><th>ÉTAT</th></tr></thead><tbody id="resource-load-rows"><tr><td colspan="5">Lancez l'analyse de charge.</td></tr></tbody></table></div>
+<div id="resource-unplanned" class="status-banner" role="status"></div>
 </section>
 <section id="section-time-tracking" class="organizations-section" hidden>
 <div class="org-heading"><div><p class="eyebrow">PROJECT CONTROL · 08</p><h2>Temps & budgets</h2><p class="muted">Saisissez les temps passés, suivez les coûts réels et contrôlez les budgets projets.</p></div></div>
