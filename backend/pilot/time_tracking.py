@@ -122,16 +122,21 @@ def project_financials(project_id):
         budget=cur.fetchone()
         cur.execute("""SELECT COALESCE(SUM(hours),0),COALESCE(SUM(cost_amount),0),
                               COALESCE(SUM(hours) FILTER (WHERE billable),0),
-                              COALESCE(SUM(hours) FILTER (WHERE NOT billable),0)
+                              COALESCE(SUM(hours) FILTER (WHERE NOT billable),0),
+                              COALESCE(SUM(hours) FILTER (WHERE hourly_rate IS NULL),0)
                        FROM public.project_time_entries WHERE project_id=%s""",[pid])
         totals=cur.fetchone()
     planned=budget[0] if budget else None
-    cost=totals[1]
+    cost=totals[1] or Decimal("0")
+    unpriced=totals[4]
+    cost_complete=(unpriced==0)
     return {"project_id":pid,"organization_id":str(project[0]),
             "budget":{"planned_amount":planned,"currency":budget[1] if budget else "EUR","notes":budget[2] if budget else ""},
-            "actuals":{"tracked_hours":totals[0],"cost_amount":cost,"billable_hours":totals[2],"non_billable_hours":totals[3]},
-            "budget_remaining":(planned-cost) if planned is not None else None,
-            "budget_consumption_percent":round(float(cost/planned*100),2) if planned not in (None,0) else None}
+            "actuals":{"tracked_hours":totals[0],"cost_amount":cost if cost_complete else None,
+                       "billable_hours":totals[2],"non_billable_hours":totals[3],
+                       "unpriced_hours":unpriced,"cost_complete":cost_complete},
+            "budget_remaining":(planned-cost) if planned is not None and cost_complete else None,
+            "budget_consumption_percent":round(float(cost/planned*100),2) if planned not in (None,0) and cost_complete else None}
 
 
 def set_project_budget(*,project_id,planned_amount,notes="",updated_by=None):
