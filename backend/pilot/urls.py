@@ -5,6 +5,7 @@ from .organization_views import (
     PilotOrganizationsView,
     PilotOrganizationDetailView,
     PilotOrganizationMembersView,
+    PilotOrganizationMemberDetailView,
 )
 from .project_views import PilotProjectsSummaryView, PilotProjectsView, PilotProjectDetailView
 from .crm_views import (
@@ -21,6 +22,7 @@ urlpatterns = [
     path("pilot/organizations/", PilotOrganizationsView.as_view(), name="pilot-organizations"),
     path("pilot/organizations/<uuid:organization_id>/", PilotOrganizationDetailView.as_view(), name="pilot-organization-detail"),
     path("pilot/organizations/<uuid:organization_id>/members/", PilotOrganizationMembersView.as_view(), name="pilot-organization-members"),
+    path("pilot/organizations/<uuid:organization_id>/members/<uuid:membership_id>/", PilotOrganizationMemberDetailView.as_view(), name="pilot-organization-member-detail"),
     path("pilot/projects/summary/", PilotProjectsSummaryView.as_view(), name="pilot-projects-summary"),
     path("pilot/projects/", PilotProjectsView.as_view(), name="pilot-projects"),
     path("pilot/projects/<uuid:project_id>/", PilotProjectDetailView.as_view(), name="pilot-project-detail"),
