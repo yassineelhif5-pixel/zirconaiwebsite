@@ -329,6 +329,7 @@
       $("section-gantt").hidden = section !== "gantt";
       $("section-milestones").hidden = section !== "milestones";
       $("section-operations").hidden = section !== "operations";
+      $("section-licensing").hidden = section !== "licensing";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
@@ -342,6 +343,7 @@
       if (section === "gantt") loadGantt();
       if (section === "milestones") loadMilestones();
       if (section === "operations") loadOperations();
+      if (section === "licensing") loadLicensing();
     });
   });
 
@@ -654,6 +656,57 @@
       opsMessage("ops-maintenance-message",(data.total||0)+" plan(s) de maintenance.");
     }catch(error){opsMessage("ops-maintenance-message",error.message,true);}
   }
+  function licenseMessage(message,error=false){const node=$("license-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  function licenseDate(value){return value?new Date(value).toLocaleDateString("fr-FR"):"—";}
+  async function loadLicensing(){
+    licenseMessage("Chargement des offres et abonnements…");
+    try{
+      const [plans,subs,orgs]=await Promise.all([
+        api("/pilot/licensing/plans/"),
+        api("/pilot/licensing/subscriptions/?search="+encodeURIComponent($("license-search").value.trim())+"&status="+encodeURIComponent($("license-status-filter").value)),
+        api("/pilot/organizations/?page_size=100&status=active")
+      ]);
+      const planHost=$("license-plans");planHost.replaceChildren();
+      (plans.items||[]).forEach(plan=>{
+        const card=document.createElement("article");card.className="license-plan-card";
+        const title=document.createElement("h3");title.textContent=plan.name;card.appendChild(title);
+        const description=document.createElement("p");description.textContent=plan.description||"Offre ZirconAI";card.appendChild(description);
+        const details=document.createElement("small"),limits=plan.limits||{};
+        details.textContent=plan.code==="demo"?"Essai "+Number(limits.trial_days||3)+" jours · "+Number(limits.max_schedulers||3)+" planificateurs maximum":"Tarification et quotas à paramétrer";
+        card.appendChild(details);planHost.appendChild(card);
+      });
+      const orgSelect=$("license-org"),selectedOrg=orgSelect.value;orgSelect.replaceChildren();
+      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choisir une organisation…";orgSelect.appendChild(placeholder);
+      (orgs.items||[]).forEach(org=>{const op=document.createElement("option");op.value=org.id;op.textContent=org.name+" · "+org.slug;orgSelect.appendChild(op)});
+      if(selectedOrg)orgSelect.value=selectedOrg;
+      const planSelect=$("license-plan"),selectedPlan=planSelect.value;planSelect.replaceChildren();
+      const planPlaceholder=document.createElement("option");planPlaceholder.value="";planPlaceholder.textContent="Choisir une offre…";planSelect.appendChild(planPlaceholder);
+      (plans.items||[]).forEach(plan=>{const op=document.createElement("option");op.value=plan.code;op.textContent=plan.name;planSelect.appendChild(op)});
+      if(selectedPlan)planSelect.value=selectedPlan;
+      const body=$("license-rows");body.replaceChildren();
+      (subs.items||[]).forEach(sub=>{
+        const tr=document.createElement("tr");
+        [sub.organization_name+" · "+sub.organization_slug,sub.plan_name,sub.status,licenseDate(sub.trial_ends_at),licenseDate(sub.current_period_end),sub.billing_provider].forEach(value=>{const td=document.createElement("td");td.textContent=value||"—";tr.appendChild(td)});
+        const action=document.createElement("td"),select=document.createElement("select");select.className="member-role-select";
+        ["trialing","active","past_due","canceled","expired"].forEach(value=>{const op=document.createElement("option");op.value=value;op.textContent=value;op.selected=sub.status===value;select.appendChild(op)});
+        const save=document.createElement("button");save.className="refresh-btn";save.textContent="Enregistrer";save.addEventListener("click",async()=>{save.disabled=true;try{await api("/pilot/licensing/subscriptions/"+encodeURIComponent(sub.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:select.value})});licenseMessage("Abonnement mis à jour.");await loadLicensing()}catch(error){licenseMessage(error.message,true)}finally{save.disabled=false}});
+        action.append(select,save);tr.appendChild(action);body.appendChild(tr);
+      });
+      if(!(subs.items||[]).length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="Aucun abonnement correspondant.";tr.appendChild(td);body.appendChild(tr)}
+      licenseMessage((plans.items||[]).length+" offres disponibles · "+(subs.items||[]).length+" abonnements affichés. Les attributions sont manuelles, sans prélèvement automatique.");
+    }catch(error){licenseMessage(error.message,true)}
+  }
+  $("license-assign-btn").addEventListener("click",async()=>{
+    const organizationId=$("license-org").value,planCode=$("license-plan").value;
+    if(!organizationId||!planCode){licenseMessage("Sélectionnez une organisation et une offre.",true);return}
+    const button=$("license-assign-btn");button.disabled=true;
+    try{const result=await api("/pilot/licensing/subscriptions/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:organizationId,plan_code:planCode})});licenseMessage(result.status==="trialing"?"Essai Demo activé pour 3 jours.":"Offre attribuée.");await loadLicensing()}
+    catch(error){licenseMessage(error.message,true)}finally{button.disabled=false}
+  });
+  $("license-refresh").addEventListener("click",loadLicensing);
+  $("license-search-btn").addEventListener("click",loadLicensing);
+  $("license-status-filter").addEventListener("change",loadLicensing);
+
   async function loadOperations(){
     opsMessage("ops-request-message","Chargement du centre des opérations…");
     try{await loadOperationsSummary();await loadServiceRequests();}
