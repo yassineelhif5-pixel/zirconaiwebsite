@@ -49,6 +49,7 @@
         <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
         <button class="nav-item" data-section="projects"><span class="nav-icon">▦</span> Projets</button>
         <button class="nav-item" data-section="tasks"><span class="nav-icon">☷</span> Tâches</button>
+        <button class="nav-item" data-section="milestones"><span class="nav-icon">◇</span> Jalons</button>
         <button class="nav-item" data-section="operations"><span class="nav-icon">⌘</span> Opérations</button>
       </nav>
       <div class="sidebar-bottom">
@@ -138,6 +139,21 @@
           <label for="task-due">Date d'échéance</label><input id="task-due" type="datetime-local">
           <div class="task-form-grid"><div><label for="task-priority">Priorité</label><select id="task-priority"><option value="medium">Moyenne</option><option value="low">Basse</option><option value="high">Haute</option><option value="critical">Critique</option></select></div><div><label for="task-status">Statut</label><select id="task-status"><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select></div></div>
           <p id="task-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer la tâche ↗</button></form></dialog>
+
+        <section id="section-milestones" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">PROJECT PLANNING · 06</p><h2>Jalons projets</h2><p class="muted">Définissez les étapes clés et mesurez la progression des livrables.</p></div><button id="milestone-new-btn" class="primary-btn compact">+ Nouveau jalon</button></div>
+          <div class="org-toolbar"><input id="milestone-search" type="search" placeholder="Rechercher un jalon ou un projet"><input id="milestone-project-filter" placeholder="UUID projet"><select id="milestone-status-filter"><option value="">Tous les statuts</option><option value="planned">Planifié</option><option value="in_progress">En cours</option><option value="completed">Terminé</option><option value="blocked">Bloqué</option><option value="cancelled">Annulé</option></select><button id="milestone-search-btn" class="refresh-btn">Filtrer</button></div>
+          <div id="milestone-message" class="status-banner" role="status">Chargement des jalons…</div>
+          <div class="table-wrap"><table class="org-table milestone-table"><thead><tr><th>JALON</th><th>PROJET</th><th>ÉCHÉANCE</th><th>AVANCEMENT TÂCHES</th><th>STATUT</th></tr></thead><tbody id="milestone-rows"></tbody></table></div>
+        </section>
+        <dialog id="milestone-dialog" class="org-dialog"><form id="milestone-form"><div class="panel-head"><div><p class="eyebrow">PROJECT PLANNING</p><h2>Créer un jalon</h2></div><button type="button" class="dialog-close" data-close="milestone-dialog">×</button></div>
+          <label for="milestone-org-id">UUID organisation *</label><input id="milestone-org-id" required placeholder="UUID organisation">
+          <label for="milestone-project-id">UUID projet *</label><input id="milestone-project-id" required placeholder="UUID projet">
+          <label for="milestone-name">Nom du jalon *</label><input id="milestone-name" required maxlength="200" placeholder="Ex. Livraison MVP">
+          <label for="milestone-description">Description</label><textarea id="milestone-description" rows="3" maxlength="5000"></textarea>
+          <label for="milestone-due">Date cible</label><input id="milestone-due" type="date">
+          <label for="milestone-status">Statut</label><select id="milestone-status"><option value="planned">Planifié</option><option value="in_progress">En cours</option><option value="completed">Terminé</option><option value="blocked">Bloqué</option><option value="cancelled">Annulé</option></select>
+          <p id="milestone-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer le jalon</button></form></dialog>
 
         <section id="section-crm" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP · 03</p><h2>CRM commercial</h2><p class="muted">Contacts, prospects et opportunités par organisation.</p></div></div>
