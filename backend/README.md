@@ -61,3 +61,17 @@ The browser authenticates through Supabase Auth and sends its short-lived access
 Because the browser and API may use different hostnames, set `CORS_ALLOWED_ORIGINS` to the exact HTTPS portal origins. Wildcard origins are intentionally not supported. Also set `DJANGO_ALLOWED_HOSTS` to the API hostnames. The default example uses `https://zirconai.fr` and `https://www.zirconai.fr`; adjust these to the actual portal hostname before deployment.
 
 The browser keeps tokens in tab-scoped `sessionStorage`, not persistent local storage. This is not equivalent to an HttpOnly-cookie BFF architecture; deploy only with HTTPS, strict CSP, no untrusted scripts, and routine dependency/security updates. A future hardening phase should move refresh tokens to a server-managed HttpOnly Secure SameSite cookie if the hosting architecture supports it.
+
+## Pilot CRM API
+
+All CRM routes require a valid Supabase access token and an enabled `platform_pilots` record. The current Pilot interface manages CRM records across the platform; every contact and opportunity is associated with an active organization.
+
+- `GET /api/pilot/crm/summary/`: global contact and opportunity counts, contacts by lifecycle status, opportunities by pipeline stage, and aggregate pipeline amount.
+- `GET /api/pilot/crm/contacts/?page=1&page_size=25&search=&status=&organization_id=`: paginated contacts with optional search, lifecycle status and organization filters.
+- `POST /api/pilot/crm/contacts/`: create a contact. Required: `organization_id`; at least one of first name, last name, company name or email. Optional: email, phone, lifecycle_status (`lead`, `prospect`, `customer`, `inactive`), source and owner_id.
+- `PATCH /api/pilot/crm/contacts/{uuid}/`: update contact fields.
+- `GET /api/pilot/crm/opportunities/?page=1&page_size=25&search=&stage=&organization_id=`: paginated opportunities and filters.
+- `POST /api/pilot/crm/opportunities/`: create an opportunity. Required: `organization_id`, `name`; optional contact_id, stage (`qualification`, `discovery`, `proposal`, `negotiation`, `won`, `lost`), amount, currency, expected_close_date and owner_id.
+- `PATCH /api/pilot/crm/opportunities/{uuid}/`: update opportunity fields.
+
+Contacts and opportunities are validated against the selected organization. Linked contacts must belong to the same organization; owners must already exist in Supabase Auth. The service uses parameterized SQL and does not expose database credentials to the browser. The Pilot UI provides contact and opportunity listing, filtering, creation and CRM summary cards. Tenant-member CRM access and invitations are not part of this Pilot-only increment.
