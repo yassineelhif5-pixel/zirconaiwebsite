@@ -135,6 +135,7 @@
           <label for="task-project-id">UUID projet *</label><input id="task-project-id" required placeholder="UUID projet">
           <label for="task-title">Intitulé *</label><input id="task-title" required maxlength="240" placeholder="Ex. Développer le module d'authentification">
           <label for="task-description">Description</label><textarea id="task-description" rows="3" maxlength="5000"></textarea>
+          <label for="task-milestone-id">UUID du jalon (facultatif)</label><input id="task-milestone-id" placeholder="Jalon du projet">
           <label for="task-assignee">UUID du responsable (facultatif)</label><input id="task-assignee" placeholder="Membre existant de l'organisation">
           <label for="task-due">Date d'échéance</label><input id="task-due" type="datetime-local">
           <div class="task-form-grid"><div><label for="task-priority">Priorité</label><select id="task-priority"><option value="medium">Moyenne</option><option value="low">Basse</option><option value="high">Haute</option><option value="critical">Critique</option></select></div><div><label for="task-status">Statut</label><select id="task-status"><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select></div></div>
