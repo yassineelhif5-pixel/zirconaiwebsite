@@ -78,8 +78,8 @@ def resource_load(organization_id,start_date,end_date):
                        JOIN public.organization_memberships m ON m.organization_id=p.organization_id AND m.user_id=t.assigned_to
                        JOIN auth.users u ON u.id=t.assigned_to
                        WHERE p.organization_id=%s AND t.assigned_to IS NOT NULL
-                         AND t.planned_start_at IS NOT NULL AND t.planned_end_at IS NOT NULL
-                         AND t.planned_end_at >= %s AND t.planned_start_at <= %s
+                         AND (t.planned_start_at IS NULL OR t.planned_end_at IS NULL OR
+                              (t.planned_end_at >= %s AND t.planned_start_at <= %s))
                        ORDER BY u.email,t.planned_start_at""",[oid,start,end])
         tasks=cur.fetchall()
         cur.execute("""SELECT user_id,daily_capacity_hours,effective_from,effective_to
@@ -87,9 +87,13 @@ def resource_load(organization_id,start_date,end_date):
         capacities={str(r[0]):r[1:] for r in cur.fetchall()}
     load={}
     task_details=[]
+    unplanned=[]
     for tid,title,uid,email,planned_start,planned_end,estimated in tasks:
         uid=str(uid)
-        if estimated is None:continue
+        if estimated is None or planned_start is None or planned_end is None:
+            unplanned.append({"task_id":str(tid),"title":title,"email":email,
+                              "reason":"estimated_hours missing" if estimated is None else "planned dates missing"})
+            continue
         days=[];d=planned_start
         while d<=planned_end:
             if d.isoweekday() in workdays and d not in holidays:days.append(d)
@@ -112,4 +116,4 @@ def resource_load(organization_id,start_date,end_date):
         item["days"].append({"date":day,"planned_hours":hours,"capacity_hours":capacity,"overloaded":overloaded})
         if overloaded:item["overloaded_days"]+=1
     return {"organization_id":oid,"period":{"start_date":start,"end_date":end},
-            "resources":list(resources.values()),"unplanned_estimate_tasks":[{"task_id":x["task_id"],"title":x["title"],"email":x["email"]} for x in task_details if x["hours_per_workday"]<=0]}
+            "resources":list(resources.values()),"unplanned_tasks":unplanned}
