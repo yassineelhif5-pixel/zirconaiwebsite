@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A1620">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://unygwjayhkutkuciethp.supabase.co https://api.zirconai.fr; upgrade-insecure-requests">
+  <title>Pilot Console | ZirconAI</title>
+  <link rel="icon" href="../assets/favicon-2026.png" type="image/png">
+  <link rel="stylesheet" href="pilot.css">
+  <script src="config.js"></script>
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="login-view" class="login-shell">
+    <section class="login-card">
+      <a class="brand" href="../index.html"><img src="../assets/zirconai-logo-2026.webp" alt=""><span>Zircon<span class="gold">AI</span></span></a>
+      <p class="eyebrow">PLATFORM CONTROL CENTER</p>
+      <h1>Bienvenue dans<br><em>Pilot Console.</em></h1>
+      <p class="muted">Connectez-vous avec votre compte ZirconAI autorisé. L'accès administrateur est vérifié côté serveur.</p>
+      <form id="login-form">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required placeholder="admin@zirconai.fr">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+        <button class="primary-btn" type="submit"><span>Accéder à Pilot</span><span aria-hidden="true">↗</span></button>
+        <p id="login-error" class="error" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="login-foot"><span class="secure-dot"></span> Authentification Supabase · Contrôle des rôles côté API</div>
+    </section>
+    <aside class="login-aside">
+      <div class="orbit"><div class="orbit-core">Z<span>AI</span></div><i></i><b></b><small></small></div>
+      <p class="eyebrow">INTELLIGENCE. CONTROL. TRUST.</p>
+      <h2>Un centre de pilotage.<br>Un écosystème maîtrisé.</h2>
+      <p class="muted">Supervisez les organisations, projets, opérations et services de l'écosystème ZirconAI depuis une console unifiée.</p>
+      <div class="aside-meta"><span>01 — PLATFORM</span><span>02 — OPERATIONS</span><span>03 — INTELLIGENCE</span></div>
+    </aside>
+  </main>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand side-brand" href="../index.html"><img src="../assets/zirconai-logo-2026.webp" alt=""><span>Zircon<span class="gold">AI</span></span></a>
+      <div class="workspace-label">ESPACE ADMINISTRATEUR</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button class="nav-item active" data-section="overview"><span class="nav-icon">◫</span> Vue d'ensemble</button>
+        <button class="nav-item" data-section="organizations" disabled><span class="nav-icon">◎</span> Organisations <small>À venir</small></button>
+        <button class="nav-item" data-section="crm" disabled><span class="nav-icon">⌁</span> CRM <small>À venir</small></button>
+        <button class="nav-item" data-section="projects" disabled><span class="nav-icon">▦</span> Projets <small>À venir</small></button>
+        <button class="nav-item" data-section="operations" disabled><span class="nav-icon">⌘</span> Opérations <small>À venir</small></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-state"><span class="pulse"></span><div><b>Console sécurisée</b><small>API protégée · Supabase Auth</small></div></div>
+        <button id="logout-btn" class="logout-btn">↪ Déconnexion</button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <button id="menu-btn" class="menu-btn" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">ZIRCONAI <span>/</span> <b>CONTROL CENTER</b></div>
+        <div class="top-user"><div class="avatar">Z</div><div><b id="user-email">Administrateur</b><small>Platform Pilot</small></div></div>
+      </header>
+      <div class="content">
+        <div class="page-heading">
+          <div><p class="eyebrow">PLATFORM OVERVIEW · 01</p><h1>Vue d'ensemble</h1><p class="muted">Une vision consolidée de l'activité et des ressources de la plateforme.</p></div>
+          <button id="refresh-btn" class="refresh-btn"><span>↻</span> Actualiser</button>
+        </div>
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">Connexion à la plateforme…</div>
+        <section class="metrics-grid" aria-label="Indicateurs plateforme">
+          <article class="metric-card featured"><div class="metric-top"><span>ORGANISATIONS</span><span class="metric-symbol">◎</span></div><strong id="metric-organizations">—</strong><small>Espaces clients créés</small><div class="metric-foot"><span class="metric-line"></span> Multi-tenant</div></article>
+          <article class="metric-card"><div class="metric-top"><span>PROJETS</span><span class="metric-symbol">▦</span></div><strong id="metric-projects">—</strong><small>Projets enregistrés</small><div class="metric-foot">Gestion de portefeuille</div></article>
+          <article class="metric-card"><div class="metric-top"><span>CONTACTS CRM</span><span class="metric-symbol">⌁</span></div><strong id="metric-crm_contacts">—</strong><small>Contacts centralisés</small><div class="metric-foot">Acquisition & relation client</div></article>
+          <article class="metric-card"><div class="metric-top"><span>OPPORTUNITÉS</span><span class="metric-symbol">↗</span></div><strong id="metric-crm_opportunities">—</strong><small>Opportunités commerciales</small><div class="metric-foot">Pipeline commercial</div></article>
+          <article class="metric-card"><div class="metric-top"><span>DEMANDES DE SERVICE</span><span class="metric-symbol">◇</span></div><strong id="metric-service_requests">—</strong><small>Demandes enregistrées</small><div class="metric-foot">Services & support</div></article>
+          <article class="metric-card"><div class="metric-top"><span>INCIDENTS</span><span class="metric-symbol">⌁</span></div><strong id="metric-incidents">—</strong><small>Incidents suivis</small><div class="metric-foot">Supervision opérationnelle</div></article>
+          <article class="metric-card"><div class="metric-top"><span>EXÉCUTIONS IA</span><span class="metric-symbol">✳</span></div><strong id="metric-ai_agent_runs">—</strong><small>Exécutions d'agents</small><div class="metric-foot">Intelligence artificielle</div></article>
+          <article class="metric-card"><div class="metric-top"><span>APPROBATIONS EN ATTENTE</span><span class="metric-symbol">◷</span></div><strong id="metric-pending_approvals">—</strong><small>Approbations à traiter</small><div class="metric-foot">Gouvernance & validation</div></article>
+        </section>
+        <section class="lower-grid">
+          <article class="panel-card">
+            <div class="panel-head"><div><p class="eyebrow">PLATFORM HEALTH</p><h2>État de la plateforme</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+            <div class="health-row"><span class="health-icon">◈</span><div><b>Authentification</b><small>Supabase Auth · JWT</small></div><strong class="ok">Protégée</strong></div>
+            <div class="health-row"><span class="health-icon">▤</span><div><b>API applicative</b><small>Django REST Framework</small></div><strong id="api-state" class="ok">Connectée</strong></div>
+            <div class="health-row"><span class="health-icon">◉</span><div><b>Base de données</b><small>Supabase PostgreSQL</small></div><strong class="ok">Connectée</strong></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-head"><div><p class="eyebrow">SESSION</p><h2>Session administrateur</h2></div><span class="session-icon">◌</span></div>
+            <div class="session-detail"><span>Compte connecté</span><b id="session-email">—</b></div>
+            <div class="session-detail"><span>Rôle vérifié</span><b>Platform Pilot</b></div>
+            <div class="session-detail"><span>Dernière actualisation</span><b id="last-refresh">—</b></div>
+            <p class="session-note">Les droits administrateur sont vérifiés par le backend à chaque requête protégée.</p>
+          </article>
+        </section>
+        <footer class="app-footer"><span>© 2026 ZirconAI Technology</span><span>CONTROL CENTER · VERSION 0.1.0</span></footer>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
