@@ -13,6 +13,8 @@ from .organizations import (
     add_member,
     create_organization,
     list_members,
+    update_member,
+    remove_member,
     list_organizations,
     update_organization,
 )
@@ -124,3 +126,35 @@ class PilotOrganizationMembersView(APIView):
         except Exception:
             return Response({"detail": "Organization member could not be added."}, status=503)
         return Response(member, status=201)
+
+
+class PilotOrganizationMemberDetailView(APIView):
+    permission_classes = [IsAuthenticated, IsPilotUser]
+
+    def patch(self, request, organization_id, membership_id):
+        try:
+            UUID(str(organization_id)); UUID(str(membership_id))
+            member = update_member(organization_id, membership_id, role=request.data.get("role"))
+        except ValueError:
+            return Response({"detail": "Invalid organization or membership ID."}, status=400)
+        except InvalidOrganization as exc:
+            return Response({"detail": str(exc)}, status=400)
+        except OrganizationNotFound as exc:
+            return Response({"detail": str(exc)}, status=404)
+        except Exception:
+            return Response({"detail": "Organization member could not be updated."}, status=503)
+        return Response(member)
+
+    def delete(self, request, organization_id, membership_id):
+        try:
+            UUID(str(organization_id)); UUID(str(membership_id))
+            result = remove_member(organization_id, membership_id)
+        except ValueError:
+            return Response({"detail": "Invalid organization or membership ID."}, status=400)
+        except InvalidOrganization as exc:
+            return Response({"detail": str(exc)}, status=400)
+        except OrganizationNotFound as exc:
+            return Response({"detail": str(exc)}, status=404)
+        except Exception:
+            return Response({"detail": "Organization member could not be removed."}, status=503)
+        return Response(result)
