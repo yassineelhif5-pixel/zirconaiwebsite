@@ -49,6 +49,7 @@
         <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
         <button class="nav-item" data-section="projects"><span class="nav-icon">▦</span> Projets</button>
         <button class="nav-item" data-section="tasks"><span class="nav-icon">☷</span> Tâches</button>
+        <button class="nav-item" data-section="gantt"><span class="nav-icon">▤</span> Planning Gantt</button>
         <button class="nav-item" data-section="milestones"><span class="nav-icon">◇</span> Jalons</button>
         <button class="nav-item" data-section="operations"><span class="nav-icon">⌘</span> Opérations</button>
       </nav>
@@ -140,6 +141,15 @@
           <label for="task-due">Date d'échéance</label><input id="task-due" type="datetime-local">
           <div class="task-form-grid"><div><label for="task-priority">Priorité</label><select id="task-priority"><option value="medium">Moyenne</option><option value="low">Basse</option><option value="high">Haute</option><option value="critical">Critique</option></select></div><div><label for="task-status">Statut</label><select id="task-status"><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select></div></div>
           <p id="task-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer la tâche ↗</button></form></dialog>
+
+        <section id="section-gantt" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">PROJECT EXECUTION · 07</p><h2>Planning Gantt</h2><p class="muted">Visualisez les tâches, leurs échéances et leur répartition dans le temps.</p></div><button id="gantt-refresh" class="refresh-btn">↻ Actualiser</button></div>
+          <div class="org-toolbar"><input id="gantt-search" type="search" placeholder="Rechercher une tâche ou un projet"><input id="gantt-project-filter" placeholder="UUID projet (facultatif)"><select id="gantt-status-filter"><option value="">Tous les statuts</option><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select><button id="gantt-filter-btn" class="refresh-btn">Filtrer</button></div>
+          <div id="gantt-message" class="status-banner" role="status">Chargement du planning…</div>
+          <p class="gantt-disclaimer">Lecture provisoire : le schéma actuel ne possède pas de date de début planifiée. Le début de barre utilise <strong>la date de création</strong> comme repère visuel et la fin utilise l'échéance. Ce planning ne remplace pas encore un planning contractuel.</p>
+          <div class="gantt-legend"><span><i class="gantt-dot todo"></i> À faire</span><span><i class="gantt-dot in_progress"></i> En cours</span><span><i class="gantt-dot blocked"></i> Bloquée</span><span><i class="gantt-dot done"></i> Terminée</span><span><i class="gantt-dot cancelled"></i> Annulée</span></div>
+          <div id="gantt-chart" class="gantt-chart"><p class="muted">Aucune tâche chargée.</p></div>
+        </section>
 
         <section id="section-milestones" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">PROJECT PLANNING · 06</p><h2>Jalons projets</h2><p class="muted">Définissez les étapes clés et mesurez la progression des livrables.</p></div><button id="milestone-new-btn" class="primary-btn compact">+ Nouveau jalon</button></div>
