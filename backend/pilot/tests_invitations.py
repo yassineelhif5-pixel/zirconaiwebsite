@@ -7,6 +7,7 @@ from rest_framework.test import APIRequestFactory, force_authenticate
 
 from authentication.supabase import SupabaseUser
 from pilot.organization_views import PilotOrganizationInviteView
+from pilot.organizations import InvalidOrganization
 
 
 class PilotOrganizationInvitationTests(SimpleTestCase):
@@ -54,7 +55,7 @@ class PilotOrganizationInvitationTests(SimpleTestCase):
         self.assertEqual(response.status_code, 403)
 
     @patch("authentication.permissions.is_enabled_pilot", return_value=True)
-    @patch("pilot.organization_views.invite_member", side_effect=__import__("pilot.organizations", fromlist=["InvalidOrganization"]).InvalidOrganization("Email invitations are not configured."))
+    @patch("pilot.organization_views.invite_member", side_effect=InvalidOrganization("Email invitations are not configured."))
     def test_missing_invitation_configuration_is_reported(self, invite, is_pilot):
         request = self.factory.post(
             f"/api/pilot/organizations/{self.org_id}/invitations/",
