@@ -54,7 +54,7 @@ def organization_overview(user_id, organization_id):
                        WHERE organization_id=%s AND due_at < NOW() AND status NOT IN ('done','cancelled')""",[org["id"]])
         overdue=cur.fetchone()[0]
         cur.execute("""SELECT COUNT(*) FROM public.project_deliverables
-                       WHERE organization_id=%s AND status IN ('submitted','pending_review')""",[org["id"]])
+                       WHERE organization_id=%s AND status='in_review'""",[org["id"]])
         pending=cur.fetchone()[0]
         cur.execute("""SELECT COUNT(*) FROM public.service_requests
                        WHERE organization_id=%s AND status NOT IN ('resolved','closed')""",[org["id"]])
@@ -139,7 +139,7 @@ def create_client_request(user_id, organization_id, title, description="", prior
 
 def decide_deliverable(user_id, organization_id, deliverable_id, decision):
     org=_membership(user_id,_uuid(organization_id,"organization_id"))
-    if decision not in {"approved","changes_requested"}: raise PortalError("Unsupported decision.")
+    if decision not in {"approved","rejected"}: raise PortalError("Unsupported decision.")
     if org["role"] not in {"owner","admin","client_admin","project_manager"}:
         raise PortalError("Your role cannot validate deliverables.")
     with transaction.atomic():
@@ -208,7 +208,7 @@ def send_victor_message(user_id, organization_id, message, conversation_id=None,
     context={"organization":{"id":org["id"],"name":org["name"]}}
     if pid:
         detail=project_detail(user_id,org["id"],pid)
-        context["project"]=detail
+        context["project"]={**detail,"tasks":detail["tasks"][:100],"milestones":detail["milestones"][:50],"deliverables":detail["deliverables"][:50],"comments":detail["comments"][:30]}
     with transaction.atomic():
         with connection.cursor() as cur:
             if conversation_id:
