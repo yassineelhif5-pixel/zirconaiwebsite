@@ -48,6 +48,7 @@
         <button class="nav-item" data-section="organizations"><span class="nav-icon">◎</span> Organisations</button>
         <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
         <button class="nav-item" data-section="projects"><span class="nav-icon">▦</span> Projets</button>
+        <button class="nav-item" data-section="tasks"><span class="nav-icon">☷</span> Tâches</button>
         <button class="nav-item" data-section="operations" disabled><span class="nav-icon">⌘</span> Opérations <small>À venir</small></button>
       </nav>
       <div class="sidebar-bottom">
@@ -116,7 +117,29 @@
           <label for="project-lifecycle">Phase</label><select id="project-lifecycle"><option value="discovery">Découverte</option><option value="planning">Planification</option><option value="execution">Exécution</option><option value="closure">Clôture</option></select>
           <label for="project-create-status">Statut</label><select id="project-create-status"><option value="active">Actif</option><option value="on_hold">En pause</option><option value="completed">Terminé</option><option value="cancelled">Annulé</option></select>
           <p id="project-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer le projet</button></form></dialog>
-\n        <section id="section-crm" class="organizations-section" hidden>
+\n        <section id="section-tasks" class="organizations-section" hidden>
+          <div class="org-heading"><div><p class="eyebrow">PROJECT EXECUTION · 05</p><h2>Gestion des tâches</h2><p class="muted">Planifiez, affectez et suivez l'avancement des travaux de chaque projet.</p></div><button id="task-new-btn" class="primary-btn compact">+ Nouvelle tâche</button></div>
+          <div class="crm-summary-grid">
+            <article class="metric-card"><div class="metric-top">TOTAL TÂCHES</div><strong id="task-total">—</strong><small>Toutes les tâches</small></article>
+            <article class="metric-card"><div class="metric-top">À FAIRE</div><strong id="task-todo">—</strong><small>À démarrer</small></article>
+            <article class="metric-card"><div class="metric-top">EN COURS</div><strong id="task-progress">—</strong><small>En réalisation</small></article>
+            <article class="metric-card"><div class="metric-top">EN RETARD</div><strong id="task-overdue">—</strong><small>Échéance dépassée</small></article>
+          </div>
+          <div class="org-toolbar"><input id="task-search" type="search" placeholder="Rechercher une tâche ou un projet"><input id="task-project-filter" placeholder="UUID projet"><select id="task-status-filter"><option value="">Tous les statuts</option><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select><select id="task-priority-filter"><option value="">Toutes priorités</option><option value="critical">Critique</option><option value="high">Haute</option><option value="medium">Moyenne</option><option value="low">Basse</option></select><button id="task-search-btn" class="refresh-btn">Filtrer</button></div>
+          <div id="task-message" class="status-banner" role="status">Chargement des tâches…</div>
+          <div class="table-wrap"><table class="org-table task-table"><thead><tr><th>TÂCHE</th><th>PROJET</th><th>PRIORITÉ</th><th>RESPONSABLE</th><th>ÉCHÉANCE</th><th>STATUT</th></tr></thead><tbody id="task-rows"></tbody></table></div>
+        </section>
+        <dialog id="task-dialog" class="org-dialog"><form id="task-form"><div class="panel-head"><div><p class="eyebrow">PROJECT EXECUTION</p><h2>Créer une tâche</h2></div><button type="button" class="dialog-close" data-close="task-dialog">×</button></div>
+          <label for="task-org-id">UUID organisation *</label><input id="task-org-id" required placeholder="UUID organisation">
+          <label for="task-project-id">UUID projet *</label><input id="task-project-id" required placeholder="UUID projet">
+          <label for="task-title">Intitulé *</label><input id="task-title" required maxlength="240" placeholder="Ex. Développer le module d'authentification">
+          <label for="task-description">Description</label><textarea id="task-description" rows="3" maxlength="5000"></textarea>
+          <label for="task-assignee">UUID du responsable (facultatif)</label><input id="task-assignee" placeholder="Membre existant de l'organisation">
+          <label for="task-due">Date d'échéance</label><input id="task-due" type="datetime-local">
+          <div class="task-form-grid"><div><label for="task-priority">Priorité</label><select id="task-priority"><option value="medium">Moyenne</option><option value="low">Basse</option><option value="high">Haute</option><option value="critical">Critique</option></select></div><div><label for="task-status">Statut</label><select id="task-status"><option value="todo">À faire</option><option value="in_progress">En cours</option><option value="blocked">Bloquée</option><option value="done">Terminée</option><option value="cancelled">Annulée</option></select></div></div>
+          <p id="task-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer la tâche ↗</button></form></dialog>
+
+        <section id="section-crm" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP · 03</p><h2>CRM commercial</h2><p class="muted">Contacts, prospects et opportunités par organisation.</p></div></div>
           <div class="crm-summary-grid">
             <article class="metric-card"><div class="metric-top">CONTACTS</div><strong id="crm-total-contacts">—</strong><small>Contacts centralisés</small></article>
