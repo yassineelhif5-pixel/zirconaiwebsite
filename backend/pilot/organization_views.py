@@ -11,6 +11,7 @@ from .organizations import (
     OrganizationNotFound,
     InvalidOrganization,
     add_member,
+    invite_member,
     create_organization,
     list_members,
     update_member,
@@ -158,3 +159,26 @@ class PilotOrganizationMemberDetailView(APIView):
         except Exception:
             return Response({"detail": "Organization member could not be removed."}, status=503)
         return Response(result)
+
+
+class PilotOrganizationInviteView(APIView):
+    permission_classes = [IsAuthenticated, IsPilotUser]
+
+    def post(self, request, organization_id):
+        try:
+            UUID(str(organization_id))
+        except ValueError:
+            return Response({"detail": "Invalid organization ID."}, status=400)
+        email = request.data.get("email")
+        role = request.data.get("role")
+        try:
+            result = invite_member(organization_id, email=email, role=role, invited_by=str(request.user.id))
+        except InvalidOrganization as exc:
+            return Response({"detail": str(exc)}, status=400)
+        except OrganizationNotFound as exc:
+            return Response({"detail": str(exc)}, status=404)
+        except OrganizationConflict as exc:
+            return Response({"detail": str(exc)}, status=409)
+        except Exception:
+            return Response({"detail": "The invitation could not be processed."}, status=503)
+        return Response(result, status=201 if result.get("invited") else 200)
