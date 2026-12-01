@@ -26,6 +26,10 @@ SUPABASE_JWT_ISSUER = env(
 )
 SUPABASE_JWT_AUDIENCE = env("SUPABASE_JWT_AUDIENCE", default="authenticated")
 
+# Supabase Auth Admin API: this key is server-only and must never reach browser code.
+SUPABASE_SERVICE_ROLE_KEY = env("SUPABASE_SERVICE_ROLE_KEY", default="")
+SUPABASE_INVITE_REDIRECT_URL = env("SUPABASE_INVITE_REDIRECT_URL", default="")
+
 # Victor connects to the private HIF REST gateway. Never expose its bearer key to browsers.
 VICTOR_HIF_URL = env("VICTOR_HIF_URL", default="")
 VICTOR_HIF_API_KEY = env("VICTOR_HIF_API_KEY", default="")
