@@ -212,6 +212,37 @@ def create_task(*, organization_id, project_id, title, description=None, milesto
                      "planned_start_at","planned_end_at","progress_percent","estimated_hours","actual_hours"), row))
 
 
+def _validate_dependency_schedule(task_id, project_id, organization_id):
+    from .critical_path import _add_workdays, _duration_between
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT workdays FROM public.organization_work_calendars WHERE organization_id=%s",[organization_id])
+        calendar=cursor.fetchone()
+        workdays=set(calendar[0] if calendar else [1,2,3,4,5])
+        cursor.execute("SELECT holiday_date FROM public.organization_calendar_holidays WHERE organization_id=%s",[organization_id])
+        holidays={row[0] for row in cursor.fetchall()}
+        cursor.execute("""SELECT d.dependency_type,d.lag_days,pred.planned_start_at,pred.planned_end_at,
+                                 succ.planned_start_at,succ.planned_end_at
+                          FROM public.project_task_dependencies d
+                          JOIN public.project_tasks pred ON pred.id=d.predecessor_task_id
+                          JOIN public.project_tasks succ ON succ.id=d.successor_task_id
+                          WHERE d.project_id=%s AND (d.predecessor_task_id=%s OR d.successor_task_id=%s)""",
+                       [project_id,task_id,task_id])
+        dependencies=cursor.fetchall()
+    for kind,lag,pred_start,pred_end,succ_start,succ_end in dependencies:
+        if not all((pred_start,pred_end,succ_start,succ_end)):
+            continue
+        duration_pred=_duration_between(pred_start,pred_end,workdays,holidays)
+        duration_succ=_duration_between(succ_start,succ_end,workdays,holidays)
+        offset={"FS":duration_pred+int(lag),"SS":int(lag),
+                "FF":duration_pred+int(lag)-duration_succ,
+                "SF":int(lag)-duration_succ}.get(kind)
+        required_start=_add_workdays(pred_start,offset,workdays,holidays)
+        if succ_start < required_start:
+            raise CRMValidationError(
+                f"Planning incompatible avec la dépendance {kind}: le successeur doit commencer au plus tôt le {required_start.isoformat()}."
+            )
+
+
 def update_task(task_id, **changes):
     task_id = _uuid(task_id, "task_id")
     allowed = {"title", "description", "milestone_id", "status", "priority", "assigned_to", "due_at",
@@ -276,6 +307,8 @@ def update_task(task_id, **changes):
                 params,
             )
             row = cursor.fetchone()
+            if {"planned_start_at","planned_end_at"}.intersection(changes):
+                _validate_dependency_schedule(task_id, project_id, organization_id)
     return dict(zip(("id","organization_id","project_id","milestone_id","title","description",
                      "status","priority","assigned_to","due_at","created_at","updated_at",
                      "planned_start_at","planned_end_at","progress_percent","estimated_hours","actual_hours"), row))
