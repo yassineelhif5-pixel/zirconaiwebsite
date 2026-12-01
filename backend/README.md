@@ -209,3 +209,5 @@ Each organization can define an IANA timezone, working weekdays (ISO 1–7) and 
 ## Resource capacity and workload
 
 The resource planning increment adds per-member daily capacity settings (default 8 hours/day) and an organization-level workload API. Workload is calculated from assigned tasks with planned start/end dates and estimated hours, distributed evenly across the task's working days using the organization's business calendar and holidays. Days exceeding a member's configured capacity are flagged. Assigned tasks missing planned dates or estimates are reported separately. Pilot-only APIs manage capacity and return workload for a maximum 367-calendar-day window; authenticated organization members have SELECT-only RLS access to capacity rows.
+
+Gantt scheduling: tasks with planned dates can now be moved by dragging their row to a target date. The backend validates the changed schedule against all connected FS/SS/FF/SF dependency constraints using the organization's working calendar and holidays; incompatible moves are rejected. The Gantt chart clears its previous critical-path overlay after a successful move, so the user must recalculate it.
