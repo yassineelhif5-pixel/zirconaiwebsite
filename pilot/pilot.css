@@ -79,3 +79,10 @@
 .gantt-bar{position:absolute;top:5px;height:14px;min-width:5px;border-radius:5px;box-shadow:0 2px 8px #0004}
 .gantt-bar.todo{background:#7c94a1}.gantt-bar.in_progress{background:#d6ad53}.gantt-bar.blocked{background:#d77d70}.gantt-bar.done{background:#71b99b}.gantt-bar.cancelled{background:#777}
 .gantt-unplanned{position:absolute;top:4px;left:8px;color:var(--muted);font-size:9px;font-style:italic}
+.gantt-bar{overflow:hidden}
+.gantt-progress{height:100%;background:rgba(255,255,255,.28);border-radius:5px 0 0 5px}
+.gantt-dependencies{margin-top:24px}
+.gantt-dependencies h3{font:500 19px Georgia,serif;margin:0}
+.dependency-form{display:grid;grid-template-columns:1.2fr 1.4fr 1.4fr 1fr .7fr auto;gap:8px;margin:12px 0}
+.dependency-form input,.dependency-form select{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#091821;color:var(--text);font-size:10px}
+@media(max-width:1000px){.dependency-form{grid-template-columns:1fr 1fr}.dependency-form button{grid-column:span 2}}
