@@ -325,17 +325,19 @@
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
       $("section-tasks").hidden = section !== "tasks";
+      $("section-milestones").hidden = section !== "milestones";
       $("section-operations").hidden = section !== "operations";
       $("overview-heading").hidden = section !== "overview";
       $("status-banner").hidden = section !== "overview";
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))));
+      document.querySelector(".page-heading h1").textContent = section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble")))));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
       if (section === "tasks") loadTasks();
+      if (section === "milestones") loadMilestones();
       if (section === "operations") loadOperations();
     });
   });
@@ -412,6 +414,40 @@
     const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,priority:$("task-priority").value,status:$("task-status").value};
     try{await api("/pilot/tasks/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("task-dialog").close();$("task-form").reset();await loadTasks();taskMessage("Tâche créée.");}
     catch(error){$("task-error").textContent=error.message;}finally{button.disabled=false;}
+  });
+
+
+  const milestoneStatusLabels = {planned:"Planifié",in_progress:"En cours",completed:"Terminé",blocked:"Bloqué",cancelled:"Annulé"};
+  function milestoneMessage(message,error=false){const node=$("milestone-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadMilestones(){
+    milestoneMessage("Chargement des jalons…");
+    try{
+      const params=new URLSearchParams({search:$("milestone-search").value.trim(),status:$("milestone-status-filter").value});
+      if($("milestone-project-filter").value.trim())params.set("project_id",$("milestone-project-filter").value.trim());
+      const result=await api("/pilot/milestones/?"+params.toString());
+      const body=$("milestone-rows");body.replaceChildren();
+      (result.items||[]).forEach(item=>{
+        const tr=document.createElement("tr");
+        const name=document.createElement("td");name.textContent=item.name;tr.appendChild(name);
+        const project=document.createElement("td");project.textContent=item.project_name||item.project_id;tr.appendChild(project);
+        const due=document.createElement("td");due.textContent=item.due_date?new Date(item.due_date+"T00:00:00").toLocaleDateString("fr-FR"):"—";tr.appendChild(due);
+        const progress=document.createElement("td");const total=Number(item.tasks_total||0),done=Number(item.tasks_completed||0);progress.textContent=total?done+" / "+total+" tâches ("+Math.round(done/total*100)+" %)":"Aucune tâche liée";tr.appendChild(progress);
+        const status=document.createElement("td"),select=document.createElement("select");select.className="member-role-select";
+        Object.entries(milestoneStatusLabels).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=item.status===value;select.appendChild(option);});
+        select.addEventListener("change",async()=>{try{await api("/pilot/milestones/"+encodeURIComponent(item.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:select.value})});milestoneMessage("Statut du jalon mis à jour.");await loadMilestones();}catch(error){milestoneMessage(error.message,true);}});
+        status.appendChild(select);tr.appendChild(status);body.appendChild(tr);
+      });
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Aucun jalon trouvé.";tr.appendChild(td);body.appendChild(tr);}
+      milestoneMessage((result.total||0)+" jalon(s) trouvé(s).");
+    }catch(error){milestoneMessage(error.message,true);}
+  }
+  $("milestone-search-btn").addEventListener("click",loadMilestones);
+  $("milestone-new-btn").addEventListener("click",()=>{$("milestone-error").textContent="";$("milestone-dialog").showModal();});
+  $("milestone-form").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("milestone-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={organization_id:$("milestone-org-id").value.trim(),project_id:$("milestone-project-id").value.trim(),name:$("milestone-name").value.trim(),description:$("milestone-description").value.trim()||null,due_date:$("milestone-due").value||null,status:$("milestone-status").value};
+    try{await api("/pilot/milestones/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("milestone-dialog").close();$("milestone-form").reset();await loadMilestones();milestoneMessage("Jalon créé.");}
+    catch(error){$("milestone-error").textContent=error.message;}finally{button.disabled=false;}
   });
 
   function crmMessage(id, message, error = false) {
