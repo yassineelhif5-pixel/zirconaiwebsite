@@ -212,6 +212,9 @@ def update_member(organization_id, membership_id, *, role):
         raise OrganizationNotFound("Organization not found.")
     with transaction.atomic():
         with connection.cursor() as cursor:
+            cursor.execute("SELECT id FROM public.organizations WHERE id = %s FOR UPDATE", [str(organization_id)])
+            if cursor.fetchone() is None:
+                raise OrganizationNotFound("Organization not found.")
             cursor.execute("SELECT role FROM public.organization_memberships WHERE id = %s AND organization_id = %s FOR UPDATE", [membership_id, str(organization_id)])
             row = cursor.fetchone()
             if row is None:
