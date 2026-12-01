@@ -139,3 +139,8 @@
 .resource-overloaded td{color:#f1a18c!important;background:rgba(166,77,70,.08)}
 #resource-capacity-rows input{min-width:110px;width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:#091821;color:var(--text)}
 @media(max-width:650px){.resource-period{align-items:stretch;flex-direction:column}}
+
+.gantt-row[draggable="true"]{cursor:grab}
+.gantt-row.dragging{opacity:.45}
+.gantt-track{outline:1px dashed transparent}
+.gantt-row .gantt-track:has(.gantt-bar){cursor:crosshair}
