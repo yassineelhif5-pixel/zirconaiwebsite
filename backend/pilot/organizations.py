@@ -198,3 +198,50 @@ def add_member(organization_id, *, user_id, role):
     except IntegrityError as exc:
         raise OrganizationConflict("This user is already a member of the organization.") from exc
     return dict(zip(("id", "user_id", "role", "created_at"), row))
+
+
+def update_member(organization_id, membership_id, *, role):
+    from uuid import UUID
+    try:
+        membership_id = str(UUID(str(membership_id)))
+    except (ValueError, TypeError, AttributeError):
+        raise InvalidOrganization("membership_id must be a valid UUID.")
+    if not isinstance(role, str) or role not in ALLOWED_ROLES:
+        raise InvalidOrganization("Unsupported organization role.")
+    if not _organization_exists(organization_id):
+        raise OrganizationNotFound("Organization not found.")
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT role FROM public.organization_memberships WHERE id = %s AND organization_id = %s FOR UPDATE", [membership_id, str(organization_id)])
+            row = cursor.fetchone()
+            if row is None:
+                raise OrganizationNotFound("Organization member not found.")
+            if row[0] == "owner" and role != "owner":
+                cursor.execute("SELECT COUNT(*) FROM public.organization_memberships WHERE organization_id = %s AND role = 'owner'", [str(organization_id)])
+                if cursor.fetchone()[0] <= 1:
+                    raise InvalidOrganization("The last organization owner cannot be demoted.")
+            cursor.execute("UPDATE public.organization_memberships SET role = %s WHERE id = %s AND organization_id = %s RETURNING id, user_id, role, created_at", [role, membership_id, str(organization_id)])
+            updated = cursor.fetchone()
+    return dict(zip(("id", "user_id", "role", "created_at"), updated))
+
+
+def remove_member(organization_id, membership_id):
+    from uuid import UUID
+    try:
+        membership_id = str(UUID(str(membership_id)))
+    except (ValueError, TypeError, AttributeError):
+        raise InvalidOrganization("membership_id must be a valid UUID.")
+    if not _organization_exists(organization_id):
+        raise OrganizationNotFound("Organization not found.")
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT role FROM public.organization_memberships WHERE id = %s AND organization_id = %s FOR UPDATE", [membership_id, str(organization_id)])
+            row = cursor.fetchone()
+            if row is None:
+                raise OrganizationNotFound("Organization member not found.")
+            if row[0] == "owner":
+                cursor.execute("SELECT COUNT(*) FROM public.organization_memberships WHERE organization_id = %s AND role = 'owner'", [str(organization_id)])
+                if cursor.fetchone()[0] <= 1:
+                    raise InvalidOrganization("The last organization owner cannot be removed.")
+            cursor.execute("DELETE FROM public.organization_memberships WHERE id = %s AND organization_id = %s", [membership_id, str(organization_id)])
+    return {"id": membership_id, "removed": True}
