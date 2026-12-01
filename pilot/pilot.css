@@ -32,3 +32,9 @@
 .member-role-select{min-width:160px;padding:8px}
 .danger-btn{border-color:rgba(229,139,130,.35);color:var(--red)}
 @media(max-width:680px){.member-add-form{grid-template-columns:1fr}.members-dialog section{padding:18px}}
+
+
+.task-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.task-table{min-width:850px}
+.task-table td{vertical-align:middle}
+@media(max-width:680px){.task-form-grid{grid-template-columns:1fr}}
