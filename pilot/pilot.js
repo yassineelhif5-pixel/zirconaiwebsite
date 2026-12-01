@@ -413,7 +413,7 @@
   $("task-new-btn").addEventListener("click",()=>{$("task-error").textContent="";$("task-dialog").showModal();});
   $("task-form").addEventListener("submit",async event=>{
     event.preventDefault();const button=$("task-form").querySelector('button[type="submit"]');button.disabled=true;
-    const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,milestone_id:$("task-milestone-id").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,priority:$("task-priority").value,status:$("task-status").value};
+    const payload={organization_id:$("task-org-id").value.trim(),project_id:$("task-project-id").value.trim(),title:$("task-title").value.trim(),description:$("task-description").value.trim()||null,milestone_id:$("task-milestone-id").value.trim()||null,assigned_to:$("task-assignee").value.trim()||null,due_at:$("task-due").value?new Date($("task-due").value).toISOString():null,planned_start_at:$("task-start").value||null,planned_end_at:$("task-end").value||null,progress_percent:Number($("task-progress").value||0),estimated_hours:$("task-estimate").value?Number($("task-estimate").value):null,priority:$("task-priority").value,status:$("task-status").value};
     try{await api("/pilot/tasks/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("task-dialog").close();$("task-form").reset();await loadTasks();taskMessage("Tâche créée.");}
     catch(error){$("task-error").textContent=error.message;}finally{button.disabled=false;}
   });
@@ -431,10 +431,10 @@
       if($("gantt-project-filter").value.trim())params.set("project_id",$("gantt-project-filter").value.trim());
       const result=await api("/pilot/tasks/?"+params.toString()),tasks=result.items||[],chart=$("gantt-chart");chart.replaceChildren();
       if(!tasks.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucune tâche ne correspond aux filtres.";chart.appendChild(empty);ganttMessage("0 tâche affichée.");return;}
-      const dated=tasks.filter(t=>t.created_at&&t.due_at);
-      if(!dated.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucune tâche ne possède à la fois une date de création et une échéance. Ajoutez des échéances pour afficher les barres.";chart.appendChild(empty);ganttMessage(tasks.length+" tâche(s), aucune période exploitable.");return;}
-      const min=Math.min(...dated.map(t=>ganttDate(t.created_at).getTime()));
-      let max=Math.max(...dated.map(t=>ganttDate(t.due_at).getTime()));
+      const dated=tasks.filter(t=>t.planned_start_at&&t.planned_end_at);
+      if(!dated.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucune tâche ne possède de période planifiée. Renseignez les dates de début et de fin dans la création des tâches.";chart.appendChild(empty);await loadDependencies();ganttMessage(tasks.length+" tâche(s), aucune période planifiée.");return;}
+      const min=Math.min(...dated.map(t=>ganttDate(t.planned_start_at).getTime()));
+      let max=Math.max(...dated.map(t=>ganttDate(t.planned_end_at).getTime()));
       if(max<=min)max=min+86400000;
       const span=max-min;
       const scale=document.createElement("div");scale.className="gantt-scale";
@@ -447,21 +447,40 @@
         const info=document.createElement("div");info.className="gantt-task-info";
         const title=document.createElement("strong");title.textContent=task.title;info.appendChild(title);
         const project=document.createElement("small");project.textContent=task.project_name||task.project_id;info.appendChild(project);
-        const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+(task.due_at?("Échéance "+ganttFormatDay(ganttDate(task.due_at))):"Sans échéance");info.appendChild(meta);
+        const meta=document.createElement("small");meta.textContent=(ganttStatusLabels[task.status]||task.status)+" · "+Number(task.progress_percent||0)+" % · "+(task.planned_start_at?ganttFormatDay(ganttDate(task.planned_start_at)):"?")+" → "+(task.planned_end_at?ganttFormatDay(ganttDate(task.planned_end_at)):"?");info.appendChild(meta);
         row.appendChild(info);
         const track=document.createElement("div");track.className="gantt-track";
-        if(task.created_at&&task.due_at){
-          const start=ganttDate(task.created_at).getTime(),end=Math.max(ganttDate(task.due_at).getTime(),start+86400000);
+        if(task.planned_start_at&&task.planned_end_at){
+          const start=ganttDate(task.planned_start_at).getTime(),end=Math.max(ganttDate(task.planned_end_at).getTime(),start+86400000);
           const left=Math.max(0,Math.min(100,(start-min)/span*100)),right=Math.max(left+1,Math.min(100,(end-min)/span*100));
-          const bar=document.createElement("div");bar.className="gantt-bar "+(task.status||"todo");bar.style.left=left+"%";bar.style.width=Math.max(1,right-left)+"%";bar.title=task.title+" · "+ganttFormatDay(new Date(start))+" → "+ganttFormatDay(new Date(end));track.appendChild(bar);
-        }else{const missing=document.createElement("span");missing.className="gantt-unplanned";missing.textContent="Échéance à définir";track.appendChild(missing);}
+          const bar=document.createElement("div");bar.className="gantt-bar "+(task.status||"todo");bar.style.left=left+"%";bar.style.width=Math.max(1,right-left)+"%";bar.title=task.title+" · "+ganttFormatDay(new Date(start))+" → "+ganttFormatDay(new Date(end));
+          const progress=document.createElement("div");progress.className="gantt-progress";progress.style.width=Number(task.progress_percent||0)+"%";bar.appendChild(progress);track.appendChild(bar);
+        }else{const missing=document.createElement("span");missing.className="gantt-unplanned";missing.textContent="Dates à planifier";track.appendChild(missing);}
         row.appendChild(track);chart.appendChild(row);
       });
+      await loadDependencies();
       ganttMessage(tasks.length+" tâche(s) affichée(s)"+(result.total>tasks.length?" — affichage limité aux 100 premières tâches":"")+".");
     }catch(error){ganttMessage(error.message,true);}
   }
   $("gantt-refresh").addEventListener("click",loadGantt);
   $("gantt-filter-btn").addEventListener("click",loadGantt);
+  async function loadDependencies(){
+    const projectId=$("gantt-project-filter").value.trim()||$("dependency-project").value.trim();
+    const body=$("dependency-rows");body.replaceChildren();if(!projectId){$("dependency-message").textContent="Saisissez un UUID projet pour consulter les dépendances.";return;}
+    try{const result=await api("/pilot/task-dependencies/?project_id="+encodeURIComponent(projectId));
+      (result.items||[]).forEach(item=>{const tr=document.createElement("tr");
+        [item.predecessor_title||item.predecessor_task_id,item.dependency_type,item.successor_title||item.successor_task_id,String(item.lag_days)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});
+        const action=document.createElement("td"),button=document.createElement("button");button.className="refresh-btn danger-btn";button.type="button";button.textContent="Supprimer";button.addEventListener("click",async()=>{try{await api("/pilot/task-dependencies/"+encodeURIComponent(item.id)+"/",{method:"DELETE"});await loadDependencies();}catch(error){$("dependency-message").textContent=error.message;}});action.appendChild(button);tr.appendChild(action);body.appendChild(tr);});
+      if(!result.items||!result.items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Aucune dépendance définie.";tr.appendChild(td);body.appendChild(tr);}
+      $("dependency-message").textContent=(result.total||0)+" dépendance(s).";
+    }catch(error){$("dependency-message").textContent=error.message;}
+  }
+  $("dependency-form").addEventListener("submit",async event=>{event.preventDefault();const button=$("dependency-form").querySelector('button[type="submit"]');button.disabled=true;
+    const payload={project_id:$("dependency-project").value.trim(),predecessor_task_id:$("dependency-predecessor").value.trim(),successor_task_id:$("dependency-successor").value.trim(),dependency_type:$("dependency-type").value,lag_days:Number($("dependency-lag").value||0)};
+    try{await api("/pilot/task-dependencies/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});await loadDependencies();$("dependency-message").textContent="Dépendance créée.";}
+    catch(error){$("dependency-message").textContent=error.message;}finally{button.disabled=false;}
+  });
+  $("dependency-project").addEventListener("change",loadDependencies);
 
   const milestoneStatusLabels = {planned:"Planifié",in_progress:"En cours",completed:"Terminé",blocked:"Bloqué",cancelled:"Annulé"};
   function milestoneMessage(message,error=false){const node=$("milestone-message");node.textContent=message;node.classList.toggle("error-state",error);}
