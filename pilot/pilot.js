@@ -344,7 +344,8 @@
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "gantt" ? "Planning Gantt" : (section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "risks" ? "Risques & problèmes" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))))));
+      const sectionTitles = {overview:"Vue d'ensemble",organizations:"Organisations",crm:"CRM commercial",projects:"Portefeuille projets",risks:"Risques & problèmes",tasks:"Gestion des tâches",gantt:"Planning Gantt",milestones:"Jalons projets",operations:"Centre des opérations",licensing:"Licences & abonnements","time-tracking":"Temps & budgets",resources:"Ressources",reports:"Reporting & performance"};
+      document.querySelector(".page-heading h1").textContent = sectionTitles[section] || "Vue d'ensemble";
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
