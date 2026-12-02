@@ -23,9 +23,10 @@ def notify_organization_roles(organization_id,roles,*,exclude_user_id=None,event
     clean_body=" ".join(str(body or "").split())[:1000]
     if not clean_title:raise NotificationError("Notification title is required.")
     with connection.cursor() as cur:
-        cur.execute("""SELECT user_id FROM public.organization_memberships
-                       WHERE organization_id=%s AND role=ANY(%s) AND (%s::uuid IS NULL OR user_id<>%s::uuid)""",
-                    [oid,list(roles),excluded,excluded])
+        cur.execute(
+            "SELECT user_id FROM public.zirconai_backend_notification_recipients(%s,%s,%s)",
+            [oid, list(roles), excluded],
+        )
         recipients=[row[0] for row in cur.fetchall()]
         if recipients:
             cur.executemany("""INSERT INTO public.user_notifications
