@@ -219,3 +219,7 @@ The reporting module provides cross-tenant platform KPIs, organization-level sum
 ### In-app client notifications
 
 The `user_notifications` table stores organization-scoped notifications for project comments, new service requests and submitted deliverables. Notifications are created for relevant organization roles, excluding the actor, and can be listed or marked read by the authenticated recipient. RLS exposes only each user's own notifications; browser clients have SELECT-only table grants and state changes go through the client API. The customer portal includes an activity center and unread count. Email delivery and push notifications are not part of this module.
+
+## Project risk and issue register
+
+Pilot-only endpoints are exposed at `/api/pilot/project-risks/` and `/api/pilot/project-risks/{id}/`. Each risk or issue is bound to an existing project and organization, may be assigned only to a member of that organization, and records probability and impact from 1 to 5. PostgreSQL calculates the risk score (probability × impact). The Pilot Console lists risks/issues, filters by type, allows creation, status changes and deletion. Access requires an authenticated Pilot account. The table is member-readable through RLS; direct browser writes are revoked.
