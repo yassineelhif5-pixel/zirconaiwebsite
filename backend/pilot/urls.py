@@ -21,6 +21,7 @@ from .calendar_urls import urlpatterns as calendar_urlpatterns
 from .resource_planning_urls import urlpatterns as resource_planning_urlpatterns
 from .reporting_urls import urlpatterns as reporting_urlpatterns
 from .notification_urls import urlpatterns as notification_urlpatterns
+from .risk_register_urls import urlpatterns as risk_register_urlpatterns
 from .operations_views import (
     PilotOperationsSummaryView, PilotServiceRequestsView,
     PilotServiceRequestDetailView, PilotIncidentsView,
@@ -58,4 +59,4 @@ urlpatterns = [
     path("pilot/maintenance-plans/", PilotMaintenancePlansView.as_view(), name="pilot-maintenance-plans"),
 ]
 
-urlpatterns += client_portal_urlpatterns + licensing_urlpatterns + time_tracking_urlpatterns + critical_path_urlpatterns + calendar_urlpatterns + resource_planning_urlpatterns + reporting_urlpatterns + notification_urlpatterns
+urlpatterns += client_portal_urlpatterns + licensing_urlpatterns + time_tracking_urlpatterns + critical_path_urlpatterns + calendar_urlpatterns + resource_planning_urlpatterns + reporting_urlpatterns + notification_urlpatterns + risk_register_urlpatterns
