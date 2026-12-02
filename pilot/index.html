@@ -48,6 +48,7 @@
         <button class="nav-item" data-section="organizations"><span class="nav-icon">◎</span> Organisations</button>
         <button class="nav-item" data-section="crm"><span class="nav-icon">⌁</span> CRM</button>
         <button class="nav-item" data-section="projects"><span class="nav-icon">▦</span> Projets</button>
+        <button class="nav-item" data-section="risks"><span class="nav-icon">⚑</span> Risques & problèmes</button>
         <button class="nav-item" data-section="tasks"><span class="nav-icon">☷</span> Tâches</button>
         <button class="nav-item" data-section="gantt"><span class="nav-icon">▤</span> Planning Gantt</button>
         <button class="nav-item" data-section="milestones"><span class="nav-icon">◇</span> Jalons</button>
@@ -123,7 +124,25 @@
           <label for="project-lifecycle">Phase</label><select id="project-lifecycle"><option value="discovery">Découverte</option><option value="planning">Planification</option><option value="execution">Exécution</option><option value="closure">Clôture</option></select>
           <label for="project-create-status">Statut</label><select id="project-create-status"><option value="active">Actif</option><option value="on_hold">En pause</option><option value="completed">Terminé</option><option value="cancelled">Annulé</option></select>
           <p id="project-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Créer le projet</button></form></dialog>
-\n        <section id="section-tasks" class="organizations-section" hidden>
+\n        <section id="section-risks" class="organizations-section" hidden>
+<div class="org-heading"><div><p class="eyebrow">PROJECT GOVERNANCE · 11</p><h2>Registre des risques & problèmes</h2><p class="muted">Identifiez, qualifiez, affectez et suivez les risques et incidents projet.</p></div><button id="risk-new-btn" class="primary-btn compact">＋ Nouveau risque / problème</button></div>
+<div class="org-toolbar"><input id="risk-project-id" placeholder="UUID du projet" aria-label="UUID du projet"><select id="risk-type-filter"><option value="">Risques & problèmes</option><option value="risk">Risques</option><option value="issue">Problèmes</option></select><button id="risk-search-btn" class="refresh-btn">Charger le registre</button></div>
+<div class="crm-summary-grid"><article class="metric-card"><div class="metric-top">ÉLÉMENTS</div><strong id="risk-total">—</strong><small>Risques et problèmes</small></article><article class="metric-card"><div class="metric-top">CRITIQUES (SCORE ≥ 16)</div><strong id="risk-critical">—</strong><small>À traiter en priorité</small></article><article class="metric-card"><div class="metric-top">OUVERTS</div><strong id="risk-open">—</strong><small>À suivre</small></article></div>
+<p id="risk-message" class="status-banner" role="status">Renseignez un UUID de projet pour charger le registre.</p>
+<div class="table-wrap"><table class="org-table"><thead><tr><th>TYPE / TITRE</th><th>SCORE</th><th>PROBABILITÉ</th><th>IMPACT</th><th>STATUT</th><th>RESPONSABLE</th><th>ÉCHÉANCE</th><th>ACTIONS</th></tr></thead><tbody id="risk-rows"><tr><td colspan="8">Aucun registre chargé.</td></tr></tbody></table></div>
+</section>
+<dialog id="risk-dialog" class="org-dialog"><form id="risk-form"><div class="panel-head"><div><p class="eyebrow">PROJECT GOVERNANCE</p><h2>Nouvel élément de risque</h2></div><button type="button" class="dialog-close" data-close="risk-dialog">×</button></div>
+<label for="risk-org-id">UUID organisation *</label><input id="risk-org-id" required placeholder="UUID organisation">
+<label for="risk-project-form-id">UUID projet *</label><input id="risk-project-form-id" required placeholder="UUID projet">
+<label for="risk-item-type">Type</label><select id="risk-item-type"><option value="risk">Risque</option><option value="issue">Problème</option></select>
+<label for="risk-title">Titre *</label><input id="risk-title" required maxlength="200">
+<label for="risk-description">Description</label><textarea id="risk-description" rows="3" maxlength="5000"></textarea>
+<div class="risk-score-fields"><label for="risk-probability">Probabilité (1–5)<input id="risk-probability" type="number" min="1" max="5" value="3" required></label><label for="risk-impact">Impact (1–5)<input id="risk-impact" type="number" min="1" max="5" value="3" required></label></div>
+<label for="risk-mitigation">Plan de mitigation / résolution</label><textarea id="risk-mitigation" rows="3" maxlength="3000"></textarea>
+<label for="risk-owner">UUID responsable (facultatif)</label><input id="risk-owner" placeholder="UUID membre de l'organisation">
+<label for="risk-due">Date cible</label><input id="risk-due" type="date">
+<p id="risk-error" class="error" role="alert"></p><button class="primary-btn" type="submit">Enregistrer</button></form></dialog>
+<section id="section-tasks" class="organizations-section" hidden>
           <div class="org-heading"><div><p class="eyebrow">PROJECT EXECUTION · 05</p><h2>Gestion des tâches</h2><p class="muted">Planifiez, affectez et suivez l'avancement des travaux de chaque projet.</p></div><button id="task-new-btn" class="primary-btn compact">+ Nouvelle tâche</button></div>
           <div class="crm-summary-grid">
             <article class="metric-card"><div class="metric-top">TOTAL TÂCHES</div><strong id="task-total">—</strong><small>Toutes les tâches</small></article>
