@@ -62,8 +62,19 @@ DATABASES = {
 }
 DATABASES["default"]["CONN_MAX_AGE"] = 60
 if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
+    DATABASES["default"]["ATOMIC_REQUESTS"] = True
     DATABASES["default"].setdefault("OPTIONS", {})
     DATABASES["default"]["OPTIONS"].setdefault("sslmode", "require")
+elif not DEBUG:
+    raise RuntimeError("Production requires PostgreSQL; SQLite is development-only.")
+
+if not DEBUG and DATABASES["default"].get("USER", "") not in {
+    "zirconai_backend_login",
+    "zirconai_backend_login.unygwjayhkutkuciethp",
+}:
+    raise RuntimeError(
+        "Production DATABASE_URL must use the dedicated zirconai_backend_login role."
+    )
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
