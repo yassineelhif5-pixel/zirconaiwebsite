@@ -12,6 +12,7 @@ from authentication.supabase import SupabaseJWTAuthentication
     SUPABASE_JWKS_URL="https://unygwjayhkutkuciethp.supabase.co/auth/v1/.well-known/jwks.json",
     SUPABASE_JWT_ISSUER="https://unygwjayhkutkuciethp.supabase.co/auth/v1",
     SUPABASE_JWT_AUDIENCE="authenticated",
+    DEBUG=True,
 )
 class SupabaseJWTAuthenticationTests(SimpleTestCase):
     def setUp(self):
