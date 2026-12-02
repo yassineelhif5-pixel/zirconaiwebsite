@@ -329,6 +329,7 @@
       $("section-organizations").hidden = section !== "organizations";
       $("section-crm").hidden = section !== "crm";
       $("section-projects").hidden = section !== "projects";
+      $("section-risks").hidden = section !== "risks";
       $("section-tasks").hidden = section !== "tasks";
       $("section-gantt").hidden = section !== "gantt";
       $("section-milestones").hidden = section !== "milestones";
@@ -343,10 +344,11 @@
       document.querySelector(".metrics-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
       document.querySelector(".lower-grid").hidden = section !== "overview";
-      document.querySelector(".page-heading h1").textContent = section === "gantt" ? "Planning Gantt" : (section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))))));
+      document.querySelector(".page-heading h1").textContent = section === "gantt" ? "Planning Gantt" : (section === "organizations" ? "Organisations" : (section === "crm" ? "CRM commercial" : (section === "projects" ? "Portefeuille projets" : (section === "risks" ? "Risques & problèmes" : (section === "tasks" ? "Gestion des tâches" : (section === "milestones" ? "Jalons projets" : (section === "operations" ? "Centre des opérations" : "Vue d'ensemble"))))));
       if (section === "organizations") loadOrganizations();
       if (section === "crm") loadCRMSummary();
       if (section === "projects") loadProjects();
+      if (section === "risks") loadProjectRisks();
       if (section === "tasks") loadTasks();
       if (section === "gantt") { loadGantt(); loadCalendarOrganizations(); }
       if (section === "milestones") loadMilestones();
@@ -360,6 +362,48 @@
 
 
 
+  let currentProjectRisks=[];
+  function riskMessage(message,error=false){const node=$("risk-message");node.textContent=message;node.classList.toggle("error-state",error);}
+  async function loadProjectRisks(){
+    const projectId=$("risk-project-id").value.trim();if(!projectId){riskMessage("Renseignez un UUID de projet pour charger le registre.",true);return}
+    try{
+      const params=new URLSearchParams({project_id:projectId,item_type:$("risk-type-filter").value});
+      const data=await api("/pilot/project-risks/?"+params.toString());currentProjectRisks=data.items||[];
+      $("risk-total").textContent=String(currentProjectRisks.length);
+      $("risk-critical").textContent=String(currentProjectRisks.filter(x=>x.risk_score>=16&&x.status!=="closed").length);
+      $("risk-open").textContent=String(currentProjectRisks.filter(x=>["open","in_progress"].includes(x.status)).length);
+      const body=$("risk-rows");body.replaceChildren();
+      currentProjectRisks.forEach(item=>{
+        const tr=document.createElement("tr"),type=document.createElement("td");
+        type.textContent=(item.item_type==="risk"?"RISQUE":"PROBLÈME")+" · "+item.title;tr.appendChild(type);
+        const score=document.createElement("td");score.textContent=String(item.risk_score)+"/25";score.className=item.risk_score>=16?"risk-score-high":"";tr.appendChild(score);
+        [item.probability,item.impact].forEach(value=>{const td=document.createElement("td");td.textContent=String(value)+"/5";tr.appendChild(td)});
+        const statusCell=document.createElement("td"),status=document.createElement("select");
+        [["open","Ouvert"],["in_progress","En cours"],["mitigated","Mitigé"],["accepted","Accepté"],["closed","Clos"]].forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;status.appendChild(op)});
+        status.value=item.status;status.addEventListener("change",async()=>{try{await api("/pilot/project-risks/"+encodeURIComponent(item.id)+"/",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:status.value})});riskMessage("Statut mis à jour.");await loadProjectRisks()}catch(error){riskMessage(error.message,true);status.value=item.status}});statusCell.appendChild(status);tr.appendChild(statusCell);
+        const owner=document.createElement("td");owner.textContent=item.owner_id||"Non affecté";tr.appendChild(owner);
+        const due=document.createElement("td");due.textContent=item.due_date?new Date(item.due_date+"T00:00:00").toLocaleDateString("fr-FR"):"—";tr.appendChild(due);
+        const actions=document.createElement("td"),del=document.createElement("button");del.className="refresh-btn";del.textContent="Supprimer";del.addEventListener("click",async()=>{if(!window.confirm("Supprimer cet élément du registre ?"))return;try{await api("/pilot/project-risks/"+encodeURIComponent(item.id)+"/",{method:"DELETE"});await loadProjectRisks()}catch(error){riskMessage(error.message,true)}});actions.appendChild(del);tr.appendChild(actions);body.appendChild(tr);
+      });
+      if(!currentProjectRisks.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;td.textContent="Aucun risque ou problème pour ce projet.";tr.appendChild(td);body.appendChild(tr)}
+      riskMessage(currentProjectRisks.length+" élément(s) chargé(s). Le score est calculé par probabilité × impact.");
+    }catch(error){riskMessage(error.message,true)}
+  }
+  $("risk-search-btn").addEventListener("click",loadProjectRisks);
+  $("risk-type-filter").addEventListener("change",()=>{if($("risk-project-id").value.trim())loadProjectRisks()});
+  $("risk-new-btn").addEventListener("click",()=>{$("risk-error").textContent="";$("risk-project-form-id").value=$("risk-project-id").value.trim();$("risk-dialog").showModal()});
+  $("risk-form").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("risk-form").querySelector('button[type="submit"]');button.disabled=true;$("risk-error").textContent="";
+    try{
+      await api("/pilot/project-risks/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        organization_id:$("risk-org-id").value.trim(),project_id:$("risk-project-form-id").value.trim(),
+        item_type:$("risk-item-type").value,title:$("risk-title").value.trim(),description:$("risk-description").value,
+        probability:Number($("risk-probability").value),impact:Number($("risk-impact").value),
+        mitigation_plan:$("risk-mitigation").value,owner_id:$("risk-owner").value.trim()||null,due_date:$("risk-due").value||null
+      })});
+      $("risk-dialog").close();$("risk-project-id").value=$("risk-project-form-id").value.trim();$("risk-form").reset();$("risk-probability").value="3";$("risk-impact").value="3";await loadProjectRisks();
+    }catch(error){$("risk-error").textContent=error.message}finally{button.disabled=false}
+  });
   function projectMessage(message,error=false){const node=$("project-message");node.textContent=message;node.classList.toggle("error-state",error);}
   async function loadProjects(){
     projectMessage("Chargement du portefeuille projets…");
