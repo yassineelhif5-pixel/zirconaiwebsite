@@ -242,3 +242,16 @@ ALTER ROLE zirconai_backend_login LOGIN PASSWORD '<GENERATED-STRONG-PASSWORD>';
 Then set `DATABASE_URL` in the backend hosting secret store to the dedicated login, using the actual direct or session-pooler host/port from the Supabase dashboard. The password must be URL-encoded if it contains reserved URL characters. Do not use the `postgres` password or the Supabase service-role key.
 
 The login role is intentionally left disabled until that secret is provisioned. Do not expose this database URL to browser code. Authenticated API views require PostgreSQL and transaction-scoped identity context; production startup rejects SQLite and a non-dedicated database username.
+
+
+## Backend write authorization under RLS
+
+The `zirconai_backend` PostgreSQL role is `NOBYPASSRLS`. RLS policies are role-specific:
+- Active organization members can read only their organization data.
+- Pilot can administer platform and operational records.
+- Client members can create only their own client-visible project comments and service requests, and submit deliverables for review within their active organization.
+- Deliverable decisions are limited to owner, admin, client_admin and project_manager roles.
+- Notifications are private to the recipient; the backend may create a notification only for an existing member of the same active organization.
+- Victor conversations and messages are restricted to the signed-in conversation owner.
+
+Do not add broad `FOR ALL` policies for the backend role to tenant tables. Add explicit read and write policies for each business workflow.
