@@ -148,3 +148,8 @@
 .reports-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
 @media(max-width:900px){.reports-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.reports-metrics{grid-template-columns:1fr}}
+
+.risk-score-high{font-weight:800;color:#ff9e87!important}
+#risk-rows select{max-width:125px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#0b1c26;color:var(--text)}
+.risk-score-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.risk-score-fields input{display:block;width:100%;margin-top:7px}
