@@ -277,13 +277,20 @@ def invite_member(organization_id, *, email, role, invited_by=None):
         if organization[0] != "active":
             raise InvalidOrganization("Invitations are only allowed for active organizations.")
         cursor.execute(
-            """SELECT u.id, m.id FROM auth.users u
-               LEFT JOIN public.organization_memberships m
-                 ON m.user_id=u.id AND m.organization_id=%s
-               WHERE lower(u.email)=lower(%s) LIMIT 1""",
-            [str(organization_id), clean_email],
+            "SELECT user_id FROM public.zirconai_backend_find_auth_user_by_email(%s)",
+            [clean_email],
         )
-        existing = cursor.fetchone()
+        auth_user = cursor.fetchone()
+        if auth_user:
+            cursor.execute(
+                """SELECT id FROM public.organization_memberships
+                   WHERE user_id=%s AND organization_id=%s LIMIT 1""",
+                [auth_user[0], str(organization_id)],
+            )
+            membership = cursor.fetchone()
+            existing = (auth_user[0], membership[0] if membership else None)
+        else:
+            existing = None
     if existing:
         if existing[1]:
             raise OrganizationConflict("This email is already a member of the organization.")
