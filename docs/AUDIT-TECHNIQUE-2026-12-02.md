@@ -4,7 +4,7 @@
 
 Audit en lecture seule du dépôt `yassineelhif5-pixel/zirconaiwebsite`, branche `feature/django-platform`, et du projet Supabase `unygwjayhkutkuciethp`. Contrôles effectués : code Django et JavaScript, configuration, CI GitHub Actions, schéma PostgreSQL, RLS, privilèges, policies, Storage, fonctions SQL, migrations et Supabase Advisors.
 
-**Aucune donnée métier ni aucun schéma n'a été modifié pendant cet audit.** Les constats ci-dessous ne valent pas recette fonctionnelle ni test d'intrusion.
+**Après l'audit initial, des migrations de sécurité ont été appliquées** : durcissement des privilèges publics, rôle backend NOBYPASSRLS, helpers d'identité et politiques d'écriture différenciées. Les tests SQL ont été exécutés dans des transactions annulées (ROLLBACK); aucune donnée métier de test n'a été conservée. Cet audit ne vaut pas pentest.
 
 ## Synthèse exécutive
 
@@ -15,7 +15,7 @@ Audit en lecture seule du dépôt `yassineelhif5-pixel/zirconaiwebsite`, branche
 | Tables publiques Supabase | 34 tables, RLS activé sur 34 | Bon |
 | Accès anon aux tables publiques | Aucun privilège anon détecté | Bon |
 | Écritures directes authenticated | Aucun INSERT/UPDATE/DELETE accordé aux utilisateurs authenticated | Bon |
-| Policies RLS | 34 policies SELECT; 22 policies liées aux memberships ne contrôlent pas le statut actif de l'organisation | À corriger |
+| Policies RLS | 34 policies SELECT; Policies directes du rôle `authenticated` encore présentes sur certaines tables ne vérifient pas toutes le statut actif; les nouvelles policies backend vérifient ce statut | À corriger |
 | Storage livrables | Bucket privé, limite 20 MiB, MIME allow-list, accès par membership actif + projet/organisation | Bon, à tester de bout en bout |
 | Rôle DB du backend | Non vérifiable sans environnement déployé; l'exemple DATABASE_URL utilise postgres, rôle BYPASSRLS | Bloquant |
 | Auth | JWT vérifié par JWKS; protection des mots de passe compromis désactivée | À corriger |
@@ -33,18 +33,17 @@ Audit en lecture seule du dépôt `yassineelhif5-pixel/zirconaiwebsite`, branche
 
 Le backend utilise `DATABASE_URL` pour ses requêtes SQL. Le fichier `backend/.env.example` propose une connexion directe avec l'utilisateur `postgres`. L'inspection PostgreSQL confirme que le rôle `postgres` a `BYPASSRLS=true`; le rôle Supabase `service_role` a également ce privilège.
 
-Le rôle réel configuré dans l'environnement Django n'est pas accessible dans cet audit. Si le déploiement reprend l'exemple, les policies RLS ne protégeront pas les requêtes exécutées par Django : la sécurité dépendra entièrement des contrôles d'appartenance présents dans chaque service Python.
+Le rôle backend dédié `zirconai_backend` a été créé avec `NOBYPASSRLS`, ainsi qu'un login `zirconai_backend_login` actuellement `NOLOGIN`. Django a été adapté pour faire `SET LOCAL ROLE zirconai_backend` et définir les claims JWT vérifiés dans une transaction par requête. Le secret de connexion n'a pas été créé ni activé; la connexion réelle de l'hébergeur reste donc à configurer.
 
-**Actions requises :**
-- confirmer le rôle effectif de la connexion Django dans l'environnement de staging;
-- ne pas utiliser le compte superutilisateur `postgres` comme identité applicative;
-- définir un rôle backend dédié avec privilèges minimaux et une stratégie explicite de contexte utilisateur/tenant;
-- tester les accès autorisés et refusés avec deux organisations et deux utilisateurs;
-- vérifier qu'une requête manipulant un UUID d'un autre tenant ne retourne ni ne modifie de données.
+**Actions restantes :**
+- générer un mot de passe unique dans un gestionnaire de secrets et activer `zirconai_backend_login`;
+- configurer `DATABASE_URL` dans l'hébergeur avec ce compte dédié;
+- valider la connexion réelle et les tests multi-utilisateurs dans un environnement staging;
+- ne jamais utiliser `postgres` ou `service_role` comme identité applicative.
 
 ### SEC-02 — Policies RLS non uniformes sur les organisations suspendues (ÉLEVÉ)
 
-Les 34 tables publiques ont RLS activé. Aucun privilège de table n'a été détecté pour `anon`, et les utilisateurs `authenticated` n'ont pas de privilèges directs INSERT/UPDATE/DELETE.
+Les 34 tables publiques ont RLS activé. Aucun accès aux tables publiques n'est accordé à `anon`; les utilisateurs `authenticated` conservent uniquement SELECT sur les tables publiques. Les privilèges techniques inutiles (TRUNCATE, TRIGGER, REFERENCES) ont été retirés et les privilèges par défaut durcis.
 
 Cependant, 22 policies SELECT qui s'appuient sur `organization_memberships` ne vérifient pas que `organizations.status='active'`. Des membres d'une organisation suspendue/archivée peuvent donc encore lire certaines lignes directement via la Data API, même si les services du portail Django refusent l'organisation inactive.
 
@@ -156,7 +155,7 @@ La documentation du backend indique que les tokens sont conservés dans `session
 
 ## 7. Plan de remédiation recommandé
 
-1. **Bloquant sécurité** : confirmer le rôle DB Django, formaliser la stratégie tenant/RLS et tester deux tenants; corriger les policies d'organisations suspendues.
+1. **Bloquant sécurité** : activer le login DB dédié dans le gestionnaire de secrets, configurer le backend et réaliser une recette staging multi-utilisateurs.
 2. **Bloquant qualité** : créer une CI PostgreSQL d'intégration et des tests RLS/Storage multi-tenant.
 3. **Bloquant déploiement** : choisir l'hébergement backend, lier le projet et déployer un environnement staging privé.
 4. **Auth et exploitation** : activer leaked-password protection, configurer SMTP, headers, rate limits, audit logs, monitoring et sauvegardes/restauration.
@@ -166,6 +165,6 @@ La documentation du backend indique que les tokens sont conservés dans `session
 
 ## Conclusion
 
-La base Supabase présente de bonnes protections d'accès direct (RLS partout, pas d'accès anon, écritures directes authentifiées révoquées, Storage privé). Le principal risque restant est la frontière de confiance entre Django et PostgreSQL : le rôle de connexion réel n'est pas vérifié et l'exemple utilise un rôle qui contourne RLS. L'absence d'environnement de staging et de tests PostgreSQL/RLS empêche de conclure à l'isolation multi-tenant en production.
+La base Supabase présente de bonnes protections d'accès direct (RLS partout, pas d'accès anon, écritures directes authentifiées révoquées, Storage privé). Le rôle RLS dédié est créé et les tests transactionnels SQL confirment qu'il n'a pas BYPASSRLS, qu'un membre ne lit pas une organisation suspendue ou étrangère, et que ses écritures sont limitées aux workflows client autorisés. Le login reste désactivé jusqu'à la configuration d'un secret et d'un hébergeur. L'absence d'environnement de staging et de tests PostgreSQL/RLS empêche de conclure à l'isolation multi-tenant en production.
 
-**Décision : ne pas ouvrir les comptes clients externes et ne pas annoncer un Go Live avant la clôture des points SEC-01 à SEC-03 et une recette staging complète.**
+**Décision : NO-GO public tant que le login DB dédié n'est pas activé dans le secret store, que le backend n'est pas déployé en staging, et que les tests d'intégration PostgreSQL/RLS et de navigateur ne sont pas passés.**
