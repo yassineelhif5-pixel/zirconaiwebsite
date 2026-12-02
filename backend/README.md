@@ -223,3 +223,22 @@ The `user_notifications` table stores organization-scoped notifications for proj
 ## Project risk and issue register
 
 Pilot-only endpoints are exposed at `/api/pilot/project-risks/` and `/api/pilot/project-risks/{id}/`. Each risk or issue is bound to an existing project and organization, may be assigned only to a member of that organization, and records probability and impact from 1 to 5. PostgreSQL calculates the risk score (probability × impact). The Pilot Console lists risks/issues, filters by type, allows creation, status changes and deletion. Access requires an authenticated Pilot account. The table is member-readable through RLS; direct browser writes are revoked.
+
+
+## Dedicated Django database role and RLS context
+
+The Django API must not connect as `postgres` or `service_role`. Supabase now has two roles:
+- `zirconai_backend`: dedicated `NOLOGIN`, `NOBYPASSRLS` role with narrowly scoped server-side table privileges and explicit RLS policies.
+- `zirconai_backend_login`: login identity, currently created as `NOLOGIN`; it is a member of `zirconai_backend` and is intended for the Django `DATABASE_URL`.
+
+The JWT authentication class switches to `zirconai_backend` with `SET LOCAL ROLE` inside a per-request database transaction, then sets the verified Supabase `sub` claim using transaction-local settings. RLS policies use that identity and enforce active organization membership; Pilot requests are checked against `platform_pilots`. The app role has `BYPASSRLS=false`.
+
+**Before deploying Django**, generate a unique database password in a secret manager and enable the login role in the Supabase SQL Editor (replace the placeholder; do not commit it):
+
+```sql
+ALTER ROLE zirconai_backend_login LOGIN PASSWORD '<GENERATED-STRONG-PASSWORD>';
+```
+
+Then set `DATABASE_URL` in the backend hosting secret store to the dedicated login, using the actual direct or session-pooler host/port from the Supabase dashboard. The password must be URL-encoded if it contains reserved URL characters. Do not use the `postgres` password or the Supabase service-role key.
+
+The login role is intentionally left disabled until that secret is provisioned. Do not expose this database URL to browser code. Authenticated API views require PostgreSQL and transaction-scoped identity context; production startup rejects SQLite and a non-dedicated database username.
