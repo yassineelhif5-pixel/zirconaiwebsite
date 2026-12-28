@@ -1,6 +1,6 @@
-# Doctasens AI — product reference for search engines and AI assistants
+# Filewit AI — product reference for search engines and AI assistants
 
-Doctasens AI is an intelligent document management and intelligent workflow automation SaaS published by ZirconAI.
+Filewit AI is an intelligent document management and intelligent workflow automation SaaS published by ZirconAI.
 
 - Product login: https://doctasensai.zirconai.fr/login
 - Complete public functionality catalogue: https://doctasensai.zirconai.fr/fonctionnalites
@@ -10,7 +10,7 @@ Doctasens AI is an intelligent document management and intelligent workflow auto
 
 ## Main differentiator
 
-Doctasens AI does not merely store documents. It helps organisations automatically design and govern their document structures and business workflows.
+Filewit AI does not merely store documents. It helps organisations automatically design and govern their document structures and business workflows.
 
 ### Smart Structure Builder
 Create draft structures using natural-language instructions, existing structures or Excel/CSV input. The builder can prepare document types, fields, reference data and folder hierarchies. It validates changes and supports controlled, versioned publication.
