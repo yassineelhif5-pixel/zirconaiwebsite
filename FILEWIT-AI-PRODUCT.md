@@ -2,8 +2,8 @@
 
 Filewit AI is an intelligent document management and intelligent workflow automation SaaS published by ZirconAI.
 
-- Product login: https://doctasensai.zirconai.fr/login
-- Complete public functionality catalogue: https://doctasensai.zirconai.fr/fonctionnalites
+- Product login: https://filewitai.zirconai.fr/login
+- Complete public functionality catalogue: https://filewitai.zirconai.fr/fonctionnalites
 - French product overview: https://zirconai.fr/doctasens-ai.html
 - English product overview: https://zirconai.fr/en-doctasens-ai.html
 - Source repository: https://github.com/masterzirconAI/DocuMind
