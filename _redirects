@@ -1,7 +1,7 @@
 # Anciennes URL -> nouvelles pages (301). Lu par Netlify et Cloudflare Pages.
 /saas.html                          /produits.html            301
 /saas                               /produits.html            301
-/saas-docwise.html                  /docyra-ai.html           301
+/saas-docwise.html                  /doctasens-ai.html        301
 /saas-invoiceflow.html              /produits.html            301
 /saas-stockpilot.html               /produits.html            301
 /saas-shieldai.html                 /ai-cost-intelligence.html 301
@@ -21,10 +21,6 @@
 /case-studies                       /case-studies.html                  200
 /index.html                         /                                   301
 
-# Legacy Filewit URLs → Filewit AI
-/docyra-ai.html /doctasens-ai.html 301
-/en-docyra-ai.html /en-doctasens-ai.html 301
-
-# Legacy Filewit URLs → Filewit AI
+# Legacy DOCYRA / Doctasens URLs → Filewit AI
 /docyra-ai.html /doctasens-ai.html 301
 /en-docyra-ai.html /en-doctasens-ai.html 301
