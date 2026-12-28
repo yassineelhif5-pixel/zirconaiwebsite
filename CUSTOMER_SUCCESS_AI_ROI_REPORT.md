@@ -15,7 +15,7 @@ Ce fichier est interne : `.htaccess` bloque l'accès web aux fichiers `.md`.
 | Études de cas clients | **Aucune.** Les trois études existantes (Morgan Stanley, Moderna, Siemens) sont des analyses de sources publiques, présentées comme des non-clients. |
 | Données ROI | **Aucune donnée client.** Le tableau de bord AI Cost Intelligence utilise des données synthétiques, et le site le dit. |
 | AI Skills | 16 Skills dans la galerie, avec des statuts publics : 1 intégrée, 13 disponibles, 2 en démonstration. Aucune n'est documentée comme livrée chez un client. |
-| Produits | Smart Tower et GrowthAI sont disponibles. SaaS Control Tower est en bêta, ZirconAI Migration sort le 3 janvier 2027, DOCYRA AI et Academy sont « bientôt disponibles ». |
+| Produits | Smart Tower et GrowthAI sont disponibles. SaaS Control Tower est en bêta, ZirconAI Migration sort le 3 janvier 2027, Filewit AI et Academy sont « bientôt disponibles ». |
 | Expérience du fondateur (`aboutme.html`) | Projets menés chez Partitio / Konica Minolta, Adservio et Laboratoires Medis en tant que salarié. Ce **ne sont pas des clients de ZirconAI** et ils ne sont pas présentés comme tels. |
 
 **Décision :** le chiffre « 14 entreprises accompagnées » **n'est pas affiché** sur le site. La mission demande de le vérifier, et le dépôt ne permet pas de le justifier. Le titre l'affichera automatiquement dès que des fiches seront justifiées et validées (voir § 4).
@@ -85,7 +85,7 @@ Il faut ensuite retirer la page 14-companies du noindex (automatique) et l'ajout
 | En production (dans un produit disponible) | 8 | Architecture multi-agents, Développement d'agents IA, Développement d'API IA, Workflows intelligents, Développement SaaS, Génération de rapports, Monitoring des performances, Gestion des risques |
 | Développé (prêt à déployer) | 13 | Architecture IA, Multi-modèles, Routage intelligent, Orchestration, Gestion du contexte, Automatisation des processus, Automatisation des processus métiers, Optimisation des tokens, Réduction des coûts API, Routage selon performances, Évaluation qualité, Optimisation infrastructure, Gestion des accès |
 | En test (bêta) | 1 | Supervision des agents (SaaS Control Tower) |
-| En développement / démonstration | 5 | Automatisation documentaire, OCR intelligent, Classification, Extraction de données, Traçabilité (DOCYRA AI à venir) |
+| En développement / démonstration | 5 | Automatisation documentaire, OCR intelligent, Classification, Extraction de données, Traçabilité (Filewit AI à venir) |
 | Expertise (prestation, sans actif publié) | 3 | Intégration de LLM, Sécurité des données, Gouvernance IA |
 | **Livré chez un client** | **0** | Aucune livraison documentée et autorisée |
 
