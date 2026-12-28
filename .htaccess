@@ -38,3 +38,7 @@ RewriteRule ^(success-stories|temoignages|ai-business-roi|case-studies)/?$ $1.ht
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
 </IfModule>
+
+# Legacy DOCYRA URLs → Doctasens AI
+RewriteRule ^docyra-ai\.html$ /doctasens-ai.html [R=301,L,NE]
+RewriteRule ^en-docyra-ai\.html$ /en-doctasens-ai.html [R=301,L,NE]
