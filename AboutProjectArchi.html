@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Architecture Lab — a conceptual proof of concept for multi-agent orchestration, RAG, model routing, MCP and AI guardrails by Yassine EL HIF.">
+<title>AI Architecture Lab | Yassine EL HIF</title>
+<style>
+:root{--bg:#07111f;--panel:#101d31;--line:rgba(143,174,220,.2);--text:#eef4ff;--muted:#a9b8ce;--cyan:#68e4df;--violet:#a69aff;--green:#80e6b5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#20204b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.02em}.brand span{color:var(--cyan)}.back{color:#c5d1e4;text-decoration:none;font-size:.9rem}.hero{padding:82px 0 52px}.eyebrow{color:var(--cyan);font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.045em;max-width:900px;margin:18px 0}.lead{max-width:800px;color:var(--muted);font-size:1.12rem}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#cbd7e9;font-size:.8rem;background:#ffffff08}
+.section{padding:46px 0}.section h2{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;margin:0 0 12px}.sub{color:var(--muted);max-width:780px}.architecture{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#101d31dd,#0c1729dd);box-shadow:0 25px 80px #0005}.layer-label{color:#8ea4c3;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:7px 0 12px}.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.node{padding:16px;border:1px solid var(--line);border-radius:15px;background:#14243a;text-align:center}.node strong{display:block;font-size:.94rem}.node small{display:block;color:var(--muted);font-size:.76rem;margin-top:4px}.core{margin:15px auto;max-width:480px;padding:18px;border-radius:17px;text-align:center;background:linear-gradient(110deg,#174354,#302b65);border:1px solid #6be2dc77;box-shadow:0 0 35px #4bd8d322}.core strong{font-size:1.05rem}.core small{display:block;color:#d4e4f4;margin-top:3px}.flow{height:22px;text-align:center;color:var(--cyan);font-size:1.1rem}.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.layer{border:1px dashed #8297b966;border-radius:13px;padding:13px;text-align:center;color:#c7d4e8;font-size:.82rem;background:#ffffff05}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#122139,#0d192b)}.card .num{color:var(--cyan);font-size:.75rem;font-weight:850;letter-spacing:.12em}.card h3{margin:7px 0;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stack span{padding:9px 12px;border-radius:10px;background:#ffffff09;border:1px solid var(--line);font-size:.82rem;color:#d6e0ef}.callout{margin:25px 0 55px;padding:24px;border-radius:18px;border:1px solid #69dedb55;background:linear-gradient(110deg,#123342aa,#29224aaa)}.callout p{color:#d0dced;margin:8px 0 0}.foot{padding:25px 0 45px;border-top:1px solid var(--line);color:#8294ae;font-size:.83rem}.foot a{color:var(--cyan);text-decoration:none}
+@media(max-width:700px){.nodes,.layers,.grid{grid-template-columns:1fr}.hero{padding-top:55px}.architecture{padding:15px}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">ZIRCONAI <span>TECH</span></div><a class="back" href="./aboutme.html">← Back to portfolio</a></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Proof of concept · AI architecture & orchestration</div>
+<h1>AI Architecture Lab.<br><span style="color:var(--cyan)">Design. Route. Validate.</span></h1>
+<p class="lead">A conceptual simulation environment exploring how enterprise AI systems can be assembled from specialised agents, retrieval-augmented knowledge, model routing and controlled tool execution. The PoC was designed and developed with AI-assisted engineering workflows using GitHub Copilot, Claude and ChatGPT.</p>
+<div class="chips"><span class="chip">Multi-agent systems</span><span class="chip">RAG & knowledge retrieval</span><span class="chip">Model routing</span><span class="chip">MCP</span><span class="chip">gRPC</span><span class="chip">MVC</span><span class="chip">AI guardrails</span></div>
+</section>
+<section class="section">
+<h2>Conceptual architecture</h2><p class="sub">A layered architecture separating user interaction, orchestration, knowledge access, model selection and validation. The diagram represents the target conceptual design of the simulation.</p>
+<div class="architecture">
+<div class="layer-label">01 · Experience & application layer</div>
+<div class="nodes"><div class="node"><strong>Simulation Front-End</strong><small>Architecture canvas · scenario inputs</small></div><div class="node"><strong>Scenario Manager</strong><small>Configuration · execution profiles</small></div><div class="node"><strong>Observability UI</strong><small>Trace · status · execution feedback</small></div></div>
+<div class="flow">↓ &nbsp; ↓ &nbsp; ↓</div>
+<div class="layer-label">02 · Orchestration & decision layer</div>
+<div class="core"><strong>AI Orchestrator · Victor</strong><small>Plan · delegate · coordinate · consolidate results</small></div>
+<div class="nodes"><div class="node"><strong>Agent Planner</strong><small>Breaks down the user request</small></div><div class="node"><strong>AI Model Router</strong><small>Selects model by task and policy</small></div><div class="node"><strong>Guardrail & Validator</strong><small>Checks output, policy and execution state</small></div></div>
+<div class="flow">↓ &nbsp; ↓ &nbsp; ↓</div>
+<div class="layer-label">03 · Knowledge, tools & integration layer</div>
+<div class="layers"><div class="layer">RAG pipeline<br>Index · retrieve · rerank</div><div class="layer">MCP tool gateway<br>Controlled tool access</div><div class="layer">Service connectors<br>gRPC · MVC/API adapters</div></div>
+<div class="layer-label" style="margin-top:22px">04 · Enterprise resources</div>
+<div class="nodes"><div class="node"><strong>Knowledge Sources</strong><small>Documents · vector indexes</small></div><div class="node"><strong>AI Models</strong><small>Multiple providers and models</small></div><div class="node"><strong>Business Systems</strong><small>Services · APIs · data platforms</small></div></div>
+</div>
+</section>
+<section class="section">
+<h2>What this proof of concept demonstrates</h2><p class="sub">The focus is not a single chatbot. It is the architecture and control plane required to make multiple AI capabilities cooperate in a traceable and governed workflow.</p>
+<div class="grid">
+<article class="card"><div class="num">01 / MODEL DESIGN</div><h3>Conceptual architecture modelling</h3><p>Represent agents, services, data sources and dependencies as modular building blocks. Explore execution paths and architectural responsibilities before implementation.</p></article>
+<article class="card"><div class="num">02 / KNOWLEDGE</div><h3>RAG & contextual retrieval</h3><p>Connect knowledge retrieval to agent workflows so responses can be grounded in selected enterprise content, with retrieval and context preparation treated as dedicated capabilities.</p></article>
+<article class="card"><div class="num">03 / ROUTING</div><h3>Multi-model routing</h3><p>Introduce a routing layer that can direct a task to an appropriate model or agent according to task type, configured rules, capability and execution constraints.</p></article>
+<article class="card"><div class="num">04 / ORCHESTRATION</div><h3>Front-end driven simulation</h3><p>Use a visual interface to configure scenarios, follow agent hand-offs and inspect the logical flow between the front end, orchestration services and connected capabilities.</p></article>
+<article class="card"><div class="num">05 / GOVERNANCE</div><h3>AI guardrails & validation engine</h3><p>Add a control stage to inspect outputs and execution results, apply validation rules and identify unexpected behaviour before a result is returned or a tool action is accepted.</p></article>
+<article class="card"><div class="num">06 / CONNECTIVITY</div><h3>MCP, gRPC & MVC integration concepts</h3><p>Explore MCP as a controlled tool/context integration pattern, gRPC for service-to-service communication and MVC/API components for application-facing workflows. These are architectural integration concepts within the PoC.</p></article>
+</div>
+</section>
+<section class="section">
+<h2>Engineering approach</h2><p class="sub">The work combines architecture design with AI-assisted development. GitHub Copilot, Claude and ChatGPT were used as copilots to accelerate exploration, implementation and refinement while keeping architectural decisions and integration design under human direction.</p>
+<div class="stack"><span>GitHub Copilot</span><span>Claude</span><span>ChatGPT</span><span>RAG patterns</span><span>Agent orchestration</span><span>Model abstraction</span><span>MCP concepts</span><span>gRPC concepts</span><span>MVC / API patterns</span><span>Validation & guardrails</span></div>
+<div class="callout"><strong>Positioning</strong><p>This page documents a proof of concept and its conceptual architecture. It should be read as an architecture simulation and engineering demonstration, not as a claim that every integration shown is production-hardened or deployed at enterprise scale.</p></div>
+</section>
+</main>
+<footer class="wrap foot">© Yassine EL HIF · ZirconAI Tech · <a href="./aboutme.html">Return to portfolio</a></footer>
+</body></html>
