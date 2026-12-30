@@ -54,6 +54,28 @@ Les anciens produits DocWise, InvoiceFlow, StockPilot, ShieldAI et ZirconAI Moni
 
 - [Notre fondateur](https://zirconai.fr/notre-fondateur.html) : le fondateur de ZirconAI, créateur de Victor (l'orchestrateur IA de ZirconAI, qui a fait ses preuves sur des tâches complexes) : 18 ans d'expérience comme développeur principal, responsable technique du support (N3) et expert en transformation digitale et en IA. Certifications : Claude Certified Architect – Professional et – Foundations (Anthropic), Microsoft Certified: Agentic AI Business Solutions Architect (AB-100, Copilot), Microsoft Certified: Azure Solutions Architect Expert (AZ-305), AWS Certified Solutions Architect – Professional, AWS Certified Generative AI Developer – Professional.
 
+## Yassine El Hif: technical CV and architecture projects (English)
+
+- [Yassine El Hif, Azure, ECM and AI Architect](https://zirconai.fr/aboutme.html): technical CV with 17 projects, each with an interactive architecture diagram, key figures and keywords.
+- [AI architecture lab](https://zirconai.fr/AboutProjectArchi.html): RAG demo that respects access permissions, and 3 Azure, ECM and LLM architecture studies.
+- [Filewit AI, intelligent document platform (SaaS)](https://zirconai.fr/aboutme.html#filewit): Hybrid RAG, pgvector, Reciprocal Rank Fusion, Intelligent document processing, OCR, Multi-tenant SaaS, FastAPI, PostgreSQL, Row-level security, ECM.
+- [LLM router and cost control](https://zirconai.fr/aboutme.html#router): LLM router, Model routing, Circuit breaker, Fallback model, Token optimization, LLM cost control, Azure OpenAI, Claude, Gemini.
+- [Victor, agentic orchestrator](https://zirconai.fr/aboutme.html#victor): Agentic AI, AI orchestrator, Plan-and-act loop, Tool calling, Multi-agent system, Human-in-the-loop, Supervisor agent, AI guardrails.
+- [Project management agent team](https://zirconai.fr/aboutme.html#agents): Multi-agent system, Specialised AI agents, AI project management, Agent-to-agent consultation, Tool calling, AI governance, Human approval.
+- [Intelligent OCR SaaS for customer documents](https://zirconai.fr/aboutme.html#ocr): Invoice OCR, Intelligent document processing, 3-way matching, Invoice automation, Anomaly detection, Approval workflow, ERP integration.
+- [MCP connectors for an audit platform](https://zirconai.fr/aboutme.html#mcp): MCP server, Model Context Protocol, Claude connector, ChatGPT connector, AI tool integration, Access control, Enterprise AI integration.
+- [RAG AI Doctor, RAG optimizer](https://zirconai.fr/aboutme.html#doctor): RAG optimization, RAG evaluation, LLM observability, Retrieval quality, Hallucination diagnosis, LLMOps, Regression testing.
+- [Migration of an ECM platform to a cloud SaaS solution](https://zirconai.fr/aboutme.html#ecm-saas-migration): ECM migration, SaaS ECM, Azure architecture, Entra ID, OAuth 2.0, REST API, Metadata mapping.
+- [Azure cloud migration of a multi-instance ECM platform](https://zirconai.fr/aboutme.html#ecm-azure-migration): Azure migration, Cloud migration, Cloud modernisation, Load balancing, SQL Server, Single sign-on, Entra ID.
+- [Design of an ECM solution for customer invoice tracking](https://zirconai.fr/aboutme.html#ecm-facturation-client): Customer invoicing, ECM solution architecture, Document workflow, Automated indexing, API integration.
+- [Design and improvement of a supplier invoicing document solution](https://zirconai.fr/aboutme.html#ged-facturation-fournisseur): Supplier invoicing, Accounts payable automation, Approval workflow, Document management, SQL Server optimisation.
+- [Design of a document solution for transit invoices](https://zirconai.fr/aboutme.html#ged-factures-transit): Transit invoicing, Freight and logistics documents, ECM workflow, Business rules, SQL reporting.
+- [Application support and continuous improvement of ECM and case management solutions](https://zirconai.fr/aboutme.html#tma-ged-case-management): Application maintenance, Case management, Level 3 support, Root cause analysis, Problem management.
+- [Banking customer portal for electronic invoice management](https://zirconai.fr/aboutme.html#portail-bancaire): Banking customer portal, Electronic invoicing, Power Platform, PowerApps, Power Automate, Azure AD.
+- [Migration of SharePoint 2010 portals to SharePoint 2016 in several countries](https://zirconai.fr/aboutme.html#sharepoint-2010-2016): SharePoint migration, SharePoint 2016, PowerShell, Multi-country rollout, Data migration.
+- [Digital tracking of R&D projects in SharePoint](https://zirconai.fr/aboutme.html#sharepoint-rd): R&D project tracking, SharePoint workflow, Custom SharePoint forms, Process automation.
+- [Document management and QHSE tracking: quality assurance, audits and action plans](https://zirconai.fr/aboutme.html#qhse-medis): QHSE document management, Quality assurance, Audit management, CAPA, Pharmaceutical compliance.
+
 ## Contact
 
 - E-mail : ContactAI@zirconai.fr
